@@ -94,17 +94,21 @@ h2.medio{font:inherit;font-size:var(--t-cuerpo);letter-spacing:0}
 .caso::before{content:"";position:absolute;inset:0 calc(var(--margen) - var(--hueco)/2);z-index:-1;opacity:0;pointer-events:none;transition:opacity .6s;
   background:repeating-linear-gradient(90deg,currentColor 0 1px,transparent 1px calc((100% - 1px)/12))}
 
-/* ---------- 4. MENÚ: una cápsula pequeña de cristal. Se aparta al bajar y vuelve al subir. ---------- */
-.barra{position:absolute;top:14px;left:0;right:0;z-index:5;width:max-content;max-width:calc(100vw - 20px);margin-inline:auto;display:flex;column-gap:0;align-items:center;padding:4px;border-radius:99px;font-size:.875rem;
+/* ---------- 4. MENÚ: una banda de cristal estrecha y recta, de lado a lado, que sigue las 12 columnas.
+   Se aparta al bajar y vuelve al subir. ---------- */
+.barra{position:absolute;top:0;left:0;right:0;z-index:5;font-size:.875rem;
   background:color-mix(in srgb,var(--barra) var(--vidrio),transparent);-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);
-  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--tinta) 16%,transparent),inset 0 1px 0 #ffffff40;transition:transform .45s var(--sale),background-color .6s}
+  transition:transform .45s var(--sale),background-color .6s}
 .js .barra{position:fixed}
-.barra nav{display:flex}
-.barra a{display:block;padding:9px 14px;border-radius:99px;line-height:1.3;text-decoration:none;white-space:nowrap;transition:background-color .25s}
+.barra>a{grid-column:1/5}
+.barra nav{grid-column:5/13;display:grid;grid-template-columns:subgrid}
+.barra nav a{grid-column:span 2}
+.barra a{justify-self:start;padding:9px 0;line-height:20px;text-decoration:underline 1px transparent;text-underline-offset:.4em;white-space:nowrap;transition:text-decoration-color .3s}
 .barra a:focus-visible{outline-offset:-2px}
-@media (hover:hover){.barra a:hover{background:color-mix(in srgb,var(--tinta) 13%,transparent)}}
-.barra .cerrar{display:none}
-.barra.oculta:not(:focus-within){transform:translateY(-190%)}
+.barra a[aria-current]{text-decoration-color:currentColor}   /* la sección en la que estás */
+@media (hover:hover){.barra a:hover{text-decoration-color:currentColor}}
+.barra .cerrar{display:none;grid-column:11/13}
+.barra.oculta:not(:focus-within){transform:translateY(-101%)}
 .js:not([data-vista=inicio]) .barra .cerrar{display:block}
 .js:not([data-vista=inicio]) .barra nav{display:none}
 
@@ -112,16 +116,7 @@ h2.medio{font:inherit;font-size:var(--t-cuerpo);letter-spacing:0}
 .portada{min-height:100vh;min-height:100svh;padding-block:17svh 4svh;align-content:space-between;row-gap:9svh}
 .portada h1 span:first-child{grid-column:1/8}
 .portada h1 span:last-child{grid-column:7/13;margin-top:1.5em}
-.pie-portada{align-items:end}
-.pie-portada>p{grid-column:1/4}
-.asoma{grid-column:4/7;position:relative;aspect-ratio:4/3;align-self:end}
-.asoma img{position:absolute;inset:0;height:100%;object-fit:cover;border-radius:2px;opacity:0;clip-path:inset(0 100% 0 0);transition:clip-path .7s var(--sale),opacity .3s}
-.asoma img.si{opacity:1;clip-path:inset(0)}
-.indice{grid-column:7/13;display:grid;grid-template-columns:subgrid}
-.indice li,.indice a{grid-column:1/-1;display:grid;grid-template-columns:subgrid}
-.indice a{padding-block:11px;text-decoration:none;border-top:1px solid color-mix(in srgb,currentColor 38%,transparent);transition:opacity .35s}
-.indice a span{grid-column:span 3}
-@media (hover:hover){.indice:has(a:hover) a:not(:hover){opacity:.8}}
+.portada>p{grid-column:1/7}
 
 /* ---------- 6. CASOS: cada uno coloca su imagen y sus textos en un sitio de la retícula ---------- */
 .caso{min-height:122vh;min-height:122svh;padding-block:20svh;row-gap:clamp(18px,3svh,32px)}
@@ -193,7 +188,7 @@ h2.medio{font:inherit;font-size:var(--t-cuerpo);letter-spacing:0}
 .dibujos li:nth-child(6){grid-column:2/9}
 .contacto{min-height:100vh;min-height:100svh;padding-block:26svh 28px;align-content:space-between;row-gap:14svh}
 .contacto h2{grid-column:1/6}
-.contacto .sub:first-child{align-items:baseline}   /* titular y correo se apoyan en la misma línea */
+.contacto div.sub{align-items:baseline}   /* titular y correo se apoyan en la misma línea */
 .contacto .correo{grid-column:7/13;margin-left:-42px}   /* el punto cuelga fuera: el texto cae justo en la columna 7, como «Volver arriba» */
 .suelto{text-decoration-thickness:1px;text-underline-offset:.25em}
 .contacto footer{font-size:var(--t-pequeno);align-items:center}
@@ -308,15 +303,13 @@ h2.medio{font:inherit;font-size:var(--t-cuerpo);letter-spacing:0}
 
 /* ---------- 10. MÓVIL ---------- */
 @media (max-width:760px){
-  .barra a{padding:12px clamp(4px,4.6vw - 9px,12px);font-size:clamp(.72rem,3.6vw,.875rem)}
-  .portada{padding-block:15svh 88px}
-  .portada h1 span:first-child{grid-column:1/12}
-  .portada h1 span:last-child{grid-column:3/13;margin-top:.9em}
-  .pie-portada{row-gap:5svh}
-  .pie-portada>p{grid-column:1/10}
-  .asoma{display:none}
-  .indice{grid-column:1/13}
-  .indice a span{grid-column:span 6}
+  .barra{display:flex;justify-content:space-between;column-gap:10px;font-size:clamp(.72rem,3.6vw,.875rem)}
+  .barra nav{display:contents}
+  .barra a{padding-block:12px}
+  .portada{padding-block:17svh 88px}
+  .portada h1 span:nth-child(n){grid-column:1/13}
+  .portada h1 span:last-child{margin-top:.7em}
+  .portada>p{grid-column:1/13}
   .caso{min-height:0;padding-block:15svh;row-gap:14px}
   .caso .carta{order:1;aspect-ratio:4/3;margin-block:8px}
   .caso h3{grid-column:1/13}
@@ -399,11 +392,13 @@ h2.medio{font:inherit;font-size:var(--t-cuerpo);letter-spacing:0}
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
-/* ---------- 12. SEPARADORES: líneas finas que se juntan y se abren, como las capas de un corte de tierra.
-   Marcan el paso de una sección a otra. Los dibuja el script en cada unión. ---------- */
-.junta{position:absolute;left:0;right:0;top:0;height:clamp(84px,9vw,130px);translate:0 -50%;pointer-events:none}
-.junta.primera{top:clamp(64px,9svh,90px)}   /* tras la portada baja un poco: el índice llega casi hasta el borde */
-.junta svg{display:block;width:100%;height:100%;overflow:visible;fill:none;stroke:currentColor;stroke-width:1;opacity:.5}
+/* ---------- 12. SECCIONES: una palabra, sola y con aire, dice dónde estás. El menú marca la misma. ---------- */
+#inicio{--entra:15svh}   /* a qué distancia del comienzo de la sección va la palabra */
+.seccion,h2.seccion{font-size:var(--t-medio);line-height:1.36;letter-spacing:-.01em}
+.seccion:not(h2){position:absolute;left:var(--margen);top:var(--entra)}
+#boutique,.sobre,.contacto{padding-top:calc(var(--entra) + 17svh)}
+.dibujos{padding-top:var(--entra)}
+.dibujos .ver{margin-block:-8px}   /* la palabra y el botón, en la misma línea */
 
 </style>
 </head>
@@ -422,17 +417,7 @@ h2.medio{font:inherit;font-size:var(--t-cuerpo);letter-spacing:0}
 
   <section class="capa cielo portada" id="arriba">
     <h1 class="sub enorme"><span data-roca>Ordeno productos digitales complejos.</span> <span data-roca>Y les doy carácter.</span></h1>
-    <div class="sub pie-portada">
-      <p data-roca>Soy Sofigs, senior product designer.</p>
-      <div class="asoma" aria-hidden="true"><img src="imagenes/boutique/objetivos.jpg" alt=""><img src="imagenes/sha/rediseno-2025.jpg" alt=""><img src="imagenes/sha-design-system.jpg" alt=""><img src="imagenes/mynow.jpg" alt=""><img src="imagenes/chat.jpg" alt=""></div>
-      <ul class="indice" data-roca aria-label="Índice de casos">
-        <li><a href="#boutique"><span>SHA Boutique</span><span>SHA Wellness</span></a></li>
-        <li><a href="#sha"><span>SHA Home</span><span>SHA Wellness</span></a></li>
-        <li><a href="#sha-ds"><span>SHA Design System</span><span>SHA Wellness</span></a></li>
-        <li><a href="#mynow"><span>MyNow</span><span>Inditex</span></a></li>
-        <li><a href="#chat"><span>Chat</span><span>Inditex</span></a></li>
-      </ul>
-    </div>
+    <p data-roca>Soy Sofigs, senior product designer.</p>
   </section>
 
   <section id="casos" aria-labelledby="t-casos">
@@ -440,6 +425,7 @@ h2.medio{font:inherit;font-size:var(--t-cuerpo);letter-spacing:0}
 
     <!-- Para poner tu imagen: cambia el archivo de prototipo/imagenes/ y borra la línea <figcaption> -->
     <article class="capa liquen caso" id="boutique">
+      <p class="seccion" data-roca aria-hidden="true">Casos</p>
       <h3 class="grande" data-roca><a href="#sha-boutique" data-abre tabindex="-1">SHA Boutique</a></h3>
       <p class="quien" data-roca><span>SHA Wellness</span> <span>Abril y mayo de 2026</span></p>
       <figure class="carta abre-der"><a class="marco" href="#sha-boutique" data-abre tabindex="-1" aria-hidden="true"><img src="imagenes/boutique/objetivos.jpg" alt=""></a></figure>
@@ -496,6 +482,7 @@ h2.medio{font:inherit;font-size:var(--t-cuerpo);letter-spacing:0}
   </section>
 
   <section class="capa brote sobre" id="sobre-mi" aria-label="Sobre mí">
+    <p class="seccion" data-roca aria-hidden="true">Sobre mí</p>
     <h2 class="enorme" data-roca>Soy Sofigs, senior product designer.</h2>
     <p class="hace medio" data-roca>Investigo, diseño y acompaño el desarrollo, de la primera pregunta al sistema de diseño.</p>
     <p class="cree medio" data-roca>Creo en los equipos colaborativos y los procesos honestos.</p>
@@ -512,7 +499,7 @@ h2.medio{font:inherit;font-size:var(--t-cuerpo);letter-spacing:0}
   </section>
 
   <section class="capa arena dibujos" id="ilustracion" aria-labelledby="t-ilustracion">
-    <h2 class="grande" id="t-ilustracion" data-roca>Ilustración</h2>
+    <h2 class="seccion" id="t-ilustracion" data-roca>Ilustración</h2>
     <p class="ver" data-roca><a class="boton" href="#galeria" data-abre>Ver toda la galería</a></p>
     <ul class="sub piezas">
       <li><button class="pieza" type="button"><img src="imagenes/galeria/nutria.jpg" loading="lazy" width="1080" height="810" alt="Dos nutrias nadan bajo el agua junto a dos truchas moteadas."></button></li>
@@ -525,6 +512,7 @@ h2.medio{font:inherit;font-size:var(--t-cuerpo);letter-spacing:0}
   </section>
 
   <section class="capa roca contacto" id="contacto" aria-labelledby="t-contacto">
+    <p class="seccion" data-roca aria-hidden="true">Contacto</p>
     <div class="sub">
       <h2 class="enorme" id="t-contacto" data-roca>¿Hablamos?</h2>
       <p class="correo medio" data-roca><a class="boton" href="mailto:deusdeceptordesign@gmail.com">deusdeceptordesign@gmail.com</a></p>
@@ -1056,15 +1044,6 @@ addEventListener('keydown',function(e){if(e.key==='Escape'&&!visor.open)cierra(e
 addEventListener('popstate',function(){viaja(HASH[location.hash]||'inicio')});
 history.scrollRestoration='manual';
 
-/* ================= ÍNDICE DE PORTADA: enseña la imagen y tiñe el fondo con el color del caso ================= */
-var fotos=$$('.asoma img');
-$$('.indice a').forEach(function(a,i){
-  function entra(){fotos.forEach(function(f,k){f.classList.toggle('si',k===i)});tinte.k=i+1;tinte.meta=.42;despierta()}
-  function sale(){fotos[i].classList.remove('si');tinte.meta=0;despierta()}
-  a.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse')entra()});a.addEventListener('pointerleave',sale);
-  a.addEventListener('focus',function(){if(a.matches(':focus-visible'))entra()});a.addEventListener('blur',sale);
-});
-
 /* ================= VISOR DE ILUSTRACIONES ================= */
 var visor=$('#visor'), grupo=[], cual=0;
 function muestra(i){
@@ -1172,44 +1151,13 @@ function cuadro(ahora){
   if(lentos>50&&escala>.26){escala=escala>.4?.36:.25;lentos=0;tamanoGL()}
 }
 
-/* ================= ANTES Y DESPUÉS, Y SEPARADORES ================= */
-/* Un separador en cada unión entre secciones, y ninguno igual a otro */
-var LINEAS=7, juntas=[];
-$$('.pagina').forEach(function(pagina){
-  $$('.capa',pagina).slice(1).forEach(function(capa,i){
-    var j=document.createElement('div');
-    j.className='junta'+(i===0&&pagina.id==='inicio'?' primera':'');j.setAttribute('aria-hidden','true');
-    j.innerHTML='<svg>'+'<path/>'.repeat(LINEAS)+'</svg>';
-    capa.append(j);juntas.push({caja:j,semilla:juntas.length*7.2+pagina.id.length});   // la semilla hace distinto cada dibujo
-  });
+/* ================= ANTES Y DESPUÉS, Y SECCIÓN ACTUAL ================= */
+/* El menú marca la sección que cruza el centro de la pantalla */
+if(window.IntersectionObserver)$$('nav a',barra).forEach(function(a){
+  new IntersectionObserver(function(e){
+    if(e[e.length-1].isIntersecting)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');
+  },{rootMargin:'-50% 0px -50% 0px'}).observe($(a.getAttribute('href')));
 });
-/* pasa: 0 cuando la unión asoma por abajo, 1 cuando sale por arriba. Las líneas se abren al cruzar el centro. */
-function dibujaEstratos(j,ancho,alto,pasa){
-  var abre=.35+.65*Math.sin(Math.PI*pasa), s=j.semilla+pasa*.8;
-  $$('path',j.caja).forEach(function(linea,k){
-    var d='',n=Math.ceil(ancho/24);
-    for(var i=0;i<=n;i++){
-      var x=ancho*i/n, u=x/(500+ancho*.35);
-      var centro=Math.sin(u*2.1+s)*.16+Math.sin(u*4.3-s*1.7)*.06;
-      var hueco=.012+.115*abre*Math.pow(.5+.5*Math.sin(u*2.9+s*1.3),2);
-      d+=(i?'L':'M')+x.toFixed(1)+' '+(alto*(.5+centro+(k-(LINEAS-1)/2)*hueco)).toFixed(2);
-    }
-    linea.setAttribute('d',d);
-  });
-}
-function mueveJuntas(todas){
-  var alto=innerHeight;
-  juntas.map(function(j){return [j,j.caja.getBoundingClientRect()]}).forEach(function(x){
-    var j=x[0],r=x[1];if(!r.width||(!todas&&(r.bottom<-60||r.top>alto+60)))return;
-    var pasa=prefiere.matches?.5:Math.max(0,Math.min(1,1-(r.top+r.height/2)/alto));
-    dibujaEstratos(j,r.width,r.height,pasa);
-  });
-}
-var juntaPedida=0;
-addEventListener('scroll',function(){if(!juntaPedida)juntaPedida=requestAnimationFrame(function(){juntaPedida=0;mueveJuntas()})},{passive:true});
-if(window.ResizeObserver)new ResizeObserver(function(){mueveJuntas(true)}).observe($('#contenido'));
-new MutationObserver(function(){mueveJuntas(true)}).observe(RAIZ,{attributes:true,attributeFilter:['data-vista']});
-mueveJuntas(true);
 
 $$('.compara input').forEach(function(i){
   i.addEventListener('input',function(){i.parentNode.style.setProperty('--corte',i.value+'%')});
