@@ -94,11 +94,14 @@ h2.medio{font:inherit;font-size:var(--t-cuerpo);letter-spacing:0}
 .caso::before{content:"";position:absolute;inset:0 calc(var(--margen) - var(--hueco)/2);z-index:-1;opacity:0;pointer-events:none;transition:opacity .6s;
   background:repeating-linear-gradient(90deg,currentColor 0 1px,transparent 1px calc((100% - 1px)/12))}
 
-/* ---------- 4. MENÚ: una banda de cristal estrecha y recta, de lado a lado, que sigue las 12 columnas.
+/* ---------- 4. MENÚ: una banda estrecha y transparente, con una línea fina debajo, que sigue las 12 columnas.
+   Solo se tiñe cuando pasa una imagen o un titular por detrás (.con-foto), para que se siga leyendo.
    Se aparta al bajar y vuelve al subir. ---------- */
 .barra{position:absolute;top:0;left:0;right:0;z-index:5;font-size:.875rem;
-  background:color-mix(in srgb,var(--barra) var(--vidrio),transparent);-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);
-  transition:transform .45s var(--sale),background-color .6s}
+  background:color-mix(in srgb,var(--barra) var(--vidrio),transparent);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);
+  border-bottom:1px solid color-mix(in srgb,var(--tinta) 45%,transparent);transition:transform .45s var(--sale),background-color .4s}
+.con-gl .barra:not(.con-foto){background-color:transparent}
+.con-gl .barra:not(.fija){-webkit-backdrop-filter:none;backdrop-filter:none}
 .js .barra{position:fixed}
 .barra>a{grid-column:1/5}
 .barra nav{grid-column:5/13;display:grid;grid-template-columns:subgrid}
@@ -107,7 +110,14 @@ h2.medio{font:inherit;font-size:var(--t-cuerpo);letter-spacing:0}
 .barra a:focus-visible{outline-offset:-2px}
 .barra a[aria-current]{text-decoration-color:currentColor}   /* la sección en la que estás */
 @media (hover:hover){.barra a:hover{text-decoration-color:currentColor}}
-.barra .cerrar{display:none;grid-column:11/13}
+.barra .cerrar{display:none;grid-column:9/12}
+.barra>*{grid-row:1}
+.idioma{display:none;grid-column:12;justify-self:end}
+.js .idioma{display:flex;gap:10px}
+.idioma button{padding:9px 2px;margin-inline:-2px;min-width:24px;line-height:20px;text-decoration:underline 1px transparent;text-underline-offset:.4em;transition:text-decoration-color .3s}
+.idioma button[aria-pressed=true]{text-decoration-color:currentColor}
+@media (hover:hover){.idioma button:hover{text-decoration-color:currentColor}}
+@media (max-width:1000px){.idioma button[aria-pressed=true]{display:none}}   /* con poco sitio, solo el idioma al que puedes cambiar */
 .barra.oculta:not(:focus-within){transform:translateY(-101%)}
 .js:not([data-vista=inicio]) .barra .cerrar{display:block}
 .js:not([data-vista=inicio]) .barra nav{display:none}
@@ -305,7 +315,7 @@ h2.medio{font:inherit;font-size:var(--t-cuerpo);letter-spacing:0}
 @media (max-width:760px){
   .barra{display:flex;justify-content:space-between;column-gap:10px;font-size:clamp(.72rem,3.6vw,.875rem)}
   .barra nav{display:contents}
-  .barra a{padding-block:12px}
+  .barra a,.idioma button{padding-block:12px}
   .portada{padding-block:17svh 88px}
   .portada h1 span:nth-child(n){grid-column:1/13}
   .portada h1 span:last-child{margin-top:.7em}
@@ -410,14 +420,15 @@ h2.medio{font:inherit;font-size:var(--t-cuerpo);letter-spacing:0}
   <a href="#arriba">Sofigs</a>
   <a class="cerrar" href="#sha" id="cerrar">Volver al inicio</a>
   <nav aria-label="Principal"><a href="#casos">Casos</a><a href="#sobre-mi">Sobre mí</a><a href="#ilustracion">Ilustración</a><a href="#contacto">Contacto</a></nav>
+  <div class="idioma" role="group" aria-label="Idioma, language"><button type="button" lang="es" aria-pressed="true" aria-label="ES, español">ES</button><button type="button" lang="en" aria-pressed="false" aria-label="EN, English">EN</button></div>
 </header>
 
 <main id="contenido" tabindex="-1">
 <div id="inicio" class="pagina">
 
   <section class="capa cielo portada" id="arriba">
-    <h1 class="sub enorme"><span data-roca>Ordeno productos digitales complejos.</span> <span data-roca>Y les doy carácter.</span></h1>
-    <p data-roca>Soy Sofigs, senior product designer.</p>
+    <h1 class="sub enorme"><span data-roca>Buenos productos para las personas.</span> <span data-roca>Buena huella en los equipos.</span></h1>
+    <p data-roca>Soy Sofigs, senior product designer. ¡Encantada!</p>
   </section>
 
   <section id="casos" aria-labelledby="t-casos">
@@ -809,6 +820,7 @@ precision highp float; precision highp sampler2D;
 const int M=14;
 uniform sampler2D uPaisaje,uErosion; uniform vec2 uRes,uTam; uniform float uVel,uTic,uDesliza;
 uniform vec4 uRoca[M]; uniform float uLim[M];
+uniform vec2 uBarra;   // menú: su límite de luz y cuánto se nota (0 escondido, 1 a la vista)
 out vec4 o;
 float azar(vec2 p){ vec3 q=fract(vec3(p.xyx)*.1031); q+=dot(q,q.yzx+33.33); return fract((q.x+q.y)*q.z); }
 float ruido(vec2 p){ vec2 i=floor(p),f=fract(p); f=f*f*(3.-2.*f);
@@ -820,6 +832,15 @@ float halo(vec2 P,vec4 r,float ancho){
   d+=smoothstep(0.,90.,d)*((ruido(r2*.0061)-.5)*150.+(ruido(r2.yx*.013+7.)-.5)*60.);
   float k=1.-clamp(d/ancho,0.,1.); return k*k*k*(k*(k*6.-15.)+10.);
 }
+// Limita la luz (lim>0) o la sombra (lim<0) para que el texto de encima siempre contraste
+vec3 acota(vec3 c,float lim,float k){
+  c=min(c,1.); float L=dot(c,vec3(.2126,.7152,.0722)); vec3 s;
+  if(lim>0.) s=c*(lim*(1.-exp(-L/lim))/max(L,1e-4));
+  else { float m=-lim, n=min(m+.05*log(1.+exp((L-m)/.05)),.97); s=n>L?mix(c,vec3(1.),(n-L)/max(1.-L,1e-3)):c; }
+  if(lim>0.){ vec3 v=s*vec3(.74,1.07,.98);                      // lo arena, al oscurecerse, tira a verde y no a marrón
+    s=mix(s,v*dot(s,vec3(.2126,.7152,.0722))/max(dot(v,vec3(.2126,.7152,.0722)),1e-4),smoothstep(-.02,.06,s.r-s.g*.82)); }
+  return mix(c,s,k);
+}
 void main(){
   vec2 uv=gl_FragCoord.xy/uTam, P=vec2(uv.x,1.-uv.y)*uRes, g=floor(P*1.25);
   vec2 j=vec2(azar(g),azar(g+71.7))-.5;
@@ -828,6 +849,7 @@ void main(){
   float calma=0.;
   for(int i=0;i<M;i++){ if(uLim[i]==0.) continue; vec4 r=uRoca[i];
     calma=max(calma,halo(P,r,uLim[i]<0.?210.:400.)); }
+  float menu=halo(P,vec4(0.,-60.,uRes.x,48.),190.)*uBarra.y; calma=max(calma,menu);
   vec4 t=mix(textureLod(uPaisaje,uv+j*(8.+a*40.)/uRes,0.),textureLod(uPaisaje,uv+j*90./uRes,3.2),calma*.85);
   vec3 c=pow(t.rgb,vec3(2.2));
   float gr=(azar(g+uTic*13.7)+azar(g*1.7+uTic*7.1+5.)-1.);              // grano fino
@@ -837,13 +859,9 @@ void main(){
   // Contraste: cerca de cada texto limitamos la luz (lim>0) o la sombra (lim<0)
   for(int i=0;i<M;i++){ float lim=uLim[i]; if(lim==0.) continue;
     float k=halo(P,uRoca[i],430.); if(k<=0.) continue;
-    c=min(c,1.); float L=dot(c,vec3(.2126,.7152,.0722)); vec3 s;
-    if(lim>0.) s=c*(lim*(1.-exp(-L/lim))/max(L,1e-4));
-    else { float m=-lim, n=min(m+.05*log(1.+exp((L-m)/.05)),.97); s=n>L?mix(c,vec3(1.),(n-L)/max(1.-L,1e-3)):c; }
-    if(lim>0.){ vec3 v=s*vec3(.74,1.07,.98);                      // lo arena, al oscurecerse, tira a verde y no a marrón
-      s=mix(s,v*dot(s,vec3(.2126,.7152,.0722))/max(dot(v,vec3(.2126,.7152,.0722)),1e-4),smoothstep(-.02,.06,s.r-s.g*.82)); }
-    c=mix(c,s,k);
+    c=acota(c,lim,k);
   }
+  if(menu>0.) c=acota(c,uBarra.x,menu);
   // salida en sRGB exacto, para que el contraste calculado sea el real
   c=clamp(c,0.,1.); o=vec4(mix(c*12.92,1.055*pow(c,vec3(1./2.4))-.055,step(.0031308,c)),1.);
 }
@@ -918,14 +936,15 @@ function mide(){
 }
 
 /* ================= CABECERA: se aparta al bajar y vuelve al subir ================= */
-var oculta=false, yBarra=0;
+var oculta=false, yBarra=0, vBarra=1, limAntes=0, FOTOS='.carta,.pieza,.foto,.compara,.clip,.enorme,.grande,.nueve';   // lo que estorba detrás del menú
+function hayFoto(){return $$(FOTOS,VISTAS[vista].el).some(function(f){var r=f.getBoundingClientRect();return r.height&&r.top<barra.offsetHeight+24&&r.bottom>-24})}
 function cabecera(y){
   var base=VISTAS[vista].base, n=VISTAS[vista].capas.length, i=0;
   for(var k=1;k<n;k++) if(y+30>bordes[base+k]) i=k;
   var nombre=ORDEN[base+i];
   if(Math.abs(y-yBarra)>8){oculta=y>yBarra&&y>80;yBarra=y}
   if(y<=80) oculta=false;
-  barra.className='barra '+nombre+(y>40?' fija':'')+(oculta?' oculta':'');
+  barra.className='barra '+nombre+(y>40?' fija':'')+(oculta?' oculta':'')+(!oculta&&hayFoto()?' con-foto':'');
   return CAPAS[nombre][2];
 }
 
@@ -1007,11 +1026,12 @@ document.addEventListener('focusin',function(e){
 /* ================= ENTRAR Y SALIR DEL CASO ================= */
 function cambiaVista(n){
   vista=n;RAIZ.dataset.vista=n;var fuera=n!=='inicio';if(fuera)ultimaB=n;
-  document.title=fuera?VISTAS[n].nombre:'Sofigs, senior product designer';
+  ponTitulo();
   if(fuera)$('#cerrar').href=VISTAS[n].vuelve;
   mide();salta(fuera?0:guardado);
   scrollAntes=window.scrollY;if(fuera)scrollB=0;else scrollA=guardado;
 }
+function ponTitulo(){document.title=vista==='inicio'?'Sofigs, senior product designer':t(VISTAS[vista].nombre)}
 function viaja(n,x,y){
   quiere=n;
   if(viaje||n===vista) return;                      // si hay un viaje en marcha, al acabar se revisa
@@ -1044,11 +1064,174 @@ addEventListener('keydown',function(e){if(e.key==='Escape'&&!visor.open)cierra(e
 addEventListener('popstate',function(){viaja(HASH[location.hash]||'inicio')});
 history.scrollRestoration='manual';
 
+/* ================= IDIOMAS =================
+   La página está escrita en español. Aquí va cada texto y su versión en inglés.
+   Si cambias una frase en español, cámbiala también aquí, a la izquierda: si no coincide, se queda sin traducir. */
+var idioma='es', EN={
+  "Saltar al contenido":"Skip to content",
+  "Volver al inicio":"Back to home",
+  "Casos":"Work",
+  "Sobre mí":"About",
+  "Ilustración":"Illustration",
+  "Contacto":"Contact",
+  "Buenos productos para las personas.":"Good products for people.",
+  "Buena huella en los equipos.":"A good mark on teams.",
+  "Soy Sofigs, senior product designer. ¡Encantada!":"I’m Sofigs, senior product designer. Nice to meet you!",
+  "Abril y mayo de 2026":"April and May 2026",
+  "Una tienda de suplementos que se compra como en una consulta: primero eliges qué quieres mejorar.":"A supplement store that works like a consultation: first you choose what you want to improve.",
+  "Salud":"Health",
+  "Ver el caso SHA Boutique":"View SHA Boutique",
+  "El rediseño que lleva la web de una clínica de longevidad del wellness a la ciencia.":"The redesign that takes a longevity clinic’s website from wellness to science.",
+  "Rediseño web":"Web redesign",
+  "Reservas online":"Online booking",
+  "Ver el caso SHA Home":"View SHA Home",
+  "Fecha pendiente":"Date to be confirmed",
+  "Imagen provisional":"Placeholder image",
+  "Un único sistema de diseño para varias webs y herramientas de la clínica.":"A single design system for several of the clinic’s websites and tools.",
+  "Herramientas":"Tools",
+  "Disponible más adelante":"Coming later",
+  "Un asistente que reúne tareas e incidencias dentro del software interno de Inditex.":"An assistant that brings tasks and issues together inside Inditex’s internal software.",
+  "Herramienta interna":"Internal tool",
+  "Gestión de tareas":"Task management",
+  "La mensajería integrada en el software interno de Inditex.":"Messaging built into Inditex’s internal software.",
+  "Mensajería":"Messaging",
+  "Soy Sofigs, senior product designer.":"I’m Sofigs, senior product designer.",
+  "Investigo, diseño y acompaño el desarrollo, de la primera pregunta al sistema de diseño.":"I research, design and support development, from the first question to the design system.",
+  "Creo en los equipos colaborativos y los procesos honestos.":"I believe in collaborative teams and honest processes.",
+  "Experiencia":"Experience",
+  "Docencia de Design Systems":"Teaching Design Systems",
+  "2024 – hoy":"2024 – now",
+  "Dirección del área gráfica":"Head of graphic design",
+  "Diseño y maquetación":"Design and layout",
+  "Proyectos para SHA Wellness, Inditex, Iberdrola, Mapfre, CaixaBank, Repsol y BP, entre otros.":"Projects for SHA Wellness, Inditex, Iberdrola, Mapfre, CaixaBank, Repsol and BP, among others.",
+  "Ver toda la galería":"View the full gallery",
+  "¿Hablamos?":"Shall we talk?",
+  "Has tocado fondo. En el buen sentido.":"You’ve hit rock bottom. In a good way.",
+  "Volver arriba":"Back to top",
+  "Parar el fondo":"Pause background",
+  "Mover el fondo":"Play background",
+  "El rediseño de la web de una clínica de longevidad.":"The website redesign for a longevity clinic.",
+  "Problema":"Problem",
+  "SHA lleva años reposicionándose, de wellness holístico a optimización de la salud y la longevidad. Cada giro deja a la web contando algo que la marca ya no es.":"SHA has spent years repositioning itself, from holistic wellness to health optimisation and longevity. Each shift leaves the website describing something the brand no longer is.",
+  "Proceso":"Process",
+  "Tres perfiles con motivaciones opuestas.":"Three profiles with opposing motivations.",
+  "El ejecutivo en crisis":"The executive in crisis",
+  "Busca alivio inmediato.":"Wants immediate relief.",
+  "El principiante":"The beginner",
+  "Necesita que alguien le guíe.":"Needs someone to guide them.",
+  "El optimizador":"The optimiser",
+  "Quiere resultados medibles.":"Wants measurable results.",
+  "2025, tras el rediseño":"2025, after the redesign",
+  "Decisión clave":"Key decision",
+  "Ordenar la web por lo que cada persona necesita resolver, con la autoridad médica por delante.":"Organise the website around what each person needs to solve, with medical authority up front.",
+  "Motor de reservas":"Booking engine",
+  "Resultado":"Result",
+  "de sesiones que llegan al motor de reservas":"sessions reaching the booking engine",
+  "+18 %":"+18%",
+  "de conversión online":"online conversion",
+  "+21 %":"+21%",
+  "Último trimestre de 2025 frente a la media del año. Trabajo del equipo de Elastic Heads.":"Last quarter of 2025 compared with the year’s average. Work by the Elastic Heads team.",
+  "Volver a los casos":"Back to work",
+  "La tienda online de una clínica de longevidad, pensada como una consulta.":"A longevity clinic’s online store, designed like a consultation.",
+  "Antes":"Before",
+  "Después":"After",
+  "Cliente":"Client",
+  "Fechas":"Dates",
+  "Mi papel":"My role",
+  "Senior product designer en Elastic Heads: liderar el proyecto y crear el sistema de diseño":"Senior product designer at Elastic Heads: leading the project and creating the design system",
+  "Lo que en consulta pautaba un médico, en la web era un producto más en la estantería.":"What a doctor prescribed in consultation was just another product on the shelf online.",
+  "La tienda, antes del rediseño":"The store before the redesign",
+  "productos concentraban hasta el 60 % de las ventas online. El resto del catálogo sumaba ruido.":"products made up as much as 60% of online sales. The rest of the catalogue added noise.",
+  "Reducir el catálogo y ordenarlo para tres formas de comprar.":"Reduce the catalogue and organise it around three ways of buying.",
+  "El paciente fiel":"The loyal patient",
+  "Ya confía en la clínica. Solo quiere reponer rápido.":"Already trusts the clinic. Just wants to restock quickly.",
+  "La ejecutiva recomendada":"The referred executive",
+  "Necesita entender la ciencia antes de decidir.":"Needs to understand the science before deciding.",
+  "El viajero de lujo":"The luxury traveller",
+  "No conoce la clínica. Entra por la estética.":"Doesn’t know the clinic. Drawn in by the aesthetics.",
+  "Ya no buscas un producto. Eliges qué quieres mejorar.":"You no longer look for a product. You choose what you want to improve.",
+  "El problema":"The problem",
+  "Los beneficios":"The benefits",
+  "La ciencia":"The science",
+  "El modo de uso":"How to use it",
+  "Las pruebas clínicas":"The clinical evidence",
+  "Pausar vídeo":"Pause video",
+  "Ver vídeo":"Play video",
+  "Sistema de diseño":"Design system",
+  "Creado a la vez que las pantallas, no al final.":"Built alongside the screens, not at the end.",
+  "La ciencia por delante.":"Science first.",
+  "La exclusividad como valor.":"Exclusivity as a value.",
+  "Ninguna urgencia artificial.":"No artificial urgency.",
+  "Un mes. Tres equipos.":"One month. Three teams.",
+  "Una tienda en producción.":"One store in production.",
+  "Del 7 de abril al 7 de mayo de 2026 cambió la plataforma, la marca y la forma de vender. El sistema de diseño queda listo para crecer con el catálogo.":"Between 7 April and 7 May 2026, the platform, the brand and the way of selling all changed. The design system is ready to grow with the catalogue.",
+  "Visitar la tienda":"Visit the store",
+  "(se abre en otra pestaña)":"(opens in a new tab)",
+  "Trabajo del equipo de Elastic Heads, con Esmartia en el desarrollo.":"Work by the Elastic Heads team, with development by Esmartia.",
+  "Siguiente caso: SHA Home":"Next: SHA Home",
+  "También en Instagram:":"Also on Instagram:",
+  "Anterior":"Previous",
+  "Siguiente":"Next",
+  "Cerrar":"Close",
+  "Principal":"Main",
+  "Tipo de proyecto":"Project type",
+  "Imagen":"Image",
+  "de":"of",
+  "Dos nutrias nadan bajo el agua junto a dos truchas moteadas.":"Two otters swimming underwater beside two speckled trout.",
+  "Un bosque verde con troncos altos y manchas de sol.":"A green forest with tall trunks and patches of sunlight.",
+  "Dos lienzos que forman un solo paisaje: montañas, un lago y auroras verdes.":"Two canvases forming a single landscape: mountains, a lake and green auroras.",
+  "Dos flores rojas sobre un cielo que pasa del azul al naranja.":"Two red flowers against a sky shifting from blue to orange.",
+  "Olas oscuras con espuma en un cuadro redondo con marco de madera.":"Dark waves with foam in a round painting with a wooden frame.",
+  "Un gato naranja sentado sobre un dragón verde entre ramas.":"An orange cat sitting on a green dragon among branches.",
+  "La portada de SHA en un portátil: una vista aérea de la clínica y el lema Live better and longer.":"SHA’s home page on a laptop: an aerial view of the clinic and the tagline Live better and longer.",
+  "Pantallas de la web de SHA en 2023: fondo claro, tonos crema y una lista larga de beneficios.":"Screens from SHA’s website in 2023: light background, cream tones and a long list of benefits.",
+  "Pantallas tras el rediseño: fondo azul noche, titulares grandes y datos médicos en primer plano.":"Screens after the redesign: midnight blue background, large headlines and medical data in the foreground.",
+  "El motor de reservas en un móvil, con destino, fechas y huéspedes.":"The booking engine on a phone, with destination, dates and guests.",
+  "Antes: una portada clara con botes de suplementos y el titular All your health needs.":"Before: a light home page with supplement jars and the headline All your health needs.",
+  "Después: una pareja entre hojas verdes y el titular Esplendor de longevidad.":"After: a couple among green leaves and the headline Esplendor de longevidad.",
+  "Comparar la tienda antes y después":"Compare the store before and after",
+  "La tienda anterior: páginas blancas con fotos de producto, fichas largas y un carrito.":"The previous store: white pages with product photos, long product pages and a basket.",
+  "Pantallas de la nueva tienda: ficha de Healthspan en móvil, buscador por objetivos de salud y artículos.":"Screens from the new store: the Healthspan product page on mobile, search by health goal and articles.",
+  "Orden de la ficha de producto":"Product page order",
+  "Recorrido por la ficha de un producto en el móvil":"A walkthrough of a product page on mobile",
+  "Tarjetas de la nueva gama de suplementos, con una cápsula en cada una":"Cards for the new supplement range, each with a capsule",
+  "Tres reglas del proyecto":"Three project rules",
+  "Un cuaderno abierto con árboles amarillos y rocas, junto a tubos de pintura y pinceles.":"An open sketchbook with yellow trees and rocks, beside paint tubes and brushes.",
+  "Una casa antigua con torre, en grises, bajo un cielo cubierto.":"An old house with a tower, in greys, under an overcast sky.",
+  "Gaviotas sobre una costa rocosa, pintadas en una rodaja de tronco.":"Seagulls over a rocky coast, painted on a slice of tree trunk.",
+  "Un boceto a línea de un islote, sujeto delante del islote real.":"A line sketch of an islet, held up in front of the real one.",
+  "SHA Home, caso de Sofigs":"SHA Home, a project by Sofigs",
+  "SHA Boutique, caso de Sofigs":"SHA Boutique, a project by Sofigs",
+  "Ilustración, Sofigs":"Illustration, Sofigs",
+  "Ilustración ampliada":"Enlarged illustration",
+  "Soy Sofigs, senior product designer. Investigo, diseño y acompaño el desarrollo, de la primera pregunta al sistema de diseño.":"I’m Sofigs, senior product designer. I research, design and support development, from the first question to the design system."
+};
+function t(texto){return idioma==='en'&&EN[texto]||texto}
+var piezas=[];   // cada trozo de texto de la página, con su original
+(function(){
+  var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n,x;
+  while(n=w.nextNode()){x=n.data.trim();if(EN[x])(function(n,x,todo){piezas.push(function(){n.data=todo.replace(x,function(){return t(x)})})})(n,x,n.data)}
+  ['alt','aria-label','content'].forEach(function(a){$$('['+a+']').forEach(function(e){
+    var x=e.getAttribute(a);if(EN[x])piezas.push(function(){e.setAttribute(a,t(x))})})});
+})();
+function ponIdioma(v){
+  idioma=v;RAIZ.lang=v;piezas.forEach(function(f){f()});
+  $$('.idioma button').forEach(function(b){b.setAttribute('aria-pressed',b.lang===v)});
+  ponTitulo();
+  document.dispatchEvent(new Event('idioma'));   // avisa a los botones que cambian de texto solos
+}
+$$('.idioma button').forEach(function(b){b.addEventListener('click',function(){
+  ponIdioma(b.lang);recoloca();
+  if(!b.offsetParent)$('.idioma button:not([lang='+b.lang+'])').focus({preventScroll:true});
+  try{localStorage.setItem('idioma',b.lang)}catch(e){}
+  try{var u=new URL(location.href);if(u.searchParams.has('lang')){u.searchParams.set('lang',b.lang);history.replaceState(history.state,'',u)}}catch(e){}
+})});
+
 /* ================= VISOR DE ILUSTRACIONES ================= */
 var visor=$('#visor'), grupo=[], cual=0;
 function muestra(i){
   cual=(i+grupo.length)%grupo.length;var im=$('img',grupo[cual]);
-  $('img',visor).src=im.src;$('img',visor).alt=im.alt;$('p',visor).textContent='Imagen '+(cual+1)+' de '+grupo.length;   // solo para lectores de pantalla
+  $('img',visor).src=im.src;$('img',visor).alt=im.alt;$('p',visor).textContent=t('Imagen')+' '+(cual+1)+' '+t('de')+' '+grupo.length;   // solo para lectores de pantalla
 
 }
 $$('.pieza').forEach(function(b){b.addEventListener('click',function(){
@@ -1060,9 +1243,10 @@ visor.addEventListener('close',function(){if(grupo[cual])grupo[cual].focus({prev
 /* ================= MODO CALMA ================= */
 var boton=$('#calma');
 function ponCalma(v){calma=v;boton.setAttribute('aria-pressed',v);despierta();
-  boton.textContent=v?'Mover el fondo':'Parar el fondo';if(v){fantasma=null;vel=0}}
+  boton.textContent=t(v?'Mover el fondo':'Parar el fondo');if(v){fantasma=null;vel=0}}
 boton.addEventListener('click',function(){ponCalma(!calma)});
 prefiere.addEventListener('change',function(e){ponCalma(e.matches)});
+document.addEventListener('idioma',function(){boton.textContent=t(calma?'Mover el fondo':'Parar el fondo')});
 
 /* ================= BUCLE: un solo requestAnimationFrame ================= */
 var antes=0, reloj=20, lentos=0, nace=performance.now(), pedido=0;
@@ -1093,6 +1277,8 @@ function cuadro(ahora){
     if(k>=1){viaje=null;enfoca();if(quiere!==vista)viaja(quiere)}
   }
   var limBarra=cabecera(y);
+  if(limBarra*limAntes<0)vBarra=0;limAntes=limBarra;   // cambia de texto claro a oscuro: vuelve a entrar poco a poco
+  vBarra=calma?(oculta?0:1):vBarra+((oculta?0:1)-vBarra)*(1-Math.exp(-dt*9));
 
   if(!gl) return;
   var fuerza=0,tope=0,radio=AJUSTES.radio*Math.min(W,H*.9)*(W<760?1.5:1);
@@ -1140,7 +1326,7 @@ function cuadro(ahora){
   gl.uniform2f(u.uRes,W,H);gl.uniform2f(u.uTam,canvas.width,canvas.height);
   gl.uniform1f(u.uVel,vel);gl.uniform1f(u.uTic,calma?1:Math.floor(reloj*12)%97);gl.uniform1f(u.uDesliza,y%4096);
   var rect=new Float32Array(14*4),lim=new Float32Array(14),n=0;
-  if(!oculta&&y<=40){rect.set([0,-60,W,54],0);lim[0]=limBarra;n=1}
+  gl.uniform2f(u.uBarra,limBarra,vBarra);
   if(!RAIZ.classList.contains('viajando')) rocas.forEach(function(r){
     if(n<14&&r.Y-y>-90&&r.y-y<H+90){rect.set([r.x,r.y-y,r.X,r.Y-y],n*4);lim[n]=r.lim;n++}});
   gl.uniform4fv(u.uRoca,rect);gl.uniform1fv(u.uLim,lim);
@@ -1166,8 +1352,8 @@ $$('.compara input').forEach(function(i){
 /* ================= VÍDEOS: solo se mueven cuando están a la vista, y siempre se pueden pausar ================= */
 $$('.clip').forEach(function(f){
   var v=$('video',f), b=$('button',f), parado=prefiere.matches, visible=false;
-  function pon(){b.textContent=parado?'Ver vídeo':'Pausar vídeo';if(visible&&!parado){var p=v.play();if(p)p.catch(function(){})}else v.pause()}
-  b.addEventListener('click',function(){parado=!parado;pon()});
+  function pon(){b.textContent=t(parado?'Ver vídeo':'Pausar vídeo');if(visible&&!parado){var p=v.play();if(p)p.catch(function(){})}else v.pause()}
+  b.addEventListener('click',function(){parado=!parado;pon()});document.addEventListener('idioma',pon);
   new IntersectionObserver(function(e){visible=e[0].isIntersecting;pon()},{threshold:.25}).observe(v);
   pon();
 });
@@ -1185,6 +1371,10 @@ RAIZ.addEventListener('pointerleave',function(){luz.classList.remove('si')});
 new MutationObserver(function(){(visor.open?visor:document.body).appendChild(luz)}).observe(visor,{attributes:true,attributeFilter:['open']});
 
 /* ================= ARRANQUE ================= */
+/* Idioma: manda la dirección (?lang=en), luego lo último que elegiste y, si no, español */
+(function(){var v=(location.search.match(/[?&]lang=(es|en)/)||[])[1];
+  if(!v)try{v=localStorage.getItem('idioma')}catch(e){}
+  if(v==='en')ponIdioma('en')})();
 try{preparaGL()}catch(err){console.warn('Fondo vivo no disponible:',err.message);gl=null;RAIZ.classList.remove('con-gl')}
 canvas.addEventListener('webglcontextlost',function(e){e.preventDefault();gl=null;RAIZ.classList.remove('con-gl')});
 function recoloca(){mide();tamanoGL()}
