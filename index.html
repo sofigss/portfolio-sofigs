@@ -200,19 +200,11 @@ h2.medio{font:inherit;font-size:var(--t-cuerpo);letter-spacing:0}
 .voces:not(.a-la-vista) .nombre::after,.voces:has(:focus-visible) .nombre::after,.en-calma .nombre::after{animation-play-state:paused!important}
 @media (hover:hover){.voces:has(.citas:hover) .nombre::after{animation-play-state:paused!important}}   /* con el ratón sobre la cita, espera */
 @keyframes avanza{from{scale:0 1}to{scale:1 1}}
-/* ENTRADA «NIEBLA»: al llegar con el scroll, las imágenes se revelan con tres manchas que crecen y se juntan,
-   y los textos pasan de borrosos a nítidos sin moverse. Una sola vez. Con movimiento reducido o en calma, no ocurre. */
-@property --k{syntax:"<number>";inherits:false;initial-value:1}
+/* ENTRADA: al llegar con el scroll, cada cosa pasa de borrosa a nítida, sin moverse y una sola vez */
 .espera{opacity:0}
-.aclara{animation:aclara .9s ease-out both;animation-delay:var(--turno,0s)}
-@keyframes aclara{from{opacity:0;filter:blur(9px)}to{opacity:1;filter:blur(0)}}
-.revela{--m:
-    radial-gradient(circle at var(--x,22%) 78%,#000 calc(var(--k)*132% - 32%),transparent calc(var(--k)*132%)),
-    radial-gradient(circle at calc(100% - var(--x,22%)) 30%,#000 calc(var(--k)*95% - 32%),transparent calc(var(--k)*95%)),
-    radial-gradient(circle at 52% 6%,#000 calc(var(--k)*70% - 32%),transparent calc(var(--k)*70%));
-  -webkit-mask-image:var(--m);mask-image:var(--m);animation:revela 2.1s cubic-bezier(.45,.1,.5,1) both;animation-delay:var(--turno,0s)}
-@keyframes revela{from{--k:0}to{--k:1}}
-.en-calma :is(.espera,.aclara,.revela){animation:none;opacity:1;filter:none;-webkit-mask-image:none;mask-image:none}
+.aclara{animation:aclara .9s ease-out both}
+@keyframes aclara{from{opacity:0;filter:blur(12px)}to{opacity:1;filter:blur(0)}}
+.en-calma :is(.espera,.aclara){animation:none;opacity:1;filter:none}
 
 x-palabra{display:inline-block;white-space:nowrap;overflow-x:clip}   /* solo existen mientras un texto se forma al cambiar de idioma */
 html:not([lang=en]) .solo-en,html[lang=en] .solo-es{display:none!important}
@@ -418,6 +410,22 @@ html:not([lang=en]) .solo-en,html[lang=en] .solo-es{display:none!important}
 .contacto{padding-top:calc(var(--entra) + 6svh)}
 .dibujos .ver{margin-block:-9px}   /* la palabra y el botón, en la misma línea */
 
+/* ---------- 13. CASOS APILADOS: cada proyecto se queda fijo en pantalla; al subir el siguiente, se desenfoca y se va.
+   Solo si todos caben en la pantalla (lo decide ponPila, en el script). Si no, uno debajo de otro, como siempre. ---------- */
+.pila::after{content:"";display:block;height:var(--pausa)}
+.pila .caso{position:sticky;top:calc((100svh - var(--alto))/2 + 12px);min-height:0;margin-bottom:calc(100svh - var(--alto) + var(--pausa));padding-block:7svh}
+.pila .caso:last-of-type{margin-bottom:0}
+.pila .caso>:not(.carta){opacity:var(--ve,1);filter:var(--borroso,none)}
+.pila .caso .carta{opacity:var(--ve-foto,1);filter:var(--borrosa,none)}
+.pila #boutique{padding-top:9svh}
+.pila #boutique .seccion{top:1.5svh}
+.midiendo .caso{position:relative!important;top:0!important}   /* un instante, para saber su sitio natural */
+@media (max-width:760px){
+  .pila .caso{padding-block:3svh}
+  .pila #boutique{padding-top:7.5svh}
+  .pila .caso .carta{aspect-ratio:4/3!important;max-height:42svh}
+}
+
 </style>
 </head>
 <body>
@@ -479,7 +487,7 @@ html:not([lang=en]) .solo-en,html[lang=en] .solo-es{display:none!important}
     </article>
 
     <article class="capa sedimento caso" id="mynow">
-      <h3 class="grande" data-roca>MyNow</h3>
+      <h3 class="grande" data-roca>ITX MyNow</h3>
       <p class="quien" data-roca><span>Inditex</span> <span>2023 – 2024</span></p>
       <figure class="carta abre-der"><div class="marco"><img src="imagenes/mynow.jpg" alt=""></div><figcaption>Imagen provisional</figcaption></figure>
       <div class="que" data-roca>
@@ -490,7 +498,7 @@ html:not([lang=en]) .solo-en,html[lang=en] .solo-es{display:none!important}
     </article>
 
     <article class="capa oxido caso" id="chat">
-      <h3 class="grande" data-roca>Chat</h3>
+      <h3 class="grande" data-roca>ITX Chat</h3>
       <p class="quien" data-roca><span>Inditex</span> <span>2023 – 2024</span></p>
       <figure class="carta abre-izq"><div class="marco"><img src="imagenes/chat.jpg" alt=""></div><figcaption>Imagen provisional</figcaption></figure>
       <div class="que" data-roca>
@@ -964,13 +972,50 @@ function despierta(){activo=performance.now()}
 /* ================= MEDIR LA PÁGINA ================= */
 function posicion(el){var x=0,y=0,e=el;while(e){x+=e.offsetLeft;y+=e.offsetTop;e=e.offsetParent}return {x:x,y:y}}
 var canvas=$('#fondo');
-function mide(){
+/* Los casos apilados se quedan fijos: para saber su sitio en la página, se sueltan un instante */
+var casos=$('#casos'), pilaCasos=$$('.caso',casos), sitio=[], fija=[], pantalla=1;
+var PAUSA=.3;   // cuánto scroll se queda quieto cada proyecto, en pantallas
+casos.style.setProperty('--pausa',PAUSA*100+'svh');
+function apilados(){return casos.classList.contains('pila')}
+function natural(f){casos.classList.add('midiendo');var r=f();casos.classList.toggle('midiendo',false);return r}
+function ponPila(){
+  if(vista!=='inicio')return;
+  pantalla=parseFloat(getComputedStyle($('#arriba')).minHeight)||innerHeight;   // el alto con las barras del navegador a la vista
+  casos.classList.toggle('pila',!prefiere.matches);
+  var altos=pilaCasos.map(function(c){return c.offsetHeight});
+  if(altos.some(function(a){return a+24>pantalla}))casos.classList.toggle('pila',false);
+  pilaCasos.forEach(function(c,i){c.style.setProperty('--alto',altos[i]+'px')});
+  fija=altos.map(function(a){return (pantalla-a)/2+12});
+}
+/* Qué se ve de cada proyecto según el scroll: 0 nada, 1 todo */
+function apila(y){
+  if(vista!=='inicio'||!apilados())return;
+  pilaCasos.forEach(function(c,i){
+    var llega=(y-sitio[i]+fija[i])/pantalla, sigue=i+1<pilaCasos.length?(y-sitio[i+1]+fija[i+1])/pantalla:-2;   // -1: aún abajo; 0: en su sitio
+    var ve=Math.min(limita((llega+.66)/.36,0,1),limita(((W>760?-.62:-.52)-sigue)/.33,0,1));
+    var foto=W>760?limita((-.08-sigue)/.5,0,1):ve;   // en pantallas anchas, la foto siguiente se coloca encima de esta
+    var clave=ve.toFixed(3)+foto.toFixed(3);if(c.dataset.ve===clave)return;c.dataset.ve=clave;
+    c.style.setProperty('--ve',ve);c.style.setProperty('--ve-foto',foto);
+    c.style.setProperty('--borroso',ve<1?'blur('+((1-ve)*12).toFixed(1)+'px)':'none');
+    c.style.setProperty('--borrosa',foto<1?'blur('+((1-foto)*16).toFixed(1)+'px)':'none');
+  });
+}
+/* A qué altura de la página hay que ir para ver un elemento */
+function lugar(el){var i=pilaCasos.indexOf(el);return i>=0&&apilados()?sitio[i]-fija[i]:natural(function(){return posicion(el).y})}
+/* Con el teclado, al llegar a un proyecto que aún no está en su sitio, la página va hasta él */
+casos.addEventListener('focusin',function(e){
+  var c=e.target.closest('.caso');if(c&&apilados()&&e.target.matches(':focus-visible'))salta(lugar(c));
+});
+
+function mide(){ponPila();natural(midePagina)}
+function midePagina(){
   W=RAIZ.clientWidth; H=canvas.clientHeight||window.innerHeight;
   var V=VISTAS[vista];
+  if(vista==='inicio')sitio=pilaCasos.map(function(c){return posicion(c).y});
   V.capas.forEach(function(s,i){bordes[V.base+i]=posicion(s).y});
   rocas=$$('[data-roca]',V.el).map(function(el){
     var p=posicion(el),lim=CAPAS[claseCapa(el.closest('.capa'))][2];
-    return {x:p.x-14,y:p.y-14,X:p.x+el.offsetWidth+14,Y:p.y+el.offsetHeight+14,lim:lim};
+    return {x:p.x-14,y:p.y-14,X:p.x+el.offsetWidth+14,Y:p.y+el.offsetHeight+14,lim:lim,caso:pilaCasos.indexOf(el.closest('.capa'))};
   });
   despierta();
 }
@@ -1383,6 +1428,7 @@ function cuadro(ahora){
     if(k>=.8) RAIZ.classList.remove('viajando');
     if(k>=1){viaje=null;enfoca();if(quiere!==vista)viaja(quiere)}
   }
+  apila(y);
   var limBarra=cabecera(y);
   if(limBarra*limAntes<0)vBarra=0;limAntes=limBarra;   // cambia de texto claro a oscuro: vuelve a entrar poco a poco
   vBarra=calma?(oculta?0:1):vBarra+((oculta?0:1)-vBarra)*(1-Math.exp(-dt*9));
@@ -1435,7 +1481,13 @@ function cuadro(ahora){
   var rect=new Float32Array(14*4),lim=new Float32Array(14),n=0;
   gl.uniform2f(u.uBarra,limBarra,vBarra);
   if(!RAIZ.classList.contains('viajando')) rocas.forEach(function(r){
-    if(n<14&&r.Y-y>-90&&r.y-y<H+90){rect.set([r.x,r.y-y,r.X,r.Y-y],n*4);lim[n]=r.lim;n++}});
+    var yy=y, k=r.caso;
+    if(k>=0&&apilados()){   // un caso apilado: se queda en su sitio hasta que llega el siguiente
+      var ultimo=k===sitio.length-1;
+      if(!ultimo&&y>sitio[k+1]-fija[k+1])return;
+      yy=Math.min(y,sitio[k]-fija[k]);if(ultimo)yy+=Math.max(0,y-yy-pantalla*PAUSA);
+    }
+    if(n<14&&r.Y-yy>-90&&r.y-yy<H+90){rect.set([r.x,r.y-yy,r.X,r.Y-yy],n*4);lim[n]=r.lim;n++}});
   gl.uniform4fv(u.uRoca,rect);gl.uniform1fv(u.uLim,lim);
   gl.drawArrays(gl.TRIANGLES,0,3);
 
@@ -1487,30 +1539,20 @@ $$('.clip').forEach(function(f){
   if(window.IntersectionObserver)new IntersectionObserver(function(e){caja.classList.toggle('a-la-vista',e[e.length-1].isIntersecting)},{threshold:.4}).observe(caja);
 })();
 
-/* ================= ENTRADA «NIEBLA»: cada cosa aparece una vez, al llegar con el scroll ================= */
-(function(){
-  if(!window.IntersectionObserver||calma)return;
-  var IMAGENES='.carta .marco,.pieza,.foto img,.compara .caja,.clip video';
-  function prepara(que,clase,parte){
-    var ojo=new IntersectionObserver(function(lista){
-      var turno=0;
-      lista.forEach(function(e){
-        if(!e.isIntersecting)return;
-        var el=e.target;ojo.unobserve(el);
-        el.style.setProperty('--turno',Math.min(turno++,6)*.09+'s');   // lo que llega a la vez, entra seguido
-        el.classList.replace('espera',clase);
-        el.addEventListener('animationend',function(a){if(a.target===el&&a.animationName===clase)el.classList.toggle(clase,false)});
-      });
-    },{threshold:parte});
-    $$(que).forEach(function(el,i){
-      var c=el.getBoundingClientRect();
-      if(c.height&&c.top<innerHeight)return;   // lo que ya se ve al abrir la página no espera
-      el.style.setProperty('--x',[22,70,38,84][i%4]+'%');
-      el.classList.add('espera');ojo.observe(el);
-    });
-  }
-  prepara(IMAGENES,'revela',.12);
-  prepara('[data-roca]','aclara',0);
+/* ================= ENTRADA: cada cosa se enfoca una vez, al llegar con el scroll. Los casos apilados van aparte (apila) ================= */
+if(window.IntersectionObserver&&!calma)(function(){
+  ponPila();
+  var ojo=new IntersectionObserver(function(lista){lista.forEach(function(e){
+    if(!e.isIntersecting)return;
+    ojo.unobserve(e.target);e.target.classList.replace('espera','aclara');
+  })});
+  document.addEventListener('animationend',function(e){if(e.animationName==='aclara')e.target.classList.toggle('aclara',false)});
+  $$('[data-roca],.carta .marco,.pieza,.foto img,.compara .caja,.clip video').forEach(function(el){
+    if(el.closest('.pila'))return;
+    var c=el.getBoundingClientRect();
+    if(c.height&&c.top<innerHeight)return;   // lo que ya se ve al abrir la página no espera
+    el.classList.add('espera');ojo.observe(el);
+  });
 })();
 
 /* ================= BOTONES: al posicionarse encima, el texto se descifra de izquierda a derecha ================= */
@@ -1551,11 +1593,11 @@ canvas.addEventListener('webglcontextlost',function(e){e.preventDefault();gl=nul
 function recoloca(){mide();tamanoGL()}
 addEventListener('resize',recoloca);
 if(window.ResizeObserver)new ResizeObserver(function(){mide()}).observe($('#contenido'));
-if(HASH[location.hash]){quiere=HASH[location.hash];guardado=posicion($(VISTAS[quiere].vuelve)).y;cambiaVista(quiere)}
+if(HASH[location.hash]){quiere=HASH[location.hash];mide();guardado=lugar($(VISTAS[quiere].vuelve));cambiaVista(quiere)}
 recoloca();
 if(document.fonts&&document.fonts.ready) document.fonts.ready.then(recoloca);
 addEventListener('load',function(){recoloca();
-  var d=location.hash&&vista==='inicio'&&$(location.hash);if(d)salta(posicion(d).y);scrollAntes=window.scrollY});
+  var d=location.hash&&vista==='inicio'&&$(location.hash);if(d)salta(lugar(d));scrollAntes=window.scrollY});
 document.addEventListener('visibilitychange',function(){
   cancelAnimationFrame(pedido);if(!document.hidden){antes=performance.now();despierta();pedido=requestAnimationFrame(cuadro)}});
 boton.setAttribute('aria-pressed',calma);
