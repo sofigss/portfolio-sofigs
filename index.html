@@ -122,6 +122,7 @@ h2.medio{font:inherit;font-size:var(--t-cuerpo);letter-spacing:0}
 @media (hover:hover){.idioma button:hover{text-decoration-color:currentColor}}
 @media (max-width:1000px){.idioma button[aria-pressed=true]{display:none}}   /* con poco sitio, solo el idioma al que puedes cambiar */
 .barra.oculta:not(:focus-within){transform:translateY(-101%)}
+.barra .abre{display:none}   /* solo en móvil */
 .js:not([data-vista=inicio]) .barra .cerrar{display:block}
 .js:not([data-vista=inicio]) .barra nav{display:none}
 
@@ -174,8 +175,8 @@ h2.medio{font:inherit;font-size:var(--t-cuerpo);letter-spacing:0}
 @media (hover:hover){.trayecto:has(li:hover) li:not(:hover){opacity:.8}}
 .sobre .clientes{grid-column:5/11;margin-top:-9svh}
 
-/* OPINIONES: la cita a la izquierda y los nombres a la derecha. La línea del nombre avanza y, al llenarse, pasa a la siguiente.
-   Se detiene al posicionarse encima, fuera de la vista o al elegir un nombre. */
+/* OPINIONES: la cita a la izquierda y los nombres a la derecha. La barrita del nombre avanza y, al llenarse, pasa a la siguiente.
+   Espera con el ratón sobre la cita, con el teclado en los nombres y fuera de la vista. */
 .voces{margin-top:4svh;row-gap:0}
 .dice{grid-column:1/9;padding-right:calc(var(--hueco)*2)}
 .nombres{grid-column:9/13}
@@ -194,11 +195,26 @@ h2.medio{font:inherit;font-size:var(--t-cuerpo);letter-spacing:0}
 .nombre .mas>span span{display:block}
 .nombre .mas>span span:first-child{padding-top:6px}
 .nombre[aria-pressed=true] .mas{grid-template-rows:1fr;visibility:visible}
-.nombre::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:currentColor;scale:0 1;transform-origin:0 0}
-.nombre[aria-pressed=true]::after{animation:avanza 10s linear forwards}
-.voces.elegida .nombre[aria-pressed=true]::after{animation:none;scale:1 1}
-.voces:not(.a-la-vista) .nombre::after,.voces:hover .nombre::after,.voces:focus-within .nombre::after,.en-calma .nombre::after{animation-play-state:paused!important}
+.nombre::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:3px;background:currentColor;scale:0 1;transform-origin:0 0}   /* la barrita de progreso */
+.nombre[aria-pressed=true]::after{animation:avanza var(--tiempo,10s) linear forwards}
+.voces:not(.a-la-vista) .nombre::after,.voces:has(:focus-visible) .nombre::after,.en-calma .nombre::after{animation-play-state:paused!important}
+@media (hover:hover){.voces:has(.citas:hover) .nombre::after{animation-play-state:paused!important}}   /* con el ratón sobre la cita, espera */
 @keyframes avanza{from{scale:0 1}to{scale:1 1}}
+/* ENTRADA «NIEBLA»: al llegar con el scroll, las imágenes se revelan con tres manchas que crecen y se juntan,
+   y los textos pasan de borrosos a nítidos sin moverse. Una sola vez. Con movimiento reducido o en calma, no ocurre. */
+@property --k{syntax:"<number>";inherits:false;initial-value:1}
+.espera{opacity:0}
+.aclara{animation:aclara .9s ease-out both;animation-delay:var(--turno,0s)}
+@keyframes aclara{from{opacity:0;filter:blur(9px)}to{opacity:1;filter:blur(0)}}
+.revela{--m:
+    radial-gradient(circle at var(--x,22%) 78%,#000 calc(var(--k)*132% - 32%),transparent calc(var(--k)*132%)),
+    radial-gradient(circle at calc(100% - var(--x,22%)) 30%,#000 calc(var(--k)*95% - 32%),transparent calc(var(--k)*95%)),
+    radial-gradient(circle at 52% 6%,#000 calc(var(--k)*70% - 32%),transparent calc(var(--k)*70%));
+  -webkit-mask-image:var(--m);mask-image:var(--m);animation:revela 2.1s cubic-bezier(.45,.1,.5,1) both;animation-delay:var(--turno,0s)}
+@keyframes revela{from{--k:0}to{--k:1}}
+.en-calma :is(.espera,.aclara,.revela){animation:none;opacity:1;filter:none;-webkit-mask-image:none;mask-image:none}
+
+x-palabra{display:inline-block;white-space:nowrap;overflow-x:clip}   /* solo existen mientras un texto se forma al cambiar de idioma */
 html:not([lang=en]) .solo-en,html[lang=en] .solo-es{display:none!important}
 
 .dibujos{padding-block:22svh;row-gap:6svh}
@@ -319,6 +335,18 @@ html:not([lang=en]) .solo-en,html[lang=en] .solo-es{display:none!important}
   .barra{display:flex;justify-content:space-between;column-gap:10px;font-size:clamp(.72rem,3.6vw,.875rem)}
   .barra nav{display:contents}
   .barra a,.idioma button{padding-block:12px}
+  /* Menú de móvil: arriba, la marca, el idioma y «Menú». Al abrirlo, el paisaje se desenfoca y las secciones salen abajo, cerca del pulgar */
+  .js .barra{column-gap:22px;font-size:.9375rem}
+  .js .barra>a:first-child{margin-right:auto}
+  .js .barra .idioma{order:1}
+  .js[data-vista=inicio] .barra .abre{display:block;order:2;padding:12px 0;line-height:20px;min-width:3.6em;text-align:right}
+  .js[data-vista=inicio] .barra nav{position:fixed;inset:0;height:100vh;height:100dvh;z-index:-1;display:flex;flex-direction:column;justify-content:flex-end;gap:6px;
+    padding:80px var(--margen) max(9vh,env(safe-area-inset-bottom));background:color-mix(in srgb,var(--barra) 86%,transparent);-webkit-backdrop-filter:blur(28px);backdrop-filter:blur(28px);
+    visibility:hidden;opacity:0;transition:opacity .35s,visibility .35s}
+  .js .barra nav a{align-self:stretch;padding:10px 0;font-size:2.125rem;line-height:1.2;letter-spacing:-.02em;text-decoration-thickness:1px;text-underline-offset:.22em}
+  .js.menu{overflow:hidden}
+  .js.menu .barra{transform:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background-color:transparent!important}
+  .js.menu .barra nav{visibility:visible!important;opacity:1!important}
   /* Todo a una columna y desde el mismo borde */
   .capa>*,.sub>*,.datos>*{grid-column:1/13!important}
   :is(.capa,.sub,.datos)>:not(.boton){padding-right:0}
@@ -399,7 +427,8 @@ html:not([lang=en]) .solo-en,html[lang=en] .solo-es{display:none!important}
 <header class="barra cielo" id="barra">
   <a href="#arriba">Sofigs</a>
   <a class="cerrar" href="#sha" id="cerrar">Volver al inicio</a>
-  <nav aria-label="Principal"><a href="#casos">Casos</a><a href="#sobre-mi">Sobre mí</a><a href="#ilustracion">Ilustración</a><a href="#contacto">Contacto</a></nav>
+  <button class="abre" id="abre" type="button" aria-expanded="false" aria-controls="secciones">Menú</button>
+  <nav id="secciones" aria-label="Principal"><a href="#casos">Casos</a><a href="#sobre-mi">Sobre mí</a><a href="#ilustracion">Ilustración</a><a href="#contacto">Contacto</a></nav>
   <div class="idioma" role="group" aria-label="Idioma, language"><button type="button" lang="es" aria-pressed="true" aria-label="ES, español">ES</button><button type="button" lang="en" aria-pressed="false" aria-label="EN, English">EN</button></div>
 </header>
 
@@ -832,12 +861,13 @@ float azar(vec2 p){ vec3 q=fract(vec3(p.xyx)*.1031); q+=dot(q,q.yzx+33.33); retu
 float ruido(vec2 p){ vec2 i=floor(p),f=fract(p); f=f*f*(3.-2.*f);
   return mix(mix(azar(i),azar(i+vec2(1,0)),f.x),mix(azar(i+vec2(0,1)),azar(i+vec2(1,1)),f.x),f.y); }
 // Zona alrededor de un texto: borde ancho e irregular, para que no se note ningún rectángulo
-float halo(vec2 P,vec4 r,float ancho){
+float lejos(vec2 P,vec4 r){
   float d=length(max(max(r.xy-P,P-r.zw),0.));
   vec2 r2=mat2(.8,.6,-.6,.8)*P;
   d+=smoothstep(0.,90.,d)*((ruido(r2*.0061)-.5)*150.+(ruido(r2.yx*.013+7.)-.5)*60.);
-  float k=1.-clamp(d/ancho,0.,1.); return k*k*k*(k*(k*6.-15.)+10.);
+  return max(d,0.);
 }
+float halo(float d,float ancho){ float k=1.-clamp(d/ancho,0.,1.); return k*k*k*(k*(k*6.-15.)+10.); }
 // Limita la luz (lim>0) o la sombra (lim<0) para que el texto de encima siempre contraste
 vec3 acota(vec3 c,float lim,float k){
   c=min(c,1.); float L=dot(c,vec3(.2126,.7152,.0722)); vec3 s;
@@ -852,10 +882,12 @@ void main(){
   vec2 j=vec2(azar(g),azar(g+71.7))-.5;
   float a=texture(uPaisaje,uv).a;                                       // cuánto grano pide esta capa
   // Calma: alrededor de cada texto el fondo se desenfoca y pierde grano
-  float calma=0.;
-  for(int i=0;i<M;i++){ if(uLim[i]==0.) continue; vec4 r=uRoca[i];
-    calma=max(calma,halo(P,r,uLim[i]<0.?210.:400.)); }
-  float menu=halo(P,vec4(0.,-60.,uRes.x,48.),190.)*uBarra.y; calma=max(calma,menu);
+  float calma=0., dist[M], dOscuro=1e5, dClaro=1e5;                     // distancia al texto oscuro y al texto claro más cercanos
+  for(int i=0;i<M;i++){ dist[i]=1e5; if(uLim[i]==0.) continue;
+    dist[i]=lejos(P,uRoca[i]);
+    if(uLim[i]<0.) dOscuro=min(dOscuro,dist[i]); else dClaro=min(dClaro,dist[i]);
+    calma=max(calma,halo(dist[i],uLim[i]<0.?210.:400.)); }
+  float menu=halo(lejos(P,vec4(0.,-60.,uRes.x,48.)),190.)*uBarra.y; calma=max(calma,menu);
   vec4 t=mix(textureLod(uPaisaje,uv+j*(8.+a*40.)/uRes,0.),textureLod(uPaisaje,uv+j*90./uRes,3.2),calma*.85);
   vec3 c=pow(t.rgb,vec3(2.2));
   float gr=(azar(g+uTic*13.7)+azar(g*1.7+uTic*7.1+5.)-1.);              // grano fino
@@ -864,7 +896,9 @@ void main(){
   c=max(c,0.);
   // Contraste: cerca de cada texto limitamos la luz (lim>0) o la sombra (lim<0)
   for(int i=0;i<M;i++){ float lim=uLim[i]; if(lim==0.) continue;
-    float k=halo(P,uRoca[i],430.); if(k<=0.) continue;
+    // Si cerca hay un texto claro y otro oscuro, cada uno manda en su zona y el cambio ocurre en el hueco entre ambos
+    float otro=lim<0.?dClaro:dOscuro, mio=lim<0.?dOscuro:dClaro;
+    float k=halo(dist[i],430.)*smoothstep(.06,.94,otro/max(otro+mio,1e-3)); if(k<=0.) continue;
     c=acota(c,lim,k);
   }
   if(menu>0.) c=acota(c,uBarra.x,menu);
@@ -953,6 +987,18 @@ function cabecera(y){
   barra.className='barra '+nombre+(y>40?' fija':'')+(oculta?' oculta':'')+(!oculta&&hayFoto()?' con-foto':'');
   return CAPAS[nombre][2];
 }
+
+/* ================= MENÚ DE MÓVIL ================= */
+var abre=$('#abre');
+function ponMenu(si){
+  RAIZ.classList.toggle('menu',si);$('#contenido').inert=$('.salto').inert=si;   // con el menú abierto, lo de detrás no se puede tocar
+  abre.setAttribute('aria-expanded',si);abre.textContent=t(si?'Cerrar':'Menú');
+}
+abre.addEventListener('click',function(){ponMenu(!RAIZ.classList.contains('menu'))});
+barra.addEventListener('click',function(e){if(e.target.closest('a'))ponMenu(false)});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&RAIZ.classList.contains('menu')){ponMenu(false);abre.focus()}});
+document.addEventListener('idioma',function(){abre.textContent=t(RAIZ.classList.contains('menu')?'Cerrar':'Menú')});
+matchMedia('(max-width:760px)').addEventListener('change',function(){ponMenu(false)});
 
 /* ================= WEBGL ================= */
 var gl=null, P={}, T={}, escala=.5, dpr=1, mapaW=1, mapaH=1, flotante=false;
@@ -1189,6 +1235,7 @@ var idioma='es', EN={
   "Anterior":"Previous",
   "Siguiente":"Next",
   "Cerrar":"Close",
+  "Menú":"Menu",
   "Principal":"Main",
   "Tipo de proyecto":"Project type",
   "Imagen":"Image",
@@ -1236,8 +1283,52 @@ function ponIdioma(v){
   ponTitulo();
   document.dispatchEvent(new Event('idioma'));   // avisa a los botones que cambian de texto solos
 }
+/* Al cambiar de idioma, los textos que están en pantalla se forman de izquierda a derecha y de arriba abajo, como los botones.
+   Mientras dura, cada palabra ocupa ya su hueco definitivo (<x-palabra>): las líneas no saltan. Al acabar, todo vuelve a ser texto normal. */
+var SIGNOS='/*#=+%&<>_', acabaForma=null;
+function signos(texto){return texto.replace(/[^\s]/g,function(){return SIGNOS[Math.random()*SIGNOS.length|0]})}
+function textosALaVista(){
+  var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n,r=document.createRange(),lista=[];
+  while(n=w.nextNode()){
+    if(!n.data.trim()||n.parentNode.closest('script,style,.sr,.idioma')||!n.parentNode.getClientRects().length||getComputedStyle(n.parentNode).visibility==='hidden')continue;
+    r.selectNodeContents(n);var c=r.getBoundingClientRect();
+    if(c.width&&c.bottom>0&&c.top<innerHeight)lista.push({n:n,texto:n.data,alto:c.top/innerHeight});
+  }
+  return lista;
+}
+function forma(antes){
+  var viejos=new Map(antes.map(function(x){return [x.n,x.texto]})), r=document.createRange(), palabras=[];
+  var nuevos=textosALaVista().filter(function(x){return viejos.get(x.n)!==x.texto});
+  nuevos.forEach(function(x){   // primero se mide todo…
+    x.trozos=x.texto.split(/([ \n\t]+)/);var i=0;
+    x.anchos=x.trozos.map(function(p){r.setStart(x.n,i);r.setEnd(x.n,i+=p.length);var c=r.getClientRects();return p.trim()&&c.length===1?c[0].width:0});
+  });
+  nuevos.forEach(function(x){   // …y después se cambia
+    x.caja=document.createElement('x-forma');x.caja.setAttribute('aria-hidden','true');var i=0;
+    x.trozos.forEach(function(p,k){
+      if(x.anchos[k]){var e=document.createElement('x-palabra');e.style.width=x.anchos[k]-.02+'px';palabras.push({e:e,p:p,desde:i,total:x.texto.length,espera:limita(x.alto,0,1)*250});x.caja.append(e)}
+      else x.caja.append(p);
+      i+=p.length;
+    });
+    x.n.data='';x.n.after(x.caja);
+  });
+  var t0=performance.now(), anda;
+  acabaForma=function(){clearTimeout(anda);acabaForma=null;nuevos.forEach(function(x){if(x.caja.isConnected)x.caja.replaceWith();x.n.data=x.texto})};
+  (function paso(){
+    var pasado=performance.now()-t0;
+    if(pasado>=700)return acabaForma();
+    palabras.forEach(function(w){
+      var hechas=limita(Math.floor((pasado-w.espera)/450*w.total)-w.desde,0,w.p.length);
+      if(hechas<w.p.length||w.e.textContent!==w.p)w.e.textContent=w.p.slice(0,hechas)+signos(w.p.slice(hechas));
+    });
+    anda=setTimeout(paso,45);
+  })();
+}
 $$('.idioma button').forEach(function(b){b.addEventListener('click',function(){
+  if(acabaForma)acabaForma();
+  var antes=calma||b.lang===idioma?null:textosALaVista();
   ponIdioma(b.lang);recoloca();
+  if(antes)forma(antes);
   if(!b.offsetParent)$('.idioma button:not([lang='+b.lang+'])').focus({preventScroll:true});
   try{localStorage.setItem('idioma',b.lang)}catch(e){}
   try{var u=new URL(location.href);if(u.searchParams.has('lang')){u.searchParams.set('lang',b.lang);history.replaceState(history.state,'',u)}}catch(e){}
@@ -1374,33 +1465,65 @@ $$('.clip').forEach(function(f){
   pon();
 });
 
-/* ================= OPINIONES: cambian solas cuando se llena la línea del nombre ================= */
+/* ================= OPINIONES: cambian solas cuando se llena la barrita del nombre ================= */
 (function(){
   var caja=$('#voces'), citas=$$('.cita',caja), nombres=$$('.nombre',caja);
-  function pasa(i){
+  /* Cada cita dura lo que se tarda en leerla: 4 segundos más 0,3 por palabra, y nunca menos de 8 */
+  function tiempos(){citas.forEach(function(c,i){
+    var palabras=$('blockquote',c).textContent.trim().split(/\s+/).length;
+    nombres[i].style.setProperty('--tiempo',Math.max(8,Math.round(4+palabras*.3))+'s');
+  })}
+  tiempos();document.addEventListener('idioma',tiempos);
+  function pasa(i,elegida){
+    $('.citas',caja).setAttribute('aria-live',elegida?'polite':'off');   // el lector de pantalla solo avisa si la has elegido tú
     i=i%citas.length;$('#cuenta').textContent=i+1;
     citas.forEach(function(c,k){c.classList.toggle('si',k===i)});
     nombres.forEach(function(n,k){n.setAttribute('aria-pressed',k===i)});
   }
   nombres.forEach(function(n,i){
     n.addEventListener('animationend',function(){pasa(i+1)});
-    n.addEventListener('click',function(){caja.classList.add('elegida');$('.citas',caja).setAttribute('aria-live','polite');pasa(i)});   // si eliges tú, ya no cambia sola
+    n.addEventListener('click',function(){pasa(i,true)});   // si eliges una, su barrita empieza de cero y luego sigue
   });
   if(window.IntersectionObserver)new IntersectionObserver(function(e){caja.classList.toggle('a-la-vista',e[e.length-1].isIntersecting)},{threshold:.4}).observe(caja);
 })();
 
+/* ================= ENTRADA «NIEBLA»: cada cosa aparece una vez, al llegar con el scroll ================= */
+(function(){
+  if(!window.IntersectionObserver||calma)return;
+  var IMAGENES='.carta .marco,.pieza,.foto img,.compara .caja,.clip video';
+  function prepara(que,clase,parte){
+    var ojo=new IntersectionObserver(function(lista){
+      var turno=0;
+      lista.forEach(function(e){
+        if(!e.isIntersecting)return;
+        var el=e.target;ojo.unobserve(el);
+        el.style.setProperty('--turno',Math.min(turno++,6)*.09+'s');   // lo que llega a la vez, entra seguido
+        el.classList.replace('espera',clase);
+        el.addEventListener('animationend',function(a){if(a.target===el&&a.animationName===clase)el.classList.toggle(clase,false)});
+      });
+    },{threshold:parte});
+    $$(que).forEach(function(el,i){
+      var c=el.getBoundingClientRect();
+      if(c.height&&c.top<innerHeight)return;   // lo que ya se ve al abrir la página no espera
+      el.style.setProperty('--x',[22,70,38,84][i%4]+'%');
+      el.classList.add('espera');ojo.observe(el);
+    });
+  }
+  prepara(IMAGENES,'revela',.12);
+  prepara('[data-roca]','aclara',0);
+})();
+
 /* ================= BOTONES: al posicionarse encima, el texto se descifra de izquierda a derecha ================= */
-var SIGNOS='/*#=+%&<>_';
 $$('.boton').forEach(function(b){
   var nodo=[].filter.call(b.childNodes,function(n){return n.nodeType===3&&n.data.trim()})[0], anda=0;
   if(nodo)b.addEventListener('pointerenter',function(e){
-    if(e.pointerType!=='mouse'||calma||anda) return;
+    if(e.pointerType!=='mouse'||calma||anda||acabaForma) return;
     var bien=nodo.data, t0=performance.now();
     b.style.width=b.getBoundingClientRect().width+'px';   // el ancho no cambia mientras tanto
     (function signo(){
       var k=(performance.now()-t0)/380, hasta=Math.floor(k*bien.length);
       if(k>=1){nodo.data=bien;b.style.width='';anda=0;return}
-      nodo.data=bien.slice(0,hasta)+bien.slice(hasta).replace(/[^\s]/g,function(){return SIGNOS[Math.random()*SIGNOS.length|0]});
+      nodo.data=bien.slice(0,hasta)+signos(bien.slice(hasta));
       anda=setTimeout(signo,45);
     })();
   });
