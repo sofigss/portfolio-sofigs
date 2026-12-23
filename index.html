@@ -5,7 +5,7 @@
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sofigs, senior product designer</title>
-<meta name="description" content="Soy Sofigs, senior product designer. Investigo, diseño y acompaño el desarrollo, de la primera pregunta al sistema de diseño.">
+<meta name="description" content="Soy Sofi, senior product designer. Investigo, diseño y acompaño el desarrollo, de la primera pregunta al sistema de diseño.">
 <link rel="preload" href="fuentes/circular-book.woff" as="font" type="font/woff" crossorigin>
 <style>
 @font-face{font-family:"Circular";src:url("fuentes/circular-book.woff") format("woff");font-weight:400;font-display:swap}
@@ -73,15 +73,15 @@ h2.medio{font:inherit;font-size:var(--t-cuerpo);letter-spacing:0}
 @media (hover:hover){.enlace:hover{animation:linea .7s var(--sale)}}
 @keyframes linea{0%{background-size:100% 1px;background-position:100% calc(100% - 7px)}45%{background-size:0 1px;background-position:100% calc(100% - 7px)}46%{background-size:0 1px;background-position:0 calc(100% - 7px)}100%{background-size:100% 1px}}
 
-/* ---------- BOTÓN: cuatro esquinas que se abren al posicionarse encima, mientras el fondo se recoge ---------- */
+/* ---------- BOTÓN: en reposo, solo cuatro esquinas. Al posicionarse encima se abren y aparece un fondo suave ---------- */
 .boton{position:relative;isolation:isolate;display:inline-flex;align-items:center;min-height:46px;padding:0 20px;text-decoration:none;white-space:nowrap}
-.boton::before,.boton::after{content:"";position:absolute;z-index:-1;inset:0;transition:inset .35s var(--sale)}
-.boton::before{background:currentColor;opacity:.1}
+.boton::before,.boton::after{content:"";position:absolute;z-index:-1;inset:0;transition:inset .35s var(--sale),opacity .35s}
+.boton::before{background:currentColor;opacity:0}
 .boton::after{--l:linear-gradient(currentColor,currentColor);opacity:.75;   /* las ocho rayitas de las esquinas */
   background:var(--l) 0 0/9px 1px,var(--l) 0 0/1px 9px,var(--l) 100% 0/9px 1px,var(--l) 100% 0/1px 9px,var(--l) 0 100%/9px 1px,var(--l) 0 100%/1px 9px,var(--l) 100% 100%/9px 1px,var(--l) 100% 100%/1px 9px;background-repeat:no-repeat}
-.boton:focus-visible::before,.boton:active::before{inset:3px}
+.boton:focus-visible::before,.boton:active::before{inset:3px;opacity:.1}
 .boton:focus-visible::after{inset:-5px}
-@media (hover:hover){.boton:hover::before{inset:3px}.boton:hover::after{inset:-5px}}
+@media (hover:hover){.boton:hover::before{inset:3px;opacity:.1}.boton:hover::after{inset:-5px}}
 
 /* ---------- LUZ: una claridad acompaña al cursor por detrás de los textos y crece sobre lo que se pulsa ---------- */
 .luz{position:fixed;left:0;top:0;z-index:-1;pointer-events:none;opacity:0;transition:opacity .4s}
@@ -406,7 +406,7 @@ html:not([lang=en]) .solo-en,html[lang=en] .solo-es{display:none!important}
 
   <section class="capa cielo portada" id="arriba">
     <h1 class="enorme"><span data-roca>Buenos productos para las personas.</span> <span data-roca>Buena huella en los equipos.</span></h1>
-    <p data-roca>Soy Sofigs, senior product designer. ¡Encantada!</p>
+    <p data-roca>Soy Sofi, senior product designer. ¡Encantada!</p>
   </section>
 
   <section id="casos" aria-labelledby="t-casos">
@@ -472,7 +472,7 @@ html:not([lang=en]) .solo-en,html[lang=en] .solo-es{display:none!important}
 
   <section class="capa brote sobre" id="sobre-mi" aria-label="Sobre mí">
     <p class="seccion" data-roca aria-hidden="true">Sobre mí</p>
-    <h2 class="enorme" data-roca>Soy Sofigs, senior product designer.</h2>
+    <h2 class="enorme" data-roca>Soy Sofi, senior product designer.</h2>
     <p class="hace medio" data-roca>Investigo, diseño y acompaño el desarrollo, de la primera pregunta al sistema de diseño.</p>
     <p class="cree medio" data-roca>Creo en los equipos colaborativos y los procesos honestos.</p>
     <h3 class="xp" data-roca>Experiencia</h3>
@@ -1074,7 +1074,7 @@ var idioma='es', EN={
   "Contacto":"Contact",
   "Buenos productos para las personas.":"Good products for people.",
   "Buena huella en los equipos.":"A good mark on teams.",
-  "Soy Sofigs, senior product designer. ¡Encantada!":"I’m Sofigs, senior product designer. Nice to meet you!",
+  "Soy Sofi, senior product designer. ¡Encantada!":"I’m Sofi, senior product designer. Nice to meet you!",
   "Abril y mayo de 2026":"April and May 2026",
   "Una tienda de suplementos que se compra como en una consulta: primero eliges qué quieres mejorar.":"A supplement store that works like a consultation: first you choose what you want to improve.",
   "Salud":"Health",
@@ -1093,7 +1093,7 @@ var idioma='es', EN={
   "Gestión de tareas":"Task management",
   "La mensajería integrada en el software interno de Inditex.":"Messaging built into Inditex’s internal software.",
   "Mensajería":"Messaging",
-  "Soy Sofigs, senior product designer.":"I’m Sofigs, senior product designer.",
+  "Soy Sofi, senior product designer.":"I’m Sofi, senior product designer.",
   "Investigo, diseño y acompaño el desarrollo, de la primera pregunta al sistema de diseño.":"I research, design and support development, from the first question to the design system.",
   "Creo en los equipos colaborativos y los procesos honestos.":"I believe in collaborative teams and honest processes.",
   "Experiencia":"Experience",
@@ -1209,7 +1209,7 @@ var idioma='es', EN={
   "SHA Boutique, caso de Sofigs":"SHA Boutique, a project by Sofigs",
   "Ilustración, Sofigs":"Illustration, Sofigs",
   "Ilustración ampliada":"Enlarged illustration",
-  "Soy Sofigs, senior product designer. Investigo, diseño y acompaño el desarrollo, de la primera pregunta al sistema de diseño.":"I’m Sofigs, senior product designer. I research, design and support development, from the first question to the design system."
+  "Soy Sofi, senior product designer. Investigo, diseño y acompaño el desarrollo, de la primera pregunta al sistema de diseño.":"I’m Sofi, senior product designer. I research, design and support development, from the first question to the design system."
 };
 function t(texto){return idioma==='en'&&EN[texto]||texto}
 var piezas=[];   // cada trozo de texto de la página, con su original
