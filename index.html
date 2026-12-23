@@ -399,6 +399,12 @@ h2.medio{font:inherit;font-size:var(--t-cuerpo);letter-spacing:0}
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
+/* ---------- 12. SEPARADORES: líneas finas que se juntan y se abren, como las capas de un corte de tierra.
+   Marcan el paso de una sección a otra. Los dibuja el script en cada unión. ---------- */
+.junta{position:absolute;left:0;right:0;top:0;height:clamp(84px,9vw,130px);translate:0 -50%;pointer-events:none}
+.junta.primera{top:clamp(64px,9svh,90px)}   /* tras la portada baja un poco: el índice llega casi hasta el borde */
+.junta svg{display:block;width:100%;height:100%;overflow:visible;fill:none;stroke:currentColor;stroke-width:1;opacity:.5}
+
 </style>
 </head>
 <body>
@@ -1166,7 +1172,45 @@ function cuadro(ahora){
   if(lentos>50&&escala>.26){escala=escala>.4?.36:.25;lentos=0;tamanoGL()}
 }
 
-/* ================= ANTES Y DESPUÉS ================= */
+/* ================= ANTES Y DESPUÉS, Y SEPARADORES ================= */
+/* Un separador en cada unión entre secciones, y ninguno igual a otro */
+var LINEAS=7, juntas=[];
+$$('.pagina').forEach(function(pagina){
+  $$('.capa',pagina).slice(1).forEach(function(capa,i){
+    var j=document.createElement('div');
+    j.className='junta'+(i===0&&pagina.id==='inicio'?' primera':'');j.setAttribute('aria-hidden','true');
+    j.innerHTML='<svg>'+'<path/>'.repeat(LINEAS)+'</svg>';
+    capa.append(j);juntas.push({caja:j,semilla:juntas.length*7.2+pagina.id.length});   // la semilla hace distinto cada dibujo
+  });
+});
+/* pasa: 0 cuando la unión asoma por abajo, 1 cuando sale por arriba. Las líneas se abren al cruzar el centro. */
+function dibujaEstratos(j,ancho,alto,pasa){
+  var abre=.35+.65*Math.sin(Math.PI*pasa), s=j.semilla+pasa*.8;
+  $$('path',j.caja).forEach(function(linea,k){
+    var d='',n=Math.ceil(ancho/24);
+    for(var i=0;i<=n;i++){
+      var x=ancho*i/n, u=x/(500+ancho*.35);
+      var centro=Math.sin(u*2.1+s)*.16+Math.sin(u*4.3-s*1.7)*.06;
+      var hueco=.012+.115*abre*Math.pow(.5+.5*Math.sin(u*2.9+s*1.3),2);
+      d+=(i?'L':'M')+x.toFixed(1)+' '+(alto*(.5+centro+(k-(LINEAS-1)/2)*hueco)).toFixed(2);
+    }
+    linea.setAttribute('d',d);
+  });
+}
+function mueveJuntas(todas){
+  var alto=innerHeight;
+  juntas.map(function(j){return [j,j.caja.getBoundingClientRect()]}).forEach(function(x){
+    var j=x[0],r=x[1];if(!r.width||(!todas&&(r.bottom<-60||r.top>alto+60)))return;
+    var pasa=prefiere.matches?.5:Math.max(0,Math.min(1,1-(r.top+r.height/2)/alto));
+    dibujaEstratos(j,r.width,r.height,pasa);
+  });
+}
+var juntaPedida=0;
+addEventListener('scroll',function(){if(!juntaPedida)juntaPedida=requestAnimationFrame(function(){juntaPedida=0;mueveJuntas()})},{passive:true});
+if(window.ResizeObserver)new ResizeObserver(function(){mueveJuntas(true)}).observe($('#contenido'));
+new MutationObserver(function(){mueveJuntas(true)}).observe(RAIZ,{attributes:true,attributeFilter:['data-vista']});
+mueveJuntas(true);
+
 $$('.compara input').forEach(function(i){
   i.addEventListener('input',function(){i.parentNode.style.setProperty('--corte',i.value+'%')});
 });
