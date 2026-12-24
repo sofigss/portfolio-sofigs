@@ -145,10 +145,9 @@ h2.medio{font:inherit;font-size:var(--t-cuerpo);letter-spacing:0}
 .portada>.saludo{grid-column:1/5;grid-row:1;padding-right:var(--hueco);text-wrap:wrap}
 .portada h1{grid-column:5/13;grid-row:1;text-wrap:balance}
 .portada>.fuertes{grid-column:5/13;grid-row:2;max-width:39em;margin-top:4svh;text-wrap:pretty}
-/* Invitación a bajar: la palabra no se mueve; solo la flecha, despacio, y se para con el fondo */
-.baja{grid-column:5/9;position:absolute;left:0;bottom:max(2.5svh,16px);display:inline-flex;align-items:center;gap:.6em;min-height:44px;text-decoration:none}
+/* Invitación a bajar: el botón de siempre, con una flecha. Solo se mueve ella, despacio, y se para con el fondo */
+.baja{grid-column:5/9;position:absolute;left:0;bottom:max(2.5svh,16px);gap:.7em}
 .baja svg{width:.8em;height:1.1em;fill:none;stroke:currentColor;stroke-width:1.3;animation:baja 3.6s ease-in-out infinite}
-.baja:hover span{text-decoration:underline;text-underline-offset:.3em;text-decoration-thickness:1px}
 .en-calma .baja svg{animation:none}
 @keyframes baja{0%,100%{translate:0 -2px}50%{translate:0 4px}}
 @media (prefers-reduced-motion:reduce){.baja svg{animation:none}}
@@ -187,6 +186,7 @@ h2.medio{font:inherit;font-size:var(--t-cuerpo);letter-spacing:0}
 .sobre .hace{grid-column:5/9;padding-right:var(--hueco)}
 .sobre .cree{grid-column:9/13}
 .sobre .hace,.sobre .cree{margin-top:-6svh}   /* van con el titular */
+.sobre .retrato{grid-column:5/13;margin-top:-6svh}
 .sobre .xp{grid-column:1/5;font-size:var(--t-cuerpo);line-height:1.5;letter-spacing:0;padding-top:12px}
 .trayecto{grid-column:5/13;display:grid;grid-template-columns:subgrid}
 .trayecto li{grid-column:1/-1;display:grid;grid-template-columns:subgrid;padding-block:12px;border-top:1px solid color-mix(in srgb,currentColor 38%,transparent);transition:opacity .35s}
@@ -528,7 +528,7 @@ html:not([lang=en]) .solo-en,html[lang=en] .solo-es{display:none!important}
     <p class="saludo medio" data-roca>Soy Sofi, senior product designer. ¡Encantada!</p>
     <h1 class="enorme" data-roca>Te acompaño para que tus ideas despeguen, y aprendo contigo por el camino.</h1>
     <p class="fuertes medio" data-roca>Uno a las personas, pongo orden entre las ideas y explico el porqué de cada decisión. Parto de buenas prácticas y referencias, y pregunto antes de dar nada por hecho.</p>
-    <a class="baja" href="#casos" data-roca><span>Baja y te cuento</span><svg viewBox="0 0 12 16" aria-hidden="true"><path d="M6 1v13M1.5 9.5 6 14l4.5-4.5"/></svg></a>
+    <a class="boton baja medio" href="#casos" data-roca>Mira lo que ya ha despegado<svg viewBox="0 0 12 16" aria-hidden="true"><path d="M6 1v13M1.5 9.5 6 14l4.5-4.5"/></svg></a>
   </section>
 
   <section id="casos" aria-labelledby="t-casos">
@@ -597,6 +597,7 @@ html:not([lang=en]) .solo-en,html[lang=en] .solo-es{display:none!important}
     <h2 class="enorme" data-roca>Soy Sofi, senior product designer.</h2>
     <p class="hace medio" data-roca>Investigo, diseño y acompaño el desarrollo, de la primera pregunta al sistema de diseño.</p>
     <p class="cree medio" data-roca>Creo en los equipos colaborativos y los procesos honestos.</p>
+    <figure class="foto retrato"><img src="imagenes/sofi-dibujando.jpg" loading="lazy" width="1800" height="1350" alt="Sofi, de espaldas y con gorra, dibuja en un cuaderno sentada en un muro frente al mar. Delante hay un islote de roca."></figure>
     <h3 class="xp" data-roca>Experiencia</h3>
     <ol class="trayecto" data-roca>
       <li><span>2026/27</span><span>Universidad Europea</span><span>Docencia de Design Systems</span></li>
@@ -1441,7 +1442,8 @@ var idioma='es', EN={
   "Buena huella en los equipos.":"A good mark on teams.",
   "Te acompaño para que tus ideas despeguen, y aprendo contigo por el camino.":"I’m by your side to help your ideas take off, and I learn with you along the way.",
   "Uno a las personas, pongo orden entre las ideas y explico el porqué de cada decisión. Parto de buenas prácticas y referencias, y pregunto antes de dar nada por hecho.":"I bring people together, put ideas in order and explain the why behind every decision. I start from good practice and references, and ask before taking anything for granted.",
-  "Baja y te cuento":"Scroll down, I’ll tell you more",
+  "Mira lo que ya ha despegado":"See what has already taken off",
+  "Sofi, de espaldas y con gorra, dibuja en un cuaderno sentada en un muro frente al mar. Delante hay un islote de roca.":"Sofi, seen from behind and wearing a cap, draws in a sketchbook while sitting on a wall by the sea. There is a rocky islet ahead.",
   "Soy Sofi, senior product designer. ¡Encantada!":"I’m Sofi, senior product designer. Nice to meet you!",
   "Abril y mayo de 2026":"April and May 2026",
   "Una tienda de suplementos que se compra como en una consulta: primero eliges qué quieres mejorar.":"A supplement store that works like a consultation: first you choose what you want to improve.",
