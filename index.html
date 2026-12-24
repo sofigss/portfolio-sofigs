@@ -46,6 +46,9 @@
 .crema    {--tinta:#1f2718;--barra:#d4d7b2;--reserva:linear-gradient(#a9b48c,#dcdcb9)}
 .lago     {--tinta:#ecf6ec;--barra:#25474a;--reserva:linear-gradient(#2b4f51,#20403f)}
 .marea    {--tinta:#ecf6ec;--barra:#24484a;--reserva:linear-gradient(#20403f,#2c5552)}
+.estero   {--tinta:#ecf6ea;--barra:#25463e;--reserva:linear-gradient(#2c5552,#23443c)}
+.junco    {--tinta:#eff6e4;--barra:#304b3a;--reserva:linear-gradient(#23443c,#35523e)}
+.laguna   {--tinta:#ebf6ee;--barra:#234649;--reserva:linear-gradient(#35523e,#254b4c)}
 .bruma    {--tinta:#1b2a26;--barra:#cbd6c8;--reserva:linear-gradient(#b3c2b8,#dde0cc)}
 .prado    {--tinta:#eff6e2;--barra:#2c4a37;--reserva:linear-gradient(#35543f,#25432f)}
 .pinar    {--tinta:#eef6e6;--barra:#24433a;--reserva:linear-gradient(#25432f,#28493f)}
@@ -741,7 +744,7 @@ html:not([lang=en]) .solo-en,html[lang=en] .solo-es{display:none!important}
   </section>
 </article>
 
-<!-- ITX Chat. Datos de su ficha pública en Google Play y App Store, y del CV. Pendiente: contar el proceso y qué hizo Sofigs. -->
+<!-- ITX Chat. Resume docs/casos/itx-chat.md, con lo que contó Sofigs. Si cambia un dato allí, cámbialo también aquí. -->
 <article id="itx-chat" class="pagina lectura" aria-labelledby="t-chat">
   <section class="capa lago apertura">
     <h1 class="enorme" id="t-chat" tabindex="-1" data-roca>ITX Chat</h1>
@@ -749,11 +752,11 @@ html:not([lang=en]) .solo-en,html[lang=en] .solo-es{display:none!important}
     <figure class="carta"><div class="marco"><img src="imagenes/itx-chat.jpg" alt="Dos móviles con ITX Chat: la lista de conversaciones y una conversación abierta."></div></figure>
     <dl class="datos">
       <div data-roca><dt>Cliente</dt><dd>Inditex</dd></div>
-      <div data-roca><dt>Fechas</dt><dd>2023 – 2024</dd></div>
-      <div data-roca><dt>Mi papel</dt><dd>UX Consultant en Redbility</dd></div>
+      <div data-roca><dt>Fechas</dt><dd>Octubre de 2023 – febrero de 2024</dd></div>
+      <div data-roca><dt>Mi papel</dt><dd>Product designer, la única del equipo</dd></div>
     </dl>
     <h2 class="medio" data-roca>Problema</h2>
-    <p class="cuerpo medio" data-roca>Conversaciones, documentos y proyectos se repartían entre varias aplicaciones externas. Hacía falta un único lugar, sencillo y seguro.</p>
+    <p class="cuerpo medio" data-roca>Lo que se hablaba con proveedores y otras personas de fuera se perdía en servicios de mensajería externos. Inditex quería tenerlo todo en un único lugar, junto a sus herramientas internas.</p>
   </section>
   <section class="capa marea pantallas">
     <h2 class="medio" data-roca>Solución</h2>
@@ -763,13 +766,47 @@ html:not([lang=en]) .solo-en,html[lang=en] .solo-es{display:none!important}
       <figure class="foto"><img src="imagenes/itx/individual.jpg" loading="lazy" width="1080" height="1920" alt="Conversación entre dos personas que quedan en hablar con el proveedor."><figcaption data-roca>Entre dos personas</figcaption></figure>
       <figure class="foto"><img src="imagenes/itx/prenda.jpg" loading="lazy" width="1080" height="1920" alt="Conversación de grupo llamada Camisa lino algodón, sobre las especificaciones de la prenda."><figcaption data-roca>En grupo, sobre una prenda</figcaption></figure>
     </div>
+    <p class="explica" data-roca>Las conversaciones sobre una prenda venían definidas. Mi trabajo fue que se entendieran a la primera.</p>
+    <figure class="foto trozo larga"><div class="pase"><img src="imagenes/itx/sala.jpg" loading="lazy" width="2000" height="1090" alt="Cuatro pasos: la foto de una camisa, la elección de participantes, la confirmación y la conversación, aún vacía."></div><figcaption data-roca>De la prenda a la conversación: el nombre y la foto ya vienen puestos</figcaption></figure>
+  </section>
+  <section class="capa estero gestos">
+    <h2 class="medio" data-roca>Decisión clave</h2>
+    <p class="cuerpo titulo grande" data-roca>La misma tarea, con los gestos de cada sistema.</p>
+    <p class="explica" data-roca>Busco a María, pero ya tengo un chat con ella. En web, pulsar su nombre lo abre. En iOS solo la selecciona: si saltase al chat, cortaría a quien está creando un grupo.</p>
+    <div class="par sub">
+      <figure class="foto"><img src="imagenes/itx/buscar-web.jpg" loading="lazy" width="1000" height="1040" alt="Búsqueda en web: cada contacto tiene una casilla y la fila de María está resaltada."><figcaption data-roca>En web, pulsar el nombre abre el chat</figcaption></figure>
+      <figure class="foto"><img src="imagenes/itx/buscar-ios.jpg" loading="lazy" width="1000" height="1040" alt="Búsqueda en iOS: María aparece ya seleccionada, entre los participantes."><figcaption data-roca>En iOS, el nombre se selecciona</figcaption></figure>
+    </div>
+    <div class="par sub">
+      <figure class="foto"><img src="imagenes/itx/menu-web.jpg" loading="lazy" width="1000" height="1040" alt="Un mensaje no enviado en web, con un menú debajo: reintentar envío y eliminar mensaje."><figcaption data-roca>Un mensaje no enviado, en web</figcaption></figure>
+      <figure class="foto"><img src="imagenes/itx/menu-ios.jpg" loading="lazy" width="1000" height="1040" alt="Un mensaje no enviado en iOS, destacado sobre fondo oscuro, con un menú: reintentar envío y eliminar."><figcaption data-roca>Las mismas opciones, con el menú de iOS</figcaption></figure>
+    </div>
+  </section>
+  <section class="capa junco equipos">
+    <h2 class="medio" data-roca>Equipo</h2>
+    <p class="cuerpo titulo grande" data-roca>Cuatro equipos técnicos y una persona de diseño.</p>
+    <p class="explica" data-roca>Continué un proyecto recién empezado y diseñé para web, iOS y Android. También resolvía dudas de desarrollo y negociaba con el cliente y los equipos qué cabía en el alcance y en la capacidad que teníamos.</p>
+    <ul class="perfiles sub">
+      <li data-roca><h3 class="medio">Lo que salió mal</h3><p>Muchas disonancias pequeñas entre sistemas, sobre todo en la navegación y los menús. Un cambio en uno obligaba a revisar los demás.</p></li>
+      <li data-roca><h3 class="medio">Lo que costó</h3><p>Los tiempos: unos equipos dependían de otros para la parte técnica.</p></li>
+      <li data-roca><h3 class="medio">Lo que aprendí</h3><p>Venía de un solo producto web. Aquí aprendí a diseñar en nativo y a tratar con stakeholders de primera mano.</p></li>
+    </ul>
+  </section>
+  <section class="capa laguna idea">
+    <h2 class="medio" data-roca>Exploración</h2>
+    <p class="cuerpo titulo grande" data-roca>Leer en español y contestar en alemán.</p>
+    <p class="explica" data-roca>Miré cómo traducían otras aplicaciones y dónde pedían clics de más. De ahí salieron dos propuestas. Esta es una.</p>
+    <div class="par sub">
+      <figure class="foto"><img src="imagenes/itx/traduccion-1.jpg" loading="lazy" width="1000" height="1040" alt="Una conversación con mensajes en alemán."><figcaption data-roca>La conversación, tal como llega</figcaption></figure>
+      <figure class="foto"><img src="imagenes/itx/traduccion-2.jpg" loading="lazy" width="1000" height="1040" alt="La misma conversación en español. Debajo, un campo traduce la respuesta al alemán."><figcaption data-roca>Con la traducción activada. Es una propuesta en Figma, no una función entregada</figcaption></figure>
+    </div>
   </section>
   <section class="capa bruma fin">
     <h2 class="medio" data-roca>Resultado</h2>
     <p class="cuerpo titulo enorme" data-roca>Publicada en enero de 2024. Y sigue viva.</p>
-    <p class="plazo medio" data-roca>Está en Google Play y en App Store, y se sigue actualizando.</p>
+    <p class="plazo medio" data-roca>Está en Google Play y en App Store, y se sigue actualizando. Al terminar, Inditex me felicitó por el trabajo.</p>
     <p class="visita"><a class="boton" data-roca href="https://play.google.com/store/apps/details?id=com.inditex.mobicmcand" target="_blank" rel="noopener">Google Play<span class="sr"> (se abre en otra pestaña)</span></a><a class="boton" data-roca href="https://apps.apple.com/es/app/itx-chat/id6475080412" target="_blank" rel="noopener">App Store<span class="sr"> (se abre en otra pestaña)</span></a></p>
-    <p class="fuente" data-roca>Las tres pantallas son de la ficha pública de la app.</p>
+    <p class="fuente" data-roca>Las tres primeras pantallas son de Android, de la ficha pública de la app. Las demás son del diseño en Figma, con nombres y mensajes de maqueta. Proyecto realizado desde Redbility.</p>
     <p class="sigue"><a class="boton" data-roca data-cierra href="#chat">Volver a los casos</a><a class="boton" data-roca data-abre href="#sha-boutique">Siguiente caso: SHA Boutique</a></p>
   </section>
 </article>
@@ -932,7 +969,7 @@ void main(){
 <!-- Paso B. El paisaje: decide qué capa toca en cada punto y la pinta con su materia. -->
 <script type="x-shader/x-fragment" id="f-paisaje">#version 300 es
 precision highp float; precision highp sampler2D;
-const int N=31;
+const int N=34;
 uniform sampler2D uErosion;
 uniform vec2 uRes,uTam,uCentro,uPunta;
 uniform int uBaseB,uNB; uniform float uTinteV; uniform int uTinteK;
@@ -1150,6 +1187,9 @@ var CAPAS={
   lino:     [0,.10,-.52,'#c3cba9','#d9dcc0','#e8d6b9','#f1edd8'],
   lago:     [0,.15, .10,'#1b383b','#345b5d','#6b918c','#b6cdbd'],
   marea:    [2,.13, .10,'#17353a','#305a5e','#668c86','#bccfb8'],
+  estero:   [0,.15, .10,'#17342f','#30594f','#648a76','#b8cdae'],
+  junco:    [1,.15, .10,'#1d3528','#405f49','#718e6c','#bfcd9f'],
+  laguna:   [2,.13, .10,'#18363a','#315c5d','#668d85','#bbceb6'],
   bruma:    [0,.12,-.46,'#9db2ab','#c1cfc4','#d8d9c0','#ecedd9'],
   prado:    [1,.15, .10,'#1b3324','#3c5d45','#6f8c68','#bccd9c'],
   pinar:    [0,.15, .10,'#17332d','#315a4b','#648a6e','#b7cca4'],
@@ -1395,10 +1435,41 @@ var idioma='es', EN={
   "Fecha pendiente":"Date to be confirmed",
   "Imagen provisional":"Placeholder image",
   "Ver el caso ITX Chat":"View ITX Chat",
+  "Octubre de 2023 – febrero de 2024":"October 2023 – February 2024",
+  "Product designer, la única del equipo":"Product designer, the only one on the team",
+  "Lo que se hablaba con proveedores y otras personas de fuera se perdía en servicios de mensajería externos. Inditex quería tenerlo todo en un único lugar, junto a sus herramientas internas.":"Conversations with suppliers and other external people were getting lost in external messaging services. Inditex wanted everything in one place, alongside its internal tools.",
+  "Las conversaciones sobre una prenda venían definidas. Mi trabajo fue que se entendieran a la primera.":"Conversations about a garment were already part of the brief. My job was to make them clear at first glance.",
+  "Cuatro pasos: la foto de una camisa, la elección de participantes, la confirmación y la conversación, aún vacía.":"Four steps: the photo of a shirt, choosing participants, the confirmation and the conversation, still empty.",
+  "De la prenda a la conversación: el nombre y la foto ya vienen puestos":"From garment to conversation: the name and photo are already filled in",
+  "La misma tarea, con los gestos de cada sistema.":"The same task, with each system’s own gestures.",
+  "Busco a María, pero ya tengo un chat con ella. En web, pulsar su nombre lo abre. En iOS solo la selecciona: si saltase al chat, cortaría a quien está creando un grupo.":"I look for María, but I already have a chat with her. On the web, clicking her name opens it. On iOS it only selects her: jumping to the chat would interrupt anyone creating a group.",
+  "Equipo":"Team",
+  "Cuatro equipos técnicos y una persona de diseño.":"Four technical teams and one designer.",
+  "Continué un proyecto recién empezado y diseñé para web, iOS y Android. También resolvía dudas de desarrollo y negociaba con el cliente y los equipos qué cabía en el alcance y en la capacidad que teníamos.":"I took over a project that had only just started and designed for web, iOS and Android. I also answered developers’ questions and negotiated with the client and the teams what would fit our scope and capacity.",
+  "Muchas disonancias pequeñas entre sistemas, sobre todo en la navegación y los menús. Un cambio en uno obligaba a revisar los demás.":"Many small mismatches between systems, mostly in navigation and menus. A change in one meant checking the others.",
+  "Lo que costó":"What was hard",
+  "Los tiempos: unos equipos dependían de otros para la parte técnica.":"Timing: teams depended on each other for the technical side.",
+  "Lo que aprendí":"What I learned",
+  "Venía de un solo producto web. Aquí aprendí a diseñar en nativo y a tratar con stakeholders de primera mano.":"I came from a single web product. Here I learned to design for native and to deal with stakeholders first-hand.",
+  "Exploración":"Exploration",
+  "Leer en español y contestar en alemán.":"Read in Spanish, reply in German.",
+  "Miré cómo traducían otras aplicaciones y dónde pedían clics de más. De ahí salieron dos propuestas. Esta es una.":"I looked at how other apps handled translation and where they asked for extra clicks. Two proposals came out of it. This is one.",
+  "Está en Google Play y en App Store, y se sigue actualizando. Al terminar, Inditex me felicitó por el trabajo.":"It is on Google Play and the App Store, and it is still being updated. When I finished, Inditex congratulated me on the work.",
+  "Las tres primeras pantallas son de Android, de la ficha pública de la app. Las demás son del diseño en Figma, con nombres y mensajes de maqueta. Proyecto realizado desde Redbility.":"The first three screens are the Android version, from the app’s public listing. The rest are from the Figma design, with made-up names and messages. Project carried out at Redbility.",
+  "Búsqueda en web: cada contacto tiene una casilla y la fila de María está resaltada.":"Search on the web: each contact has a checkbox and María’s row is highlighted.",
+  "En web, pulsar el nombre abre el chat":"On the web, clicking the name opens the chat",
+  "Búsqueda en iOS: María aparece ya seleccionada, entre los participantes.":"Search on iOS: María is already selected, among the participants.",
+  "En iOS, el nombre se selecciona":"On iOS, the name is selected",
+  "Un mensaje no enviado en web, con un menú debajo: reintentar envío y eliminar mensaje.":"An unsent message on the web, with a menu below it: retry sending and delete message.",
+  "Un mensaje no enviado, en web":"An unsent message, on the web",
+  "Un mensaje no enviado en iOS, destacado sobre fondo oscuro, con un menú: reintentar envío y eliminar.":"An unsent message on iOS, highlighted over a dark background, with a menu: retry sending and delete.",
+  "Las mismas opciones, con el menú de iOS":"The same options, in the iOS menu",
+  "Una conversación con mensajes en alemán.":"A conversation with messages in German.",
+  "La conversación, tal como llega":"The conversation as it arrives",
+  "La misma conversación en español. Debajo, un campo traduce la respuesta al alemán.":"The same conversation in Spanish. Below it, a field translates the reply into German.",
+  "Con la traducción activada. Es una propuesta en Figma, no una función entregada":"With translation turned on. This is a proposal in Figma, not a shipped feature",
   "ITX Chat, caso de Sofigs":"ITX Chat, a project by Sofigs",
   "La app de mensajería para empleados y colaboradores de Inditex.":"The messaging app for Inditex employees and partners.",
-  "UX Consultant en Redbility":"UX Consultant at Redbility",
-  "Conversaciones, documentos y proyectos se repartían entre varias aplicaciones externas. Hacía falta un único lugar, sencillo y seguro.":"Conversations, documents and projects were spread across several external apps. They needed a single place, simple and secure.",
   "Solución":"Solution",
   "Una conversación puede ser una persona, un grupo o una prenda.":"A conversation can be a person, a group or a garment.",
   "Lista de conversaciones con buscador. Entre los compañeros aparece una camisa, con su foto.":"List of conversations with a search box. A shirt appears among the colleagues, with its photo.",
@@ -1408,8 +1479,6 @@ var idioma='es', EN={
   "Conversación de grupo llamada Camisa lino algodón, sobre las especificaciones de la prenda.":"A group conversation named after a linen and cotton shirt, about the garment’s specifications.",
   "En grupo, sobre una prenda":"In a group, about a garment",
   "Publicada en enero de 2024. Y sigue viva.":"Released in January 2024. And still going.",
-  "Está en Google Play y en App Store, y se sigue actualizando.":"It is on Google Play and the App Store, and it is still being updated.",
-  "Las tres pantallas son de la ficha pública de la app.":"The three screens come from the app’s public listing.",
   "Siguiente caso: SHA Boutique":"Next: SHA Boutique",
   "Dos móviles con ITX Chat: la lista de conversaciones y una conversación abierta.":"Two phones showing ITX Chat: the list of conversations and an open conversation.",
   "Herramientas":"Tools",
