@@ -44,6 +44,17 @@
 .miel     {--tinta:#f5f4da;--barra:#414d2d;--reserva:linear-gradient(#3a4d30,#434f2e)}
 .barro    {--tinta:#f1f5e0;--barra:#314a38;--reserva:linear-gradient(#434f2e,#304a37)}
 .crema    {--tinta:#1f2718;--barra:#d4d7b2;--reserva:linear-gradient(#a9b48c,#dcdcb9)}
+.lago     {--tinta:#ecf6ec;--barra:#25474a;--reserva:linear-gradient(#2b4f51,#20403f)}
+.marea    {--tinta:#ecf6ec;--barra:#24484a;--reserva:linear-gradient(#20403f,#2c5552)}
+.bruma    {--tinta:#1b2a26;--barra:#cbd6c8;--reserva:linear-gradient(#b3c2b8,#dde0cc)}
+.prado    {--tinta:#eff6e2;--barra:#2c4a37;--reserva:linear-gradient(#35543f,#25432f)}
+.pinar    {--tinta:#eef6e6;--barra:#24433a;--reserva:linear-gradient(#25432f,#28493f)}
+.alga     {--tinta:#f0f6e0;--barra:#334d36;--reserva:linear-gradient(#28493f,#3a553a)}
+.jade     {--tinta:#ecf6ea;--barra:#28483e;--reserva:linear-gradient(#3a553a,#26463d)}
+.selva    {--tinta:#eff6e2;--barra:#2b4732;--reserva:linear-gradient(#26463d,#2d4a34)}
+.umbria   {--tinta:#ebf5ec;--barra:#22423d;--reserva:linear-gradient(#2d4a34,#22433f)}
+.fronda   {--tinta:#f1f6de;--barra:#374f32;--reserva:linear-gradient(#22433f,#3c5535)}
+.rocio    {--tinta:#1c2a1e;--barra:#c9d5b6;--reserva:linear-gradient(#aebd9c,#dbe0c0)}
 .lodo     {--tinta:#222a17;--barra:#ccd0a4;--reserva:linear-gradient(#dcdcb9,#cfd2a6)}
 .lino     {--tinta:#1f2718;--barra:#d5dabb;--reserva:linear-gradient(#d3d9bd,#e6dfc6)}
 
@@ -244,8 +255,8 @@ html:not([lang=en]) .solo-en,html[lang=en] .solo-es{display:none!important}
 .visor .enlace{padding-block:10px;background-position:0 calc(100% - 9px)}
 
 /* ---------- 9. PÁGINA DE CASO ---------- */
-.js :is(#sha-home,#sha-boutique,#galeria){display:none}
-.js[data-vista=caso] #sha-home,.js[data-vista=boutique] #sha-boutique,.js[data-vista=galeria] #galeria{display:block}
+.js :is(#sha-home,#sha-boutique,#itx-chat,#design-system,#galeria){display:none}
+.js[data-vista=caso] #sha-home,.js[data-vista=boutique] #sha-boutique,.js[data-vista=chat] #itx-chat,.js[data-vista=ds] #design-system,.js[data-vista=galeria] #galeria{display:block}
 .js:not([data-vista=inicio]) #inicio{display:none}
 .pagina{transition:opacity .4s}
 .viajando .pagina{opacity:0;pointer-events:none}
@@ -322,6 +333,45 @@ html:not([lang=en]) .solo-en,html[lang=en] .solo-es{display:none!important}
 .sigue .boton:first-child{grid-column:1/5;justify-self:start}
 .sigue .boton:last-child{grid-column:5/13;justify-self:start}
 
+/* ---------- ITX CHAT ---------- */
+.tres{margin-top:13svh}
+.tres .foto{grid-column:span 4}
+.tres img{border-radius:clamp(9px,1.25vw,20px)}
+.visita{display:flex;flex-wrap:wrap;gap:16px var(--hueco)}
+
+/* ---------- SHA DESIGN SYSTEM ---------- */
+#sha-ds .carta,#design-system .carta{aspect-ratio:4700/2492!important;max-height:none!important}   /* la captura, entera */
+#design-system .capa{row-gap:0}
+#design-system .apertura{row-gap:9svh}
+.par,.trozo{margin-top:13svh}
+.par .foto{grid-column:span 6}
+.par img,.trozo img{border-radius:clamp(9px,1.25vw,20px)}
+.foto.trozo{grid-column:1/13}
+.explica{grid-column:5/12;margin-top:5svh}
+.explica p+p{margin-top:1em}
+/* La auditoría: una cifra grande y lo que significa */
+.hallazgo{margin-top:13svh;align-items:end}
+.hallazgo .nueve{grid-column:1/5;margin:0}
+.hallazgo .nueve strong{white-space:nowrap}
+.hallazgo .medio{grid-column:5/12}
+/* Quién hace qué: tarea, IA y yo, en las tres columnas de siempre */
+.reparto{margin-top:13svh}
+.reparto li{grid-column:1/13;display:grid;grid-template-columns:subgrid;padding-block:clamp(14px,2.4svh,24px);border-top:1px solid color-mix(in srgb,currentColor 38%,transparent)}
+.reparto li>*{grid-column:span 4;padding-right:var(--hueco)}
+.reparto .titulos{border:0;font-size:var(--t-pequeno)}
+.reparto b{font-weight:400}
+#design-system .reglas{grid-column:5/12;margin-top:9svh}
+/* La prueba, con su hora */
+.horas{margin-top:13svh}
+.horas li{grid-column:span 3;padding-right:var(--hueco)}
+.horas b{display:block;font-weight:400;font-size:var(--t-grande);line-height:1.1;margin-bottom:.4em;letter-spacing:-.02em}
+/* Antes y ahora */
+.cuentas{grid-column:5/13;margin-top:13svh;width:100%;border-collapse:collapse}
+.cuentas :is(th,td){font-weight:400;text-align:left;vertical-align:baseline;padding:clamp(12px,2svh,20px) var(--hueco) clamp(12px,2svh,20px) 0;border-top:1px solid color-mix(in srgb,currentColor 38%,transparent)}
+.cuentas thead :is(th,td){border:0;font-size:var(--t-pequeno)}
+.cuentas td{white-space:nowrap;width:22%}
+.cuentas td:last-child{font-size:var(--t-medio)}
+
 /* ---------- 10. MÓVIL ---------- */
 @media (max-width:760px){
   .barra{display:flex;justify-content:space-between;column-gap:10px;font-size:clamp(.72rem,3.6vw,.875rem)}
@@ -394,6 +444,21 @@ html:not([lang=en]) .solo-en,html[lang=en] .solo-es{display:none!important}
   .consulta .clip{position:static;margin-top:9svh}
   .marca .clip{margin-top:9svh}
   .marca .reglas{margin-top:7svh}
+  .tres{margin-top:9svh;row-gap:7svh}
+  .par,.trozo,.hallazgo,.reparto,.horas,.cuentas{margin-top:9svh;row-gap:5svh}
+  .hallazgo,.horas{row-gap:3.5svh}
+  .explica{margin-top:4svh}
+  .reparto{row-gap:0}
+  .reparto .titulos{display:none}
+  .reparto li>*{grid-column:1/13}
+  .reparto b{font-size:var(--t-medio);margin-bottom:.4em}
+  .reparto li span+span{margin-top:.5em}
+  .reparto i{position:static;width:auto;height:auto;clip-path:none;font-style:normal;opacity:.85}
+  /* Las láminas anchas se ven al doble y se recorren con el dedo */
+  .larga .pase{overflow-x:auto;margin-inline:calc(var(--margen)*-1);padding-inline:var(--margen);scrollbar-width:none}
+  .larga .pase::-webkit-scrollbar{display:none}
+  .larga .pase img{width:210%;max-width:none}
+  .cuentas :is(th,td){padding-right:12px}
 }
 
 /* ---------- 11. MOVIMIENTO: se mueven el fondo y las imágenes. Las letras no. ---------- */
@@ -476,14 +541,14 @@ html:not([lang=en]) .solo-en,html[lang=en] .solo-es{display:none!important}
     </article>
 
     <article class="capa musgo caso" id="sha-ds">
-      <h3 class="grande" data-roca>SHA Design System</h3>
-      <p class="quien" data-roca><span>SHA Wellness</span> <span>Fecha pendiente</span></p>
-      <figure class="carta abre-der"><div class="marco"><img src="imagenes/sha-design-system.jpg" alt=""></div><figcaption>Imagen provisional</figcaption></figure>
+      <h3 class="grande" data-roca><a href="#design-system" data-abre tabindex="-1">SHA Design System</a></h3>
+      <p class="quien" data-roca><span>SHA Wellness</span> <span>Desde marzo de 2024</span></p>
+      <figure class="carta abre-der"><a class="marco" href="#design-system" data-abre tabindex="-1" aria-hidden="true"><img src="imagenes/ds/portada.jpg" alt=""></a></figure>
       <div class="que" data-roca>
-        <p>Un único sistema de diseño para varias webs y herramientas de la clínica.</p>
-        <ul class="etiquetas" aria-label="Tipo de proyecto"><li>Design system</li><li>Web</li><li>Herramientas</li></ul>
+        <p>Un sistema que ha aguantado cada giro de la marca y que ahora la IA sabe usar.</p>
+        <ul class="etiquetas" aria-label="Tipo de proyecto"><li>Design system</li><li>Tokens</li><li>IA</li></ul>
       </div>
-      <p class="estado" data-roca>Disponible más adelante</p>
+      <p class="estado" data-roca><a class="boton" href="#design-system" data-abre>Ver el caso SHA Design System</a></p>
     </article>
 
     <article class="capa sedimento caso" id="mynow">
@@ -498,14 +563,14 @@ html:not([lang=en]) .solo-en,html[lang=en] .solo-es{display:none!important}
     </article>
 
     <article class="capa oxido caso" id="chat">
-      <h3 class="grande" data-roca>ITX Chat</h3>
+      <h3 class="grande" data-roca><a href="#itx-chat" data-abre tabindex="-1">ITX Chat</a></h3>
       <p class="quien" data-roca><span>Inditex</span> <span>2023 – 2024</span></p>
-      <figure class="carta abre-izq"><div class="marco"><img src="imagenes/itx-chat.jpg" alt="Dos móviles con ITX Chat: la lista de conversaciones y una conversación abierta."></div></figure>
+      <figure class="carta abre-izq"><a class="marco" href="#itx-chat" data-abre tabindex="-1" aria-hidden="true"><img src="imagenes/itx-chat.jpg" alt=""></a></figure>
       <div class="que" data-roca>
         <p>La mensajería integrada en el software interno de Inditex.</p>
         <ul class="etiquetas" aria-label="Tipo de proyecto"><li>Herramienta interna</li><li>Mensajería</li></ul>
       </div>
-      <p class="estado" data-roca>Disponible más adelante</p>
+      <p class="estado" data-roca><a class="boton" href="#itx-chat" data-abre>Ver el caso ITX Chat</a></p>
     </article>
   </section>
 
@@ -676,7 +741,141 @@ html:not([lang=en]) .solo-en,html[lang=en] .solo-es{display:none!important}
   </section>
 </article>
 
+<!-- ITX Chat. Datos de su ficha pública en Google Play y App Store, y del CV. Pendiente: contar el proceso y qué hizo Sofigs. -->
+<article id="itx-chat" class="pagina lectura" aria-labelledby="t-chat">
+  <section class="capa lago apertura">
+    <h1 class="enorme" id="t-chat" tabindex="-1" data-roca>ITX Chat</h1>
+    <p class="resumen" data-roca>La app de mensajería para empleados y colaboradores de Inditex.</p>
+    <figure class="carta"><div class="marco"><img src="imagenes/itx-chat.jpg" alt="Dos móviles con ITX Chat: la lista de conversaciones y una conversación abierta."></div></figure>
+    <dl class="datos">
+      <div data-roca><dt>Cliente</dt><dd>Inditex</dd></div>
+      <div data-roca><dt>Fechas</dt><dd>2023 – 2024</dd></div>
+      <div data-roca><dt>Mi papel</dt><dd>UX Consultant en Redbility</dd></div>
+    </dl>
+    <h2 class="medio" data-roca>Problema</h2>
+    <p class="cuerpo medio" data-roca>Conversaciones, documentos y proyectos se repartían entre varias aplicaciones externas. Hacía falta un único lugar, sencillo y seguro.</p>
+  </section>
+  <section class="capa marea pantallas">
+    <h2 class="medio" data-roca>Solución</h2>
+    <p class="cuerpo titulo grande" data-roca>Una conversación puede ser una persona, un grupo o una prenda.</p>
+    <div class="tres sub">
+      <figure class="foto"><img src="imagenes/itx/lista.jpg" loading="lazy" width="1080" height="1920" alt="Lista de conversaciones con buscador. Entre los compañeros aparece una camisa, con su foto."><figcaption data-roca>Todo en una sola lista</figcaption></figure>
+      <figure class="foto"><img src="imagenes/itx/individual.jpg" loading="lazy" width="1080" height="1920" alt="Conversación entre dos personas que quedan en hablar con el proveedor."><figcaption data-roca>Entre dos personas</figcaption></figure>
+      <figure class="foto"><img src="imagenes/itx/prenda.jpg" loading="lazy" width="1080" height="1920" alt="Conversación de grupo llamada Camisa lino algodón, sobre las especificaciones de la prenda."><figcaption data-roca>En grupo, sobre una prenda</figcaption></figure>
+    </div>
+  </section>
+  <section class="capa bruma fin">
+    <h2 class="medio" data-roca>Resultado</h2>
+    <p class="cuerpo titulo enorme" data-roca>Publicada en enero de 2024. Y sigue viva.</p>
+    <p class="plazo medio" data-roca>Está en Google Play y en App Store, y se sigue actualizando.</p>
+    <p class="visita"><a class="boton" data-roca href="https://play.google.com/store/apps/details?id=com.inditex.mobicmcand" target="_blank" rel="noopener">Google Play<span class="sr"> (se abre en otra pestaña)</span></a><a class="boton" data-roca href="https://apps.apple.com/es/app/itx-chat/id6475080412" target="_blank" rel="noopener">App Store<span class="sr"> (se abre en otra pestaña)</span></a></p>
+    <p class="fuente" data-roca>Las tres pantallas son de la ficha pública de la app.</p>
+    <p class="sigue"><a class="boton" data-roca data-cierra href="#chat">Volver a los casos</a><a class="boton" data-roca data-abre href="#sha-boutique">Siguiente caso: SHA Boutique</a></p>
+  </section>
+</article>
+
 <!-- Galería. Para añadir una ilustración: guarda el archivo en imagenes/galeria/ y copia un <li>. -->
+<!-- SHA Design System. Resume docs/casos/sha-design-system.md, escrito por Sofigs. Si cambia un dato allí, cámbialo también aquí. -->
+<article id="design-system" class="pagina lectura" aria-labelledby="t-ds">
+  <section class="capa prado apertura">
+    <h1 class="enorme" id="t-ds" tabindex="-1" data-roca>SHA Design System</h1>
+    <p class="resumen" data-roca>De librería de Figma a sistema que la IA sabe usar.</p>
+    <figure class="carta"><div class="marco"><img src="imagenes/ds/portada.jpg" alt="Portada del sistema de diseño de SHA: a la izquierda, el título; a la derecha, una mujer de blanco tras un cristal, sobre un fondo arena."></div></figure>
+    <dl class="datos">
+      <div data-roca><dt>Cliente</dt><dd>SHA Wellness</dd></div>
+      <div data-roca><dt>Fechas</dt><dd>Marzo de 2024 – actualidad</dd></div>
+      <div data-roca><dt>Mi papel</dt><dd>Senior product designer en Elastic Heads, responsable única del sistema</dd></div>
+    </dl>
+    <h2 class="medio" data-roca>Problema</h2>
+    <p class="cuerpo medio" data-roca>Heredé una librería anticuada. Había tokens, pero faltaban reglas claras, y ningún componente explicaba cómo usarse.</p>
+  </section>
+  <section class="capa pinar giros">
+    <h2 class="medio" data-roca>Contexto</h2>
+    <p class="cuerpo titulo grande" data-roca>La marca ha cambiado de rumbo varias veces. El sistema ha aguantado cada giro.</p>
+    <p class="explica" data-roca>De la clínica de bienestar a una imagen científica y fría. Y de ahí, de vuelta a un lujo más cálido.</p>
+    <figure class="foto trozo larga"><div class="pase"><img src="imagenes/ds/etapas.jpg" loading="lazy" width="2000" height="1063" alt="Tres portadas de SHA: 2023, con una piscina al atardecer; 2025, oscura y con datos médicos; y 2026, con la piscina de día y fondos verde oliva."></div><figcaption data-roca>La portada en 2023, 2025 y 2026. La última es una propuesta en Figma.</figcaption></figure>
+  </section>
+  <section class="capa alga auditoria">
+    <h2 class="medio" data-roca>Reto</h2>
+    <p class="cuerpo titulo grande" data-roca>Cambiar el sistema sin romper lo que ya estaba diseñado.</p>
+    <p class="explica" data-roca>Cada cambio importante rompía pantallas ya montadas. En octubre de 2026, antes de tocar nada más, medí toda la librería.</p>
+    <div class="hallazgo sub">
+      <p class="nueve" data-roca><strong>1.380</strong> capas, más o menos, con el nombre que Figma pone por defecto</p>
+      <p class="medio" data-roca>Figma conserva los cambios de cada pantalla emparejando las capas por su nombre. Si una capa se llama «Frame 12», al cambiar el componente se pueden perder textos, colores e iconos.</p>
+    </div>
+    <ul class="perfiles sub">
+      <li data-roca><h3 class="medio">Diseño</h3><p>Necesita actualizar una pieza sin repasar después cada pantalla.</p></li>
+      <li data-roca><h3 class="medio">Desarrollo</h3><p>Necesita que cada estilo se llame igual en ordenador y en móvil.</p></li>
+      <li data-roca><h3 class="medio">La IA</h3><p>Necesita que el sistema explique para qué sirve cada pieza.</p></li>
+    </ul>
+  </section>
+  <section class="capa jade cimientos">
+    <h2 class="medio" data-roca>Cimientos</h2>
+    <p class="cuerpo titulo grande" data-roca>Primero, ordenar. Después, explicar.</p>
+    <figure class="foto trozo larga"><div class="pase"><img src="imagenes/ds/token.jpg" loading="lazy" width="2000" height="1125" alt="Una escala de verdes. Dos de ellos, el 50 y el 600, llegan al mismo token, Background/Light-Green, que pinta una tarjeta clara y otra oscura."></div><figcaption data-roca>Un mismo token de fondo, en modo claro e inverso</figcaption></figure>
+    <div class="par sub">
+      <figure class="foto"><img src="imagenes/ds/partes.jpg" loading="lazy" width="884" height="1020" alt="Documentación de la tarjeta de programa: cada una de sus partes, con su nombre."><figcaption data-roca>Cada componente, explicado por sus partes</figcaption></figure>
+      <figure class="foto"><img src="imagenes/ds/medidas.jpg" loading="lazy" width="884" height="1020" alt="La misma tarjeta con sus medidas, márgenes y espacios señalados."><figcaption data-roca>Y por sus medidas</figcaption></figure>
+    </div>
+    <figure class="foto trozo"><img src="imagenes/ds/modal.jpg" loading="lazy" width="2000" height="1300" alt="A la izquierda, una ventana con un hueco rosa. A la derecha, la misma ventana con cuatro contenidos: un producto, un formulario, unas condiciones y una promoción en móvil."><figcaption data-roca>Una sola ventana: el hueco rosa se cambia por cualquier contenido. Lo planteé antes de que Figma tuviera slots.</figcaption></figure>
+  </section>
+  <section class="capa selva conia">
+    <h2 class="medio" data-roca>Con IA</h2>
+    <p class="cuerpo titulo grande" data-roca>La IA ejecuta. El criterio es mío.</p>
+    <p class="explica" data-roca>Soy la única persona que lleva el sistema: 73 componentes y 452 variantes. Claude, conectado a Figma, mide y hace lo repetitivo. Yo decido y publico.</p>
+    <ul class="reparto sub" data-roca>
+      <li class="titulos" aria-hidden="true"><span>Tarea</span><span>Qué hace la IA</span><span>Qué decido yo</span></li>
+      <li><b>Auditoría</b><span><i class="sr">La IA: </i>Recorre la librería y cuenta cada valor suelto.</span><span><i class="sr">Yo: </i>Qué es un error y qué es una excepción.</span></li>
+      <li><b>Limpieza</b><span><i class="sr">La IA: </i>Enlaza tokens y estilos, y comprueba que el valor no cambia.</span><span><i class="sr">Yo: </i>La arquitectura de tokens y los casos dudosos.</span></li>
+      <li><b>Documentación</b><span><i class="sr">La IA: </i>Redacta una línea por componente y token.</span><span><i class="sr">Yo: </i>El criterio de uso y el texto final.</span></li>
+      <li><b>Cambios estructurales</b><span><i class="sr">La IA: </i>Busca dónde se usa cada pieza antes de tocarla.</span><span><i class="sr">Yo: </i>Si se cambia, se crea una v2 o se retira.</span></li>
+      <li><b>Control semanal</b><span><i class="sr">La IA: </i>Compara Figma con la referencia que consulta la IA.</span><span><i class="sr">Yo: </i>Qué diferencias se sincronizan.</span></li>
+    </ul>
+    <figure class="foto trozo larga"><div class="pase"><img src="imagenes/ds/ia.jpg" loading="lazy" width="2000" height="1388" alt="Componentes de SHA en código: botones, acordeón, campos, calendario, avisos y tarjetas, junto a la lista de tokens de color."></div><figcaption data-roca>La versión del sistema que lee la IA: tokens, reglas de uso y 52 componentes en código</figcaption></figure>
+    <ul class="reglas" data-roca aria-label="Reglas para trabajar con la IA"><li>Primero se lee y después se escribe.</li><li>Ningún valor cambia sin avisar.</li><li>Lo estructural va en una v2.</li><li>Figma manda.</li></ul>
+  </section>
+  <section class="capa umbria prueba">
+    <h2 class="medio" data-roca>La prueba</h2>
+    <p class="cuerpo titulo grande" data-roca>Del brief a Figma en 1 h 35 min.</p>
+    <p class="explica" data-roca>El 23 de octubre de 2026 puse el sistema a prueba con Sleep Reset, una landing ficticia para un retiro en SHA México.</p>
+    <ol class="horas sub">
+      <li data-roca><b>08:26</b>Brief cerrado</li>
+      <li data-roca><b>08:33</b>Wireframe y versión con el sistema</li>
+      <li data-roca><b>09:21</b>Montaje en Figma, en ordenador y móvil</li>
+      <li data-roca><b>~10:00</b>Entrega a desarrollo, documentada</li>
+    </ol>
+    <figure class="foto trozo larga"><div class="pase"><img src="imagenes/ds/prueba.jpg" loading="lazy" width="2000" height="1250" alt="Sleep Reset en tres momentos: el wireframe en gris, la versión con el sistema y la página montada en Figma para ordenador y móvil."></div><figcaption data-roca>Sleep Reset: wireframe, versión con el sistema y Figma</figcaption></figure>
+    <p class="explica" data-roca>Un trabajo así nos llevaba entre uno y dos días, según nuestra estimación: como mínimo, unas cinco veces más. Es una sola prueba, con el brief ya definido y sin versión de tableta. También destapó seis fallos del sistema y tres componentes que faltaban.</p>
+  </section>
+  <section class="capa fronda error">
+    <h2 class="medio" data-roca>Lo que salió mal</h2>
+    <p class="cuerpo titulo grande" data-roca>«Pero ¿por qué aquí pone Book now?»</p>
+    <div class="explica" data-roca><p>Me lo preguntaba desarrollo. Cambié el texto de un botón en el componente principal, publiqué y se actualizó en todos los archivos. Tocó corregirlos a mano.</p><p>Aprendí que publicar una librería es tocar a la vez todas las pantallas que la usan. Por eso ahora busco dónde está cada pieza antes de cambiarla.</p></div>
+  </section>
+  <section class="capa rocio fin">
+    <h2 class="medio" data-roca>Resultado</h2>
+    <p class="cuerpo titulo enorme" data-roca>Landings nuevas, x3 más rápido.</p>
+    <p class="plazo medio" data-roca>Y un sistema que admite cambios de rumbo sin rediseñar la web desde cero.</p>
+    <table class="cuentas" data-roca>
+      <caption class="sr">La librería, antes y después de la limpieza</caption>
+      <thead><tr><td></td><th scope="col">19 oct 2026</th><th scope="col">24 dic 2026</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Componentes con descripción</th><td>0 de 68</td><td>73 de 73</td></tr>
+        <tr><th scope="row">Colores sin token</th><td>237</td><td>19</td></tr>
+        <tr><th scope="row">Textos sin un estilo único</th><td>unos 670</td><td>4</td></tr>
+        <tr><th scope="row">Espacios sin token</th><td>unos 860</td><td>1</td></tr>
+        <tr><th scope="row">Capas con nombre por defecto</th><td>unas 1.380</td><td>100</td></tr>
+        <tr><th scope="row">Componentes obsoletos publicados</th><td>11</td><td>0</td></tr>
+      </tbody>
+    </table>
+    <p class="fuente" data-roca>Medido con scripts sobre la librería de Figma. Los recuentos incluyen capas anidadas: muestran la tendencia, no una cifra exacta.</p>
+    <figure class="foto trozo"><img src="imagenes/ds/landings.jpg" loading="lazy" width="2000" height="1750" alt="Cinco páginas de SHA en gris, con las piezas que comparten destacadas a color: cabecera, preguntas frecuentes, equipo médico y pie."><figcaption data-roca>Cinco páginas, las mismas piezas</figcaption></figure>
+    <p class="visita"><a class="boton" data-roca href="https://shawellness.com/en/styleguide/" target="_blank" rel="noopener">Ver la guía online<span class="sr"> (se abre en otra pestaña)</span></a></p>
+    <p class="fuente" data-roca>Diseño y gobierno del sistema: Sofi. Desarrollo: Raúl Fernández. Proyecto realizado en Elastic Heads.</p>
+    <p class="sigue"><a class="boton" data-roca data-cierra href="#sha-ds">Volver a los casos</a><a class="boton" data-roca data-abre href="#itx-chat">Siguiente caso: ITX Chat</a></p>
+  </section>
+</article>
+
 <article id="galeria" class="pagina" aria-labelledby="t-galeria">
   <section class="capa lino">
     <h1 class="enorme" id="t-galeria" tabindex="-1" data-roca>Ilustración</h1>
@@ -733,7 +932,7 @@ void main(){
 <!-- Paso B. El paisaje: decide qué capa toca en cada punto y la pinta con su materia. -->
 <script type="x-shader/x-fragment" id="f-paisaje">#version 300 es
 precision highp float; precision highp sampler2D;
-const int N=20;
+const int N=31;
 uniform sampler2D uErosion;
 uniform vec2 uRes,uTam,uCentro,uPunta;
 uniform int uBaseB,uNB; uniform float uTinteV; uniform int uTinteK;
@@ -948,7 +1147,18 @@ var CAPAS={
   barro:    [4,.15, .10,'#1f3228','#45604a','#738a63','#c0c997'],
   crema:    [0,.11,-.50,'#b7be98','#d6d8b5','#e0d1a9','#efecd0'],
   lodo:     [0,.13,-.46,'#a3ad88','#cbcf9f','#dacd9f','#f0eac6'],
-  lino:     [0,.10,-.52,'#c3cba9','#d9dcc0','#e8d6b9','#f1edd8']
+  lino:     [0,.10,-.52,'#c3cba9','#d9dcc0','#e8d6b9','#f1edd8'],
+  lago:     [0,.15, .10,'#1b383b','#345b5d','#6b918c','#b6cdbd'],
+  marea:    [2,.13, .10,'#17353a','#305a5e','#668c86','#bccfb8'],
+  bruma:    [0,.12,-.46,'#9db2ab','#c1cfc4','#d8d9c0','#ecedd9'],
+  prado:    [1,.15, .10,'#1b3324','#3c5d45','#6f8c68','#bccd9c'],
+  pinar:    [0,.15, .10,'#17332d','#315a4b','#648a6e','#b7cca4'],
+  alga:     [2,.13, .10,'#1f3625','#456144','#758d5f','#c0cb98'],
+  jade:     [0,.15, .10,'#19352e','#335c4c','#668a6d','#b8cca4'],
+  selva:    [1,.15, .10,'#1c3425','#3e5e42','#718d64','#becc9b'],
+  umbria:   [2,.13, .10,'#163230','#2f5850','#628874','#b6cbaa'],
+  fronda:   [3,.15, .10,'#203523','#48613f','#7a8d5b','#c3ca96'],
+  rocio:    [0,.12,-.46,'#a0b190','#c4d1ac','#dbd6ac','#eeeccc']
 };
 var ORDEN=Object.keys(CAPAS), RAIZ=document.documentElement;
 var $=function(s,d){return (d||document).querySelector(s)}, $$=function(s,d){return [].slice.call((d||document).querySelectorAll(s))};
@@ -961,8 +1171,8 @@ var bordes=ORDEN.map(function(){return 0}), rocas=[], raton={x:0,y:0,px:0,py:0,h
 var prefiere=matchMedia('(prefers-reduced-motion:reduce)'), calma=prefiere.matches;
 var barra=$('#barra'), inicio=$('#inicio'), caso=$('#sha-home');
 // Las tres páginas y las capas del fondo que usa cada una
-var VISTAS={inicio:{el:inicio},caso:{el:caso,titulo:'#t-caso',vuelve:'#sha',nombre:'SHA Home, caso de Sofigs'},boutique:{el:$('#sha-boutique'),titulo:'#t-boutique',vuelve:'#boutique',nombre:'SHA Boutique, caso de Sofigs'},galeria:{el:$('#galeria'),titulo:'#t-galeria',vuelve:'#ilustracion',nombre:'Ilustración, Sofigs'}};
-var HASH={'#sha-home':'caso','#sha-boutique':'boutique','#galeria':'galeria'};
+var VISTAS={inicio:{el:inicio},caso:{el:caso,titulo:'#t-caso',vuelve:'#sha',nombre:'SHA Home, caso de Sofigs'},boutique:{el:$('#sha-boutique'),titulo:'#t-boutique',vuelve:'#boutique',nombre:'SHA Boutique, caso de Sofigs'},chat:{el:$('#itx-chat'),titulo:'#t-chat',vuelve:'#chat',nombre:'ITX Chat, caso de Sofigs'},ds:{el:$('#design-system'),titulo:'#t-ds',vuelve:'#sha-ds',nombre:'SHA Design System, caso de Sofigs'},galeria:{el:$('#galeria'),titulo:'#t-galeria',vuelve:'#ilustracion',nombre:'Ilustración, Sofigs'}};
+var HASH={'#sha-home':'caso','#sha-boutique':'boutique','#itx-chat':'chat','#design-system':'ds','#galeria':'galeria'};
 Object.keys(VISTAS).forEach(function(n){VISTAS[n].capas=$$('.capa',VISTAS[n].el);VISTAS[n].base=ORDEN.indexOf(claseCapa(VISTAS[n].capas[0]))});
 function limita(v,a,b){return Math.max(a,Math.min(b,v))}
 function claseCapa(el){return ORDEN.filter(function(n){return el.classList.contains(n)})[0]}
@@ -1184,9 +1394,132 @@ var idioma='es', EN={
   "Ver el caso SHA Home":"View SHA Home",
   "Fecha pendiente":"Date to be confirmed",
   "Imagen provisional":"Placeholder image",
+  "Ver el caso ITX Chat":"View ITX Chat",
+  "ITX Chat, caso de Sofigs":"ITX Chat, a project by Sofigs",
+  "La app de mensajería para empleados y colaboradores de Inditex.":"The messaging app for Inditex employees and partners.",
+  "UX Consultant en Redbility":"UX Consultant at Redbility",
+  "Conversaciones, documentos y proyectos se repartían entre varias aplicaciones externas. Hacía falta un único lugar, sencillo y seguro.":"Conversations, documents and projects were spread across several external apps. They needed a single place, simple and secure.",
+  "Solución":"Solution",
+  "Una conversación puede ser una persona, un grupo o una prenda.":"A conversation can be a person, a group or a garment.",
+  "Lista de conversaciones con buscador. Entre los compañeros aparece una camisa, con su foto.":"List of conversations with a search box. A shirt appears among the colleagues, with its photo.",
+  "Todo en una sola lista":"Everything in one list",
+  "Conversación entre dos personas que quedan en hablar con el proveedor.":"A conversation between two people who agree to talk to the supplier.",
+  "Entre dos personas":"Between two people",
+  "Conversación de grupo llamada Camisa lino algodón, sobre las especificaciones de la prenda.":"A group conversation named after a linen and cotton shirt, about the garment’s specifications.",
+  "En grupo, sobre una prenda":"In a group, about a garment",
+  "Publicada en enero de 2024. Y sigue viva.":"Released in January 2024. And still going.",
+  "Está en Google Play y en App Store, y se sigue actualizando.":"It is on Google Play and the App Store, and it is still being updated.",
+  "Las tres pantallas son de la ficha pública de la app.":"The three screens come from the app’s public listing.",
+  "Siguiente caso: SHA Boutique":"Next: SHA Boutique",
   "Dos móviles con ITX Chat: la lista de conversaciones y una conversación abierta.":"Two phones showing ITX Chat: the list of conversations and an open conversation.",
-  "Un único sistema de diseño para varias webs y herramientas de la clínica.":"A single design system for several of the clinic’s websites and tools.",
   "Herramientas":"Tools",
+  "SHA Design System, caso de Sofigs":"SHA Design System, a project by Sofigs",
+  "Documentación":"Documentation",
+  "Ver el caso SHA Design System":"View SHA Design System",
+  "Portada del sistema de diseño de SHA: a la izquierda, el título; a la derecha, una mujer de blanco tras un cristal, sobre un fondo arena.":"Cover of the SHA design system: the title on the left; on the right, a woman in white behind glass, on a sand background.",
+  "Desarrollo":"Development",
+  "Color":"Colour",
+  "Componentes":"Components",
+  "Documentación de la tarjeta de programa: cada una de sus partes, con su nombre.":"Documentation for the programme card: each of its parts, with its name.",
+  "La misma tarjeta con sus medidas, márgenes y espacios señalados.":"The same card with its sizes, margins and gaps marked.",
+  "Una misma cabecera, del ordenador al móvil.":"One header, from computer to phone.",
+  "Landings nuevas, x3 más rápido.":"New landing pages, 3x faster.",
+  "Ver la guía online":"View the online guide",
+  "Trabajo del equipo de Elastic Heads.":"Work by the Elastic Heads team.",
+  "Siguiente caso: ITX Chat":"Next: ITX Chat",
+  "Desde marzo de 2024":"Since March 2024",
+  "Un sistema que ha aguantado cada giro de la marca y que ahora la IA sabe usar.":"A system that has held up through every brand shift, and that AI now knows how to use.",
+  "IA":"AI",
+  "De librería de Figma a sistema que la IA sabe usar.":"From a Figma library to a system AI knows how to use.",
+  "Marzo de 2024 – actualidad":"March 2024 – present",
+  "Senior product designer en Elastic Heads, responsable única del sistema":"Senior product designer at Elastic Heads, sole owner of the system",
+  "Heredé una librería anticuada. Había tokens, pero faltaban reglas claras, y ningún componente explicaba cómo usarse.":"I inherited an outdated library. It had tokens, but no clear rules, and no component explained how to use it.",
+  "Contexto":"Context",
+  "La marca ha cambiado de rumbo varias veces. El sistema ha aguantado cada giro.":"The brand has changed direction several times. The system has held up every time.",
+  "De la clínica de bienestar a una imagen científica y fría. Y de ahí, de vuelta a un lujo más cálido.":"From a wellness clinic to a cold, scientific look. And from there, back to a warmer kind of luxury.",
+  "Tres portadas de SHA: 2023, con una piscina al atardecer; 2025, oscura y con datos médicos; y 2026, con la piscina de día y fondos verde oliva.":"Three SHA home pages: 2023, with a pool at sunset; 2025, dark and with medical data; and 2026, with the pool by day and olive green backgrounds.",
+  "La portada en 2023, 2025 y 2026. La última es una propuesta en Figma.":"The home page in 2023, 2025 and 2026. The last one is a proposal in Figma.",
+  "Reto":"Challenge",
+  "Cambiar el sistema sin romper lo que ya estaba diseñado.":"Changing the system without breaking what was already designed.",
+  "Cada cambio importante rompía pantallas ya montadas. En octubre de 2026, antes de tocar nada más, medí toda la librería.":"Every major change broke screens that were already built. In October 2026, before touching anything else, I measured the whole library.",
+  "1.380":"1,380",
+  "capas, más o menos, con el nombre que Figma pone por defecto":"layers, roughly, still had Figma’s default name",
+  "Figma conserva los cambios de cada pantalla emparejando las capas por su nombre. Si una capa se llama «Frame 12», al cambiar el componente se pueden perder textos, colores e iconos.":"Figma keeps each screen’s changes by matching layers by name. If a layer is called “Frame 12”, changing the component can lose text, colours and icons.",
+  "Diseño":"Design",
+  "La IA":"AI",
+  "Necesita actualizar una pieza sin repasar después cada pantalla.":"Needs to update a component without checking every screen afterwards.",
+  "Necesita que cada estilo se llame igual en ordenador y en móvil.":"Needs each style to have the same name on desktop and mobile.",
+  "Necesita que el sistema explique para qué sirve cada pieza.":"Needs the system to explain what each component is for.",
+  "Cimientos":"Foundations",
+  "Primero, ordenar. Después, explicar.":"First, tidy up. Then, explain.",
+  "Una escala de verdes. Dos de ellos, el 50 y el 600, llegan al mismo token, Background/Light-Green, que pinta una tarjeta clara y otra oscura.":"A scale of greens. Two of them, 50 and 600, lead to the same token, Background/Light-Green, which colours a light card and a dark one.",
+  "Un mismo token de fondo, en modo claro e inverso":"The same background token, in default and inverse modes",
+  "Cada componente, explicado por sus partes":"Every component, explained by its parts",
+  "Y por sus medidas":"And by its measurements",
+  "A la izquierda, una ventana con un hueco rosa. A la derecha, la misma ventana con cuatro contenidos: un producto, un formulario, unas condiciones y una promoción en móvil.":"On the left, a modal with a pink slot. On the right, the same modal with four contents: a product, a form, some terms and a promotion on mobile.",
+  "Una sola ventana: el hueco rosa se cambia por cualquier contenido. Lo planteé antes de que Figma tuviera slots.":"A single modal: the pink area can be swapped for any content. I built it this way before Figma had slots.",
+  "Con IA":"With AI",
+  "La IA ejecuta. El criterio es mío.":"AI does the work. The judgement is mine.",
+  "Soy la única persona que lleva el sistema: 73 componentes y 452 variantes. Claude, conectado a Figma, mide y hace lo repetitivo. Yo decido y publico.":"I run the system on my own: 73 components and 452 variants. Claude, connected to Figma, measures and does the repetitive work. I decide and publish.",
+  "Tarea":"Task",
+  "Qué hace la IA":"What AI does",
+  "Qué decido yo":"What I decide",
+  "La IA:":"AI:",
+  "Yo:":"Me:",
+  "Auditoría":"Audit",
+  "Recorre la librería y cuenta cada valor suelto.":"Goes through the library and counts every loose value.",
+  "Qué es un error y qué es una excepción.":"What is a mistake and what is an exception.",
+  "Limpieza":"Clean-up",
+  "Enlaza tokens y estilos, y comprueba que el valor no cambia.":"Links tokens and styles, and checks the value doesn’t change.",
+  "La arquitectura de tokens y los casos dudosos.":"The token architecture and the doubtful cases.",
+  "Redacta una línea por componente y token.":"Drafts one line per component and token.",
+  "El criterio de uso y el texto final.":"The usage criteria and the final text.",
+  "Cambios estructurales":"Structural changes",
+  "Busca dónde se usa cada pieza antes de tocarla.":"Finds where each component is used before touching it.",
+  "Si se cambia, se crea una v2 o se retira.":"Whether to change it, create a v2 or retire it.",
+  "Control semanal":"Weekly check",
+  "Compara Figma con la referencia que consulta la IA.":"Compares Figma with the reference AI reads.",
+  "Qué diferencias se sincronizan.":"Which differences get synced.",
+  "Componentes de SHA en código: botones, acordeón, campos, calendario, avisos y tarjetas, junto a la lista de tokens de color.":"SHA components in code: buttons, accordion, fields, calendar, notices and cards, next to the list of colour tokens.",
+  "La versión del sistema que lee la IA: tokens, reglas de uso y 52 componentes en código":"The version of the system AI reads: tokens, usage rules and 52 components in code",
+  "Reglas para trabajar con la IA":"Rules for working with AI",
+  "Primero se lee y después se escribe.":"Read first, write later.",
+  "Ningún valor cambia sin avisar.":"No value changes without warning.",
+  "Lo estructural va en una v2.":"Structural changes go in a v2.",
+  "Figma manda.":"Figma is the source.",
+  "La prueba":"The test",
+  "Del brief a Figma en 1 h 35 min.":"From brief to Figma in 1 h 35 min.",
+  "El 23 de octubre de 2026 puse el sistema a prueba con Sleep Reset, una landing ficticia para un retiro en SHA México.":"On 23 October 2026 I put the system to the test with Sleep Reset, a fictional landing page for a retreat at SHA Mexico.",
+  "Brief cerrado":"Brief closed",
+  "Wireframe y versión con el sistema":"Wireframe and version with the system",
+  "Montaje en Figma, en ordenador y móvil":"Built in Figma, for desktop and mobile",
+  "Entrega a desarrollo, documentada":"Documented handoff to development",
+  "Sleep Reset en tres momentos: el wireframe en gris, la versión con el sistema y la página montada en Figma para ordenador y móvil.":"Sleep Reset at three stages: the grey wireframe, the version with the system and the page built in Figma for desktop and mobile.",
+  "Sleep Reset: wireframe, versión con el sistema y Figma":"Sleep Reset: wireframe, version with the system and Figma",
+  "Un trabajo así nos llevaba entre uno y dos días, según nuestra estimación: como mínimo, unas cinco veces más. Es una sola prueba, con el brief ya definido y sin versión de tableta. También destapó seis fallos del sistema y tres componentes que faltaban.":"By our own estimate, this used to take one to two days: at least about five times longer. It is a single test, with the brief already defined and no tablet version. It also uncovered six flaws in the system and three missing components.",
+  "Lo que salió mal":"What went wrong",
+  "«Pero ¿por qué aquí pone Book now?»":"“But why does it say Book now here?”",
+  "Me lo preguntaba desarrollo. Cambié el texto de un botón en el componente principal, publiqué y se actualizó en todos los archivos. Tocó corregirlos a mano.":"That was the development team asking. I changed a button’s text in the main component, published, and it updated in every file. They had to be fixed by hand.",
+  "Aprendí que publicar una librería es tocar a la vez todas las pantallas que la usan. Por eso ahora busco dónde está cada pieza antes de cambiarla.":"I learned that publishing a library means touching every screen that uses it at once. That’s why I now find out where each component is before changing it.",
+  "Y un sistema que admite cambios de rumbo sin rediseñar la web desde cero.":"And a system that can change direction without redesigning the website from scratch.",
+  "La librería, antes y después de la limpieza":"The library, before and after the clean-up",
+  "19 oct 2026":"19 Oct 2026",
+  "24 dic 2026":"24 Dec 2026",
+  "Componentes con descripción":"Components with a description",
+  "0 de 68":"0 of 68",
+  "73 de 73":"73 of 73",
+  "Colores sin token":"Colours without a token",
+  "Textos sin un estilo único":"Text without a single style",
+  "unos 670":"about 670",
+  "Espacios sin token":"Spacing without a token",
+  "unos 860":"about 860",
+  "Capas con nombre por defecto":"Layers with a default name",
+  "unas 1.380":"about 1,380",
+  "Componentes obsoletos publicados":"Obsolete components published",
+  "Medido con scripts sobre la librería de Figma. Los recuentos incluyen capas anidadas: muestran la tendencia, no una cifra exacta.":"Measured with scripts on the Figma library. The counts include nested layers: they show the trend, not an exact figure.",
+  "Cinco páginas de SHA en gris, con las piezas que comparten destacadas a color: cabecera, preguntas frecuentes, equipo médico y pie.":"Five SHA pages in grey, with the components they share highlighted in colour: header, FAQs, medical team and footer.",
+  "Cinco páginas, las mismas piezas":"Five pages, the same components",
+  "Diseño y gobierno del sistema: Sofi. Desarrollo: Raúl Fernández. Proyecto realizado en Elastic Heads.":"System design and governance: Sofi. Development: Raúl Fernández. Project carried out at Elastic Heads.",
   "Disponible más adelante":"Coming later",
   "Un asistente que reúne tareas e incidencias dentro del software interno de Inditex.":"An assistant that brings tasks and issues together inside Inditex’s internal software.",
   "Herramienta interna":"Internal tool",
