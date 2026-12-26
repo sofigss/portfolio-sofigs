@@ -26,7 +26,7 @@
 }
 /* Cada capa tiene su color de texto y un fondo de reserva (por si no hay WebGL).
    Los colores del fondo vivo están en CAPAS, al principio del script. */
-.cielo    {--tinta:#143a2c;--barra:#b6c3b2;--reserva:linear-gradient(#b4c4bf,#b9c5a6)}
+.cielo    {--tinta:#f6f7ea;--barra:#30382c;--reserva:linear-gradient(#30372b,#3c4234 60%,#344737)}
 .liquen   {--tinta:#f1f5de;--barra:#30493a;--reserva:linear-gradient(#5d7558,#2c4839)}
 .ribera   {--tinta:#eef6e2;--barra:#294a3b;--reserva:linear-gradient(#2c4839,#274a3d)}
 .agua     {--tinta:#e8f5e8;--barra:#21483d;--reserva:linear-gradient(#2c4839,#22493e)}
@@ -63,6 +63,7 @@
 .lino     {--tinta:#263a1b;--barra:#d5dabb;--reserva:linear-gradient(#d3d9bd,#e6dfc6)}
 
 /* ---------- 2. BASE ---------- */
+:root{--t-voz:clamp(.94rem,1.04vw,1.1rem)}   /* lo pequeño de la portada: saludo y botón */
 *{box-sizing:border-box;margin:0}
 html{background:#2c4839;-webkit-text-size-adjust:100%}
 body{font:400 var(--t-cuerpo)/1.5 var(--letra);overflow-x:clip;-webkit-font-smoothing:antialiased;font-synthesis:none}
@@ -142,12 +143,15 @@ h2.medio{font:inherit;font-size:var(--t-cuerpo);letter-spacing:0}
 .js:not([data-vista=inicio]) .barra nav{display:none}
 
 /* ---------- 5. PORTADA: el cielo arriba; abajo, quién soy a la izquierda y la frase desde la columna 5 ---------- */
-.portada{min-height:100vh;min-height:100svh;padding-block:17svh max(13svh,84px);align-content:end;align-items:start}
-.portada>.saludo{grid-column:1/5;grid-row:1;padding-right:var(--hueco);text-wrap:wrap}
-.portada h1{grid-column:5/13;grid-row:1;text-wrap:balance}
-.portada>.fuertes{grid-column:5/13;grid-row:2;max-width:39em;margin-top:4svh;text-wrap:pretty}
+.portada{min-height:100vh;min-height:100svh;padding-block:calc(38px + 5.5svh) 4svh;grid-template-rows:auto 1fr auto;align-content:stretch;align-items:start}
+.portada h1{grid-column:1/5;grid-row:1;padding-right:var(--hueco);font-size:var(--t-voz);line-height:1.38;letter-spacing:0;text-wrap:balance}
+.portada>.fuertes{grid-column:5/13;grid-row:1;margin-top:-.22em;font-size:clamp(1.4rem,2.5vw,2.75rem);line-height:1.16;letter-spacing:-.02em;text-wrap:pretty}
+/* La palabra gigante. El lienzo #tinta la dibuja con su textura; este texto es el que leen los lectores de pantalla y el que se ve si no hay gráficos */
+.palabra{grid-column:1/13;grid-row:2;align-self:end;margin:7svh 0 5.5svh;font-size:calc((100vw - 2*var(--margen))/5.1);line-height:.76;white-space:nowrap;-webkit-text-stroke:.05em}
+.con-tinta .palabra{color:transparent;-webkit-text-stroke-color:transparent;-webkit-user-select:none;user-select:none}
+#tinta{position:absolute;grid-area:auto!important;left:0;top:0;width:100%;height:122%;z-index:-1;pointer-events:none;-webkit-mask-image:linear-gradient(#000 80%,transparent);mask-image:linear-gradient(#000 80%,transparent)}
 /* Invitación a bajar: el botón de siempre, con una flecha. Solo se mueve ella, despacio, y se para con el fondo */
-.baja{grid-column:5/9;position:absolute;left:0;bottom:max(2.5svh,16px);gap:.7em}
+.portada>.baja{grid-column:1/5;grid-row:3;justify-self:start;align-self:end;gap:.7em;font-size:var(--t-voz)}
 .baja svg{width:.8em;height:1.1em;fill:none;stroke:currentColor;stroke-width:1.3;animation:baja 3.6s ease-in-out infinite}
 .en-calma .baja svg{animation:none}
 @keyframes baja{0%,100%{translate:0 -2px}50%{translate:0 4px}}
@@ -170,7 +174,7 @@ h2.medio{font:inherit;font-size:var(--t-cuerpo);letter-spacing:0}
 @media (min-width:761px){
 .caso{grid-template-rows:auto auto 1fr auto}
 .caso h3,.caso .quien,.caso .que,.caso .estado{grid-column:1/5;padding-right:var(--hueco)}
-.caso h3{margin-top:-.12em}   /* la letra, no su caja, empieza a la altura de la imagen */
+.caso h3{margin-top:-.12em;font-size:clamp(1.75rem,3.05vw,3.3rem);line-height:1.06;letter-spacing:-.025em}   /* la letra, no su caja, empieza a la altura de la imagen */
 .caso .quien{margin-top:.8em}
 .caso .que{margin-top:2.4em}
 .caso .estado{align-self:end;margin-top:2.4em}
@@ -183,7 +187,7 @@ h2.medio{font:inherit;font-size:var(--t-cuerpo);letter-spacing:0}
 /* ---------- 7. SOBRE MÍ, ILUSTRACIÓN Y CONTACTO ---------- */
 .sobre{padding-block:24svh;row-gap:15svh}
 .sobre>.seccion,.sobre h2{align-self:first baseline}
-.sobre h2{grid-column:5/13}
+.sobre h2{grid-column:5/13;font-size:clamp(2rem,4.3vw,4.7rem);line-height:1.04;letter-spacing:-.03em}
 .sobre .hace{grid-column:5/9;padding-right:var(--hueco)}
 .sobre .cree{grid-column:9/13}
 .sobre .hace,.sobre .cree{margin-top:-6svh}   /* van con el titular */
@@ -407,11 +411,10 @@ html:not([lang=en]) .solo-en,html[lang=en] .solo-es{display:none!important}
   /* Todo a una columna y desde el mismo borde */
   .capa>*,.sub>*,.datos>*{grid-column:1/13!important}
   :is(.capa,.sub,.datos)>:not(.boton){padding-right:0}
-  .portada{padding-block:15svh 88px;align-content:stretch;grid-template-rows:auto 1fr auto}
-  .portada>*{grid-row:auto!important}
-  .portada h1{align-self:end;margin-top:9svh}
-  .portada>.fuertes{margin-top:1.1em;font-size:var(--t-cuerpo)}
-  .baja{bottom:12px}   /* más abajo, el fondo de «Casos» se queda sin contraste */
+  .portada{padding-block:calc(38px + 6svh) 20px;grid-template-rows:auto auto 1fr auto}
+  .portada>.fuertes{grid-row:2!important;margin-top:18px}
+  .palabra{grid-row:3!important;margin-bottom:3.5svh}
+  .portada>.baja{grid-row:4!important}
   .caso{padding-block:10svh;row-gap:14px}
   .caso .carta{order:1;aspect-ratio:4/3;margin-block:8px;width:100%}
   .caso .quien{order:0}
@@ -521,6 +524,7 @@ html:not([lang=en]) .solo-en,html[lang=en] .solo-es{display:none!important}
   transition:transform 1.5s cubic-bezier(.6,0,.15,1),opacity 1.5s,filter 1.5s}
 .rueda span:nth-child(2){opacity:var(--o,1)}   /* sin JavaScript se lee «personas» */
 .rueda .salta{transition:none}
+@media (min-width:1001px){.contacto h2,.rueda{font-size:clamp(2rem,4.1vw,4.4rem);letter-spacing:-.03em}}
 @media (max-width:1000px){.contacto .correo{margin-top:22svh}}   /* el correo baja para no tocar la rueda */
 @media (max-width:760px){
   .contacto>div.sub{padding-top:0;row-gap:0}
@@ -601,10 +605,10 @@ html:not([lang=en]) .solo-en,html[lang=en] .solo-es{display:none!important}
 <div id="inicio" class="pagina">
 
   <section class="capa cielo portada" id="arriba">
-    <p class="saludo medio" data-roca>Soy Sofi, senior product designer. ¡Encantada!</p>
-    <h1 class="enorme" data-roca>Te acompaño para que tus ideas despeguen, y aprendo contigo por el camino.</h1>
-    <p class="fuertes medio" data-roca>Uno a las personas, pongo orden entre las ideas y explico el porqué de cada decisión. Parto de buenas prácticas y referencias, y pregunto antes de dar nada por hecho.</p>
-    <a class="boton baja medio" href="#casos" data-roca>Mira lo que ya ha despegado<svg viewBox="0 0 12 16" aria-hidden="true"><path d="M6 1v13M1.5 9.5 6 14l4.5-4.5"/></svg></a>
+    <h1 data-roca>Soy Sofi, senior product designer. ¡Encantada!</h1>
+    <p class="fuertes" data-roca>Uno a las personas, pongo orden entre las ideas y explico el porqué de cada decisión. Parto de buenas prácticas y referencias, y pregunto antes de dar nada por hecho.</p>
+    <p class="palabra">DESPEGA</p>
+    <a class="boton baja" href="#casos" data-roca>Ver casos<svg viewBox="0 0 12 16" aria-hidden="true"><path d="M6 1v13M1.5 9.5 6 14l4.5-4.5"/></svg></a>
   </section>
 
   <section id="casos" aria-labelledby="t-casos">
@@ -681,7 +685,7 @@ html:not([lang=en]) .solo-en,html[lang=en] .solo-es{display:none!important}
 
   <section class="capa brote sobre" id="sobre-mi" aria-label="Sobre mí">
     <p class="seccion" data-roca aria-hidden="true">Sobre mí</p>
-    <h2 class="enorme" data-roca>Soy Sofi, senior product designer.</h2>
+    <h2 class="enorme" data-roca>Te acompaño para que tus ideas despeguen, y aprendo contigo por el camino.</h2>
     <p class="hace medio" data-roca>Investigo, diseño y acompaño el desarrollo, de la primera pregunta al sistema de diseño.</p>
     <p class="cree medio" data-roca>Creo en los equipos colaborativos y los procesos honestos.</p>
     <figure class="foto retrato"><img src="imagenes/sofi-dibujando.jpg" loading="lazy" width="1800" height="1350" alt="Sofi, de espaldas y con gorra, dibuja en un cuaderno sentada en un muro frente al mar. Delante hay un islote de roca."></figure>
@@ -1476,6 +1480,83 @@ void main(){
 }
 </script>
 
+<!-- ESTELA: por dónde ha pasado el cursor. rg = empuje, b = cuánta tinta se ha apartado -->
+<script type="x-shader/x-fragment" id="f-estela">#version 300 es
+precision highp float; out vec4 o; uniform sampler2D uAntes; uniform vec2 uTam,uDe,uA; uniform float uDt,uRadio,uVivo;
+void main(){
+  vec2 uv=gl_FragCoord.xy/uTam, P=vec2(uv.x,1.-uv.y)*uTam; vec4 v=texture(uAntes,uv);
+  v=texture(uAntes,uv-vec2(v.x,-v.y)*uDt*.35);                        // la estela se arrastra a sí misma, como un fluido
+  vec2 e=1./uTam; v.b=mix(v.b,(texture(uAntes,uv+vec2(e.x,0)).b+texture(uAntes,uv-vec2(e.x,0)).b+texture(uAntes,uv+vec2(0,e.y)).b+texture(uAntes,uv-vec2(0,e.y)).b)*.25,.10);
+  v.rg*=exp(-uDt*3.2); v.b*=exp(-uDt*.55); v.b=max(0.,v.b-uDt*.34);
+  vec2 d=uA-uDe; float l=max(dot(d,d),1e-4), k=clamp(dot(P-uDe,d)/l,0.,1.), r=length(P-uDe-d*k);
+  float vel=length(d)/max(uDt,.004)/uTam.x, pincel=exp(-r*r/(uRadio*uRadio))*uVivo*smoothstep(.004,.12,vel);
+  v.rg=mix(v.rg,clamp(d/max(uDt,.004)/uTam*.10,-.22,.22),pincel*.55); v.b=min(1.,max(v.b,pincel));
+  o=v;
+}
+</script>
+<!-- TINTA: la luz, la malla, el grano y la palabra -->
+<script type="x-shader/x-fragment" id="f-tinta">#version 300 es
+precision highp float; out vec4 o;
+uniform vec2 uTam,uCaja; uniform float uTexto,uT,uEntra,uEsc,uPant,uTic,uLod; uniform sampler2D uPalabra,uRuido,uEstela;
+float R(vec2 p){return texture(uRuido,p/512.).r;}            // ruido fino
+float S(vec2 p){return texture(uRuido,p/512.).g;}            // ruido suave
+// La luz: una corriente que sube de izquierda a derecha. Borde de abajo definido, borde de arriba más blando
+float campo(vec2 p,out float filo){
+  float x=p.x, t=uT*.16;
+  float eje=.80-.50*smoothstep(-.05,1.02,x)-.10*sin(x*4.6+.7+t)+.03*sin(x*9.-t*1.4);
+  float bajo=eje+.115+.15*x+.030*sin(x*6.2+1.4-t*1.2), alto=eje-.10-.10*smoothstep(.2,.9,x)-.035*sin(x*5.1+t*.9);
+  float a=(p.y-alto)/.20, b=(bajo-p.y)/.085; filo=min(a*2.2,b);
+  // un afluente que baja desde arriba
+  float cx=.575+.055*sin(p.y*4.2+.1+t)+.02*p.y, g=(.040+.13*p.y-abs(x-cx))/.11;
+  // uniones suaves: sin aristas, la malla no se arruga
+  float m=-log(exp(-2.2*a)+exp(-2.2*b))/2.2, n=-log(exp(-2.2*g)+exp(-2.2*b))/2.2; return log(exp(2.2*m)+exp(2.2*n))/2.2+.12;
+}
+void main(){
+  vec2 px=vec2(gl_FragCoord.x,uTam.y-gl_FragCoord.y)/uEsc, q=px/uCaja;      // píxeles de pantalla, no del lienzo
+  vec4 e=texture(uEstela,vec2(q.x,1.-q.y));
+  vec2 empuje=vec2(e.x,e.y)*uCaja, tq=1./uCaja; float ancha=0.;
+  for(int i=0;i<8;i++){float k=float(i)*.785; ancha+=texture(uEstela,vec2(q.x,1.-q.y)+vec2(cos(k),sin(k))*tq*34.).b;} ancha=ancha*.09+e.b*.28;
+  float ancho=uCaja.x/uPant; vec2 p=vec2(mix(q.x,(px.x-uCaja.x*.5)/uPant/1.6+.5,step(ancho,1.)*.45),px.y/uPant)-empuje/uCaja*.10;
+  float fil, f=campo(p,fil);
+  vec2 h=vec2(.045,0.); float n0; vec2 gr=vec2(campo(p+h.xy,n0)-f,campo(p+h.yx,n0)-f)/.045;
+  gr=gr*.05; gr/=1.+length(gr);
+  vec2 sal=floor(vec2(R(vec2(uTic*37.,11.)),R(vec2(uTic*53.,91.)))*512.);
+  float g1=R(px*1.9+sal)-.5, g2=S(px*1.35+sal.yx)-.5, g3=S(px*.055)-.5;
+  f-=1.15*(1.-smoothstep(uTexto-.02,uTexto+.17,px.y/uPant));                // la luz se aparta del párrafo de arriba
+  float v=f+(g1*.40+g2*.62)*.46-ancha*.17;                                   // el grano deshace los bordes
+  float luz=smoothstep(-.30,.78,v);
+  // luz por dentro: no es plana
+  float cuerpo=.90+.13*sin(p.x*3.4+p.y*2.6+.4+uT*.1)+g3*.05;
+  vec3 negro=vec3(.188,.216,.170), medio=vec3(.345,.372,.290), claro=vec3(.735,.720,.580);   // los colores del pie de página
+  vec3 c=mix(negro,medio,smoothstep(0.,.46,luz)); c=mix(c,claro*cuerpo,smoothstep(.34,1.,luz));
+  // MALLA: hilos finos que se curvan con los bordes de la luz; se pierden en lo más claro y en lo negro
+  vec2 w=px+gr*15.+vec2(sin(px.y*.0045+uT*.05),sin(px.x*.004+1.))*20.;
+  vec2 celda=w/3.9, u=abs(fract(celda)-.5)*2.; vec2 id=floor(celda);
+  float roto1=S(vec2(id.x*7.3,w.y*.55)), roto2=S(vec2(w.x*.55,id.y*7.3));
+  float hx=smoothstep(.50,.92,u.x)*smoothstep(.18,.52,roto1), hy=smoothstep(.50,.92,u.y)*smoothstep(.18,.52,roto2);
+  float hilo=max(hx,hy), zona=smoothstep(.16,.50,luz)*mix(1.,.50,smoothstep(.70,1.,luz))*(.92+.30*sin(p.x*5.-p.y*4.+uT*.07)+g3*.5);
+  c=mix(c,medio*(.75+.5*luz),clamp(hilo*zona*.80,0.,1.));
+  c*=1.+(g1*.42+g2*.42)*mix(.80,.46,luz)*.62; c+=(g1+g2)*.018;
+  float y=px.y/uPant;
+  c*=mix(.90,1.,smoothstep(.10,.27,y));                                      // descanso para los textos de arriba
+  c=mix(c,negro+medio*.22*luz,step(ancho,1.)*.86*max(1.-smoothstep(.34,.50,y),smoothstep(.80,.92,y)));   // en móvil, la luz solo cruza por el centro
+  c=mix(c,vec3(.190,.240,.180),smoothstep(.84,1.10,y));                      // y se funde con los casos
+  // LA PALABRA: tinta sobre tela. El borde sangra menos de un píxel
+  vec2 sangra=vec2(R(px*1.9)-.5,R(px*1.9+200.)-.5)*1.25+vec2(S(px*.5)-.5,S(px*.5+90.)-.5)*.8;
+  float a=texture(uPalabra,(px+sangra)/uCaja).a;
+  // EL CORTE: la letra se vuelve blanda solo donde hay estela y se parte con puntas redondas; el grano queda en el filo
+  float blanda=0.; for(int i=0;i<8;i++){float k=float(i)*.785+.3; blanda+=textureLod(uPalabra,(px+vec2(cos(k),sin(k))*7.)/uCaja,uLod).a;} blanda=blanda*.1+textureLod(uPalabra,px/uCaja,uLod).a*.2;
+  float cerca=smoothstep(.02,.22,e.b), onda=(S(px*.040+7.)-.5)*.34*e.b*(1.-e.b)*2.;
+  float filo2=blanda-e.b*1.06+onda+(g2*.20+g1*.12)*mix(1.5,.45,smoothstep(.35,.8,e.b));
+  float cortada=smoothstep(.40,.50,filo2);
+  a=mix(a,min(a+.0,cortada),cerca); float tinta=1.;
+  // entrada: se posa desde el centro, a jirones
+  float jiron=S(vec2(px.x*.10,px.y*.26))*.62+S(px*.62)*.24+R(px*.9)*.14, sale=smoothstep(-.03,.03,uEntra*1.75-abs(q.x-.5)*.95-jiron);
+  float poro=smoothstep(.945,.985,R(px*1.3+70.))*.20;
+  c=mix(c,vec3(.965,.972,.930),a*tinta*sale*(1.-poro));
+  o=vec4(clamp(c,0.,1.),1.);
+}
+</script>
 <!-- LOMAS: el paisaje del final de cada caso. Cinco lomas, de la más lejana a la más cercana, y hierba delante -->
 <script type="x-shader/x-fragment" id="f-lomas">#version 300 es
 precision highp float; out vec4 o;
@@ -1535,7 +1616,7 @@ var AJUSTES={
 /* Cada capa: [materia, grano, límite de luz, sombra, cuerpo, acento, luz]
    Límite positivo = capa oscura con texto claro. Negativo = capa clara con texto oscuro. */
 var CAPAS={
-  cielo:    [0,.13,-.42,'#8fabad','#b6c5b6','#d3c7a2','#ece4c0'],
+  cielo:    [0,.15, .10,'#14231f','#28423a','#4a6656','#8b9a7c'],   // los mismos colores que «roca»: la página empieza y acaba igual
   liquen:   [1,.15, .10,'#203a2c','#48664a','#74896a','#b9c598'],
   ribera:   [0,.15, .10,'#1c372d','#3f644b','#6c8a6b','#b7ca9d'],
   agua:     [2,.13, .10,'#17382f','#35614f','#638a6c','#b5cba2'],
@@ -1642,7 +1723,7 @@ function midePagina(){
 }
 
 /* ================= CABECERA: se aparta al bajar y vuelve al subir ================= */
-var oculta=false, yBarra=0, vBarra=1, limAntes=0, FOTOS='.carta,.pieza,.foto,.compara,.clip,.enorme,.grande,.nueve,.siguiente';   // lo que estorba detrás del menú
+var oculta=false, yBarra=0, vBarra=1, limAntes=0, FOTOS='.fuertes,.palabra,.carta,.pieza,.foto,.compara,.clip,.enorme,.grande,.nueve,.siguiente';   // lo que estorba detrás del menú
 function hayFoto(){return $$(FOTOS,VISTAS[vista].el).some(function(f){var r=f.getBoundingClientRect();return r.height&&r.top<barra.offsetHeight+24&&r.bottom>-24})}
 function cabecera(y){
   var base=VISTAS[vista].base, n=VISTAS[vista].capas.length, i=0;
@@ -1847,7 +1928,8 @@ var idioma='es', EN={
   "Contacto":"Contact",
   "Te acompaño para que tus ideas despeguen, y aprendo contigo por el camino.":"I’m by your side to help your ideas take off, and I learn with you along the way.",
   "Uno a las personas, pongo orden entre las ideas y explico el porqué de cada decisión. Parto de buenas prácticas y referencias, y pregunto antes de dar nada por hecho.":"I bring people together, put ideas in order and explain the why behind every decision. I start from good practice and references, and ask before taking anything for granted.",
-  "Mira lo que ya ha despegado":"See what has already taken off",
+  "DESPEGA":"TAKE OFF",
+  "Ver casos":"See the work",
   "Sofi, de espaldas y con gorra, dibuja en un cuaderno sentada en un muro frente al mar. Delante hay un islote de roca.":"Sofi, seen from behind and wearing a cap, draws in a sketchbook while sitting on a wall by the sea. There is a rocky islet ahead.",
   "Soy Sofi, senior product designer. ¡Encantada!":"I’m Sofi, senior product designer. Nice to meet you!",
   "Abril y mayo de 2026":"April and May 2026",
@@ -2085,7 +2167,6 @@ var idioma='es', EN={
   "Gestión de tareas":"Task management",
   "La mensajería integrada en el software interno de Inditex.":"Messaging built into Inditex’s internal software.",
   "Mensajería":"Messaging",
-  "Soy Sofi, senior product designer.":"I’m Sofi, senior product designer.",
   "Investigo, diseño y acompaño el desarrollo, de la primera pregunta al sistema de diseño.":"I research, design and support development, from the first question to the design system.",
   "Creo en los equipos colaborativos y los procesos honestos.":"I believe in collaborative teams and honest processes.",
   "Experiencia":"Experience",
@@ -2608,6 +2689,60 @@ new MutationObserver(function(){(visor.open?visor:document.body).appendChild(luz
     if(!pedidoL)pedidoL=requestAnimationFrame(pintaLomas);
   })},{rootMargin:'0px'});
   finales.forEach(function(f){ojoL.observe(f)});
+})();
+
+/* ================= PORTADA: la palabra gigante. Todo se dibuja en un lienzo: la luz, la malla, el grano y las letras ================= */
+(function(){
+  var zona=$('#arriba'),palabra=$('.palabra',zona),l=document.createElement('canvas'),g=l.getContext('webgl2',{antialias:false,alpha:false});
+  if(!g||!g.getExtension('EXT_color_buffer_float')&&!g.getExtension('EXT_color_buffer_half_float'))return;   // sin gráficos se ve la palabra normal, en HTML
+  l.id='tinta';l.setAttribute('aria-hidden','true');zona.prepend(l);
+  function programa(id){var p=g.createProgram();[['v-todo',g.VERTEX_SHADER],[id,g.FRAGMENT_SHADER]].forEach(function(d){var s=g.createShader(d[1]);g.shaderSource(s,document.getElementById(d[0]).textContent.trim());g.compileShader(s);if(!g.getShaderParameter(s,g.COMPILE_STATUS))console.error(id,g.getShaderInfoLog(s));g.attachShader(p,s)});
+    g.bindAttribLocation(p,0,'a');g.linkProgram(p);var c={},k=g.getProgramParameter(p,g.ACTIVE_UNIFORMS);for(var i=0;i<k;i++){var n=g.getActiveUniform(p,i).name;c[n]=g.getUniformLocation(p,n)}return{p:p,u:c}}
+  var bajoTexto=.3,tinta=programa('f-tinta'),estela=programa('f-estela');
+  g.bindBuffer(g.ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),g.STATIC_DRAW);g.enableVertexAttribArray(0);g.vertexAttribPointer(0,2,g.FLOAT,false,0,0);
+  function textura(min,rep){var t=g.createTexture();g.bindTexture(g.TEXTURE_2D,t);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_WRAP_S,rep);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_WRAP_T,rep);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_MIN_FILTER,min);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_MAG_FILTER,g.LINEAR);return t}
+  // ruido precalculado: rojo, punto fino; verde, algo más suave y con el contraste recuperado
+  var L=512,A=new Float32Array(L*L),B=new Float32Array(L*L),D=new Uint8Array(L*L*4),i,x,y;for(i=0;i<L*L;i++)A[i]=Math.random();
+  for(y=0;y<L;y++)for(x=0;x<L;x++){var z=0;for(var dy=-1;dy<2;dy++)for(var dx=-1;dx<2;dx++)z+=A[((y+dy+L)%L)*L+(x+dx+L)%L]*(dx&&dy?1:dx||dy?2:4);B[y*L+x]=z/16}
+  for(i=0;i<L*L;i++){D[i*4]=A[i]*255;D[i*4+1]=Math.max(0,Math.min(1,(B[i]-.5)*2.3+.5))*255;D[i*4+3]=255}
+  var tR=textura(g.LINEAR,g.REPEAT);g.texImage2D(g.TEXTURE_2D,0,g.RGBA,L,L,0,g.RGBA,g.UNSIGNED_BYTE,D);
+  var tP=textura(g.LINEAR_MIPMAP_LINEAR,g.CLAMP_TO_EDGE),est=[],ew=0,eh=0,esc=1,cw=1,ch=1,t=2,prev=0,lista=0,raton=null,de=null,tic=0,calidad=1,lentos=0,fam=getComputedStyle(palabra).fontFamily,alto=1,hecho=false,frase=$('.fuertes',zona);
+  function escribe(){
+    var r=l.getBoundingClientRect(),b=palabra.getBoundingClientRect();if(!r.width)return;hecho=false;alto=zona.offsetHeight;cw=r.width;ch=r.height;bajoTexto=(frase.getBoundingClientRect().bottom-r.top)/alto;esc=Math.min(devicePixelRatio||1,2)*calidad;l.width=Math.round(cw*esc);l.height=Math.round(ch*esc);
+    var c=document.createElement('canvas'),x=c.getContext('2d');c.width=l.width;c.height=l.height;
+    var m=parseFloat(getComputedStyle(zona).paddingLeft)*esc,ancho=l.width-2*m,s=palabra.textContent.trim(),n=200;x.fillStyle=x.strokeStyle='#fff';x.lineJoin='miter';x.miterLimit=3;
+    function fuente(n){x.lineWidth=n*.050;x.font='400 '+n+'px '+fam}
+    // letra a letra, para ajustar el espacio entre cada pareja (el «kerning»)
+    var AIRE={D:.012,E:.010,S:.012,P:.004,G:.050,T:-.03,A:.012,K:.012,O:.012,F:.012,' ':-.06};
+    function letras(n,f){var X=0;s.split('').forEach(function(c){f(c,X);X+=x.measureText(c).width+(AIRE[c]||0)*n});}
+    function mideP(){var o=0,a=0,i=0,h=0;letras(n,function(c,X){var k=x.measureText(c);if(!X)i=k.actualBoundingBoxLeft;o=X+k.actualBoundingBoxRight;h=Math.max(h,c==='E'?k.actualBoundingBoxAscent:0)});return{actualBoundingBoxLeft:i,actualBoundingBoxRight:o,actualBoundingBoxAscent:h}}
+    fuente(n);var k=mideP();n*=ancho/(k.actualBoundingBoxLeft+k.actualBoundingBoxRight+x.lineWidth);fuente(n);k=mideP();
+    var X=m+k.actualBoundingBoxLeft+x.lineWidth/2,Y=(b.bottom-r.top)*esc-x.lineWidth/2;letras(n,function(c,dx){x.fillText(c,X+dx,Y);x.strokeText(c,X+dx,Y)});
+    g.bindTexture(g.TEXTURE_2D,tP);g.pixelStorei(g.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);g.texImage2D(g.TEXTURE_2D,0,g.RGBA,g.RGBA,g.UNSIGNED_BYTE,c);g.generateMipmap(g.TEXTURE_2D);g.pixelStorei(g.UNPACK_PREMULTIPLY_ALPHA_WEBGL,false);
+    ew=Math.round(cw/4);eh=Math.round(ch/4);est.forEach(function(e){g.deleteTexture(e.t);g.deleteFramebuffer(e.f)});
+    est=[0,1].map(function(){var t=textura(g.LINEAR,g.CLAMP_TO_EDGE),f=g.createFramebuffer();g.texImage2D(g.TEXTURE_2D,0,g.RGBA16F,ew,eh,0,g.RGBA,g.HALF_FLOAT,null);g.bindFramebuffer(g.FRAMEBUFFER,f);g.framebufferTexture2D(g.FRAMEBUFFER,g.COLOR_ATTACHMENT0,g.TEXTURE_2D,t,0);g.clearColor(0,0,0,0);g.clear(g.COLOR_BUFFER_BIT);return{t:t,f:f}});
+  }
+  addEventListener('pointermove',function(e){if(e.pointerType==='touch'||calma)return;raton=[e.clientX,e.clientY]});
+  document.addEventListener('pointerleave',function(){raton=de=null});
+  function liga(u,t,n){g.activeTexture(g.TEXTURE0+n);g.bindTexture(g.TEXTURE_2D,t);g.uniform1i(u,n)}
+  function pinta(ahora){requestAnimationFrame(pinta);if(!lista||vista!=='inicio')return;var r=l.getBoundingClientRect();if(r.bottom<=0)return;
+    if(Math.abs(r.width-cw)>.5||Math.abs(r.height-ch)>.5)escribe();   // ha cambiado el tamaño, o venimos de un caso
+    if(calma&&hecho)return;hecho=true;                                 // con movimiento reducido se dibuja una sola vez
+    var dt=Math.min(.05,(ahora-prev)/1000);prev=ahora;if(!calma)t+=dt;tic+=dt;
+    if(ahora-lista>2500){lentos=dt>.024?lentos+1:Math.max(0,lentos-1);if(lentos>40&&calidad>.5){calidad-=.25;lentos=0;escribe();return}}
+    // 1. la estela
+    var a=raton?[raton[0]/4,(raton[1]-r.top)/4]:null;if(a&&!de)de=a;
+    if(!calma){g.useProgram(estela.p);var u=estela.u;g.bindFramebuffer(g.FRAMEBUFFER,est[1].f);g.viewport(0,0,ew,eh);liga(u.uAntes,est[0].t,0);
+      var kk=1-Math.exp(-dt*38),s=a?[de[0]+(a[0]-de[0])*kk,de[1]+(a[1]-de[1])*kk]:null;                       // va un poco por detrás del cursor
+      g.uniform2f(u.uTam,ew,eh);g.uniform2f(u.uDe,de?de[0]:-99,de?de[1]:-99);g.uniform2f(u.uA,s?s[0]:-99,s?s[1]:-99);g.uniform1f(u.uDt,dt);g.uniform1f(u.uRadio,Math.max(6,cw*.0055));g.uniform1f(u.uVivo,a?1:0);g.drawArrays(g.TRIANGLES,0,3);est.reverse();de=s}
+    // 2. el cuadro
+    g.useProgram(tinta.p);u=tinta.u;g.bindFramebuffer(g.FRAMEBUFFER,null);g.viewport(0,0,l.width,l.height);liga(u.uPalabra,tP,0);liga(u.uRuido,tR,1);liga(u.uEstela,est[0].t,2);
+    var k=calma?1:limita((ahora-lista-300)/1700,0,1);k=1-Math.pow(1-k,2);
+    g.uniform2f(u.uTam,l.width,l.height);g.uniform2f(u.uCaja,cw,ch);g.uniform1f(u.uT,t);g.uniform1f(u.uTexto,bajoTexto);g.uniform1f(u.uEntra,k);g.uniform1f(u.uEsc,esc);g.uniform1f(u.uPant,alto);g.uniform1f(u.uLod,Math.log2(esc*5));g.uniform1f(u.uTic,calma?1:Math.floor(tic*10)%97);g.drawArrays(g.TRIANGLES,0,3)}
+  document.fonts.load('400 40px '+fam).then(function(){return document.fonts.ready}).then(function(){escribe();lista=performance.now();RAIZ.classList.add('con-tinta')});
+  document.addEventListener('idioma',function(){if(lista)escribe()});   // la palabra también cambia de idioma
+  l.addEventListener('webglcontextlost',function(){lista=0;l.remove();RAIZ.classList.remove('con-tinta')});
+  requestAnimationFrame(pinta);
 })();
 
 /* ================= ARRANQUE ================= */
