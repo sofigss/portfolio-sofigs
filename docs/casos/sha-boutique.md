@@ -54,17 +54,27 @@ El reto se sumaba a un plazo exigente: un mes, del 7 de abril al 7 de mayo de 20
 
 ### La solución: comprar como en una consulta
 
-Lo primero fue reducir el catálogo y centrarlo en los productos que de verdad sostenían el negocio. Después analizamos cómo venden las marcas de referencia en salud y lujo (AG1, LYMA, Timeline, Elysium, The Nue Co, IM8 o Clinique La Prairie) y, con esas conclusiones, redefinimos el recorrido de compra con **dos objetivos: que el cliente entendiera lo que compraba y que comprara**. Además, simplificamos la arquitectura de información.
+El brief del cliente ya marcaba un catálogo corto, centrado en los productos que de verdad sostenían el negocio, y una compra organizada por objetivos de salud. Nuestro trabajo fue contrastarlo y convertirlo en una tienda. Analizamos cómo venden las marcas de referencia en salud y lujo (AG1, LYMA, Timeline, Elysium, The Nue Co, IM8 o Clinique La Prairie) y, con esas conclusiones, redefinimos el recorrido de compra con **dos objetivos: que el cliente entendiera lo que compraba y que comprara**. Además, simplificamos la arquitectura de información.
 
-A partir de ahí, cambiamos la lógica de venta. **El cliente dejó de buscar productos y pasó a elegir qué quería mejorar** (dormir mejor, reforzar las defensas, ganar energía, envejecer bien…) para encontrar el protocolo que le correspondía. Así nació Shop by Goal.
+A partir de ahí, llevamos esa lógica de venta a las pantallas. **El cliente dejó de buscar productos y pasó a elegir qué quería mejorar** (dormir mejor, reforzar las defensas, ganar energía, envejecer bien…) para encontrar el protocolo que le correspondía. Así nació Shop by Goal.
 
-**Planteamos la ficha de producto como una consulta médica: primero el problema, después los beneficios, la ciencia, el modo de uso y las pruebas clínicas**. La compra llegaba al final, cuando el cliente ya sabía qué se llevaba y por qué. Aplicamos esa misma lógica al resto de la experiencia (contenido editorial, enfoque médico, checkout, suscripciones y área de cliente), diseñada primero para móvil.
+**La ficha de producto funciona como una consulta médica: primero el problema, después los beneficios, la ciencia, el modo de uso y las pruebas clínicas**. La compra llegaba al final, cuando el cliente ya sabía qué se llevaba y por qué. Aplicamos esa misma lógica al resto de la experiencia (contenido editorial, enfoque médico, checkout, suscripciones y área de cliente), diseñada primero para móvil.
+
+Al cliente le costó aceptar una ficha tan larga. Lo defendimos con referencias: cuanto más explicas un producto, mejor lo defiendes y más convences.
 
 ![SHA-boutique-new- 1038x984.png](SHA%20Boutique%20de%20tienda%20de%20suplementos%20a%20consulta%20m/SHA-boutique-new-_1038x984.png)
 
+### El pivotaje: «parece un documento de Word»
+
+La persona que escribió el brief dejó SHA con el diseño en marcha. Al equipo que llegó, la primera propuesta le pareció un documento de Word. Querían algo mucho más de lujo: tonos beige, tierra y oliva, una tipografía concreta y más imágenes de personas.
+
+Antes de rediseñar preguntamos dos cosas: qué referencias visuales tenían y cuál era su objetivo. Dirección de arte nos pasó una tipografía y una paleta, que refinamos. **Dedicamos un sprint entero a una nueva prueba de concepto de la home**, con módulos y varias opciones, y de ahí salió la dirección que se quedó.
+
+Cambió casi todo lo que se ve. La estructura aguantó: objetivos de salud, beneficios, equipo médico y ciencia.
+
 ### Enfoque: autoridad por encima de la decoración
 
-Desde el primer día fijamos con el cliente **tres reglas innegociables: la ciencia por delante, la exclusividad como valor y ninguna urgencia artificial**. Muchos e-commerce recurren a contadores de tiempo o avisos de "últimas unidades" para empujar la venta, pero en una marca médica esos recursos restan credibilidad.
+El proyecto se apoyó desde el brief en **tres reglas innegociables: la ciencia por delante, la exclusividad como valor y ninguna urgencia artificial**. Muchos e-commerce recurren a contadores de tiempo o avisos de "últimas unidades" para empujar la venta, pero en una marca médica esos recursos restan credibilidad.
 
 Creamos el sistema de diseño a la vez que las pantallas, no al final. Diseño y desarrollo trabajaron sobre la misma base desde el primer sprint, algo imprescindible con dos agencias y un solo mes de plazo.
 

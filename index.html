@@ -321,6 +321,8 @@ html:not([lang=en]) .solo-en,html[lang=en] .solo-es{display:none!important}
 .nueve strong{display:block;font-weight:400;font-size:clamp(5rem,13vw,12.5rem);line-height:.8;letter-spacing:-.06em;margin-bottom:.22em}
 .ancha{grid-column:1/13;margin-top:13svh}
 #sha-boutique .perfiles{margin-top:13svh}
+#sha-boutique .giro{margin-top:22svh}
+.consulta .porque{margin-top:4svh}
 /* La ficha, paso a paso, junto al vídeo que se queda fijo mientras lees */
 #sha-boutique .consulta{align-items:start;padding-bottom:42svh}   /* el texto acaba antes de que el fondo aclare */
 .consulta .clip{grid-column:7/13;position:sticky;top:12svh}
@@ -455,6 +457,7 @@ html:not([lang=en]) .solo-en,html[lang=en] .solo-es{display:none!important}
   .compara .caja{border-radius:0}
   .compara figcaption{padding-inline:var(--margen)}
   #sha-boutique .tienda .foto,.nueve,.ancha{margin-top:9svh}
+  #sha-boutique .cuerpo.giro{margin-top:0}
   .consulta .clip{position:static;margin-top:9svh}
   .marca .clip{margin-top:9svh}
   .marca .reglas{margin-top:7svh}
@@ -826,18 +829,28 @@ html:not([lang=en]) .solo-en,html[lang=en] .solo-es{display:none!important}
   </section>
   <section class="capa miel objetivos">
     <h2 class="medio" data-roca>Proceso</h2>
-    <p class="cuerpo titulo grande" data-roca>Reducir el catálogo y ordenarlo para tres formas de comprar.</p>
+    <p class="cuerpo titulo grande" data-roca>Ya no buscas un producto. Eliges qué quieres mejorar.</p>
+    <p class="explica" data-roca>El cliente llegó con sus datos de ventas y un brief muy definido: menos catálogo y una compra organizada por objetivos de salud. Lo contrastamos en conversaciones con SHA y con siete marcas de salud y lujo, y lo convertimos en un recorrido para tres formas de comprar.</p>
     <ul class="perfiles sub">
       <li data-roca><h3 class="medio">El paciente fiel</h3><p>Ya confía en la clínica. Solo quiere reponer rápido.</p></li>
       <li data-roca><h3 class="medio">La ejecutiva recomendada</h3><p>Necesita entender la ciencia antes de decidir.</p></li>
       <li data-roca><h3 class="medio">El viajero de lujo</h3><p>No conoce la clínica. Entra por la estética.</p></li>
     </ul>
+    <h2 class="medio giro" data-roca>Pivotaje</h2>
+    <p class="cuerpo titulo grande giro" data-roca>«Parece un documento de Word.»</p>
+    <p class="explica" data-roca>Quien escribió el brief dejó SHA con el diseño en marcha, y así vio nuestra primera propuesta el equipo que llegó. Querían más lujo, tonos beige, tierra y oliva, y más fotos de personas. Lo primero que les pregunté fue qué referencias tenían y cuál era su objetivo.</p>
+    <div class="par sub">
+      <figure class="foto"><img src="imagenes/boutique/pivotaje-antes.jpg" loading="lazy" width="1200" height="1633" alt="La primera propuesta de home: fondo blanco, un bote negro en primer plano y cifras de la clínica."><figcaption data-roca>La primera propuesta, según el brief</figcaption></figure>
+      <figure class="foto"><img src="imagenes/boutique/pivotaje-despues.jpg" loading="lazy" width="1200" height="1633" alt="La segunda propuesta: una pareja entre plantas, fondo crema y titulares con una letra fina y elegante."><figcaption data-roca>La nueva dirección, un sprint después</figcaption></figure>
+    </div>
+    <p class="explica" data-roca>Dirección de arte nos pasó una tipografía y una paleta. Las refinamos y dedicamos un sprint entero a una nueva home, con módulos y varias opciones para elegir. Cambió casi todo lo que se ve. La estructura aguantó: objetivos de salud, beneficios, equipo médico y ciencia.</p>
     <figure class="foto ancha"><img src="imagenes/boutique/pantallas.jpg" loading="lazy" width="1800" height="1706" alt="Pantallas de la nueva tienda: ficha de Healthspan en móvil, buscador por objetivos de salud y artículos."></figure>
   </section>
   <section class="capa barro consulta">
     <div class="lado">
       <h2 class="medio" data-roca>Decisión clave</h2>
-      <p class="titulo grande" data-roca>Ya no buscas un producto. Eliges qué quieres mejorar.</p>
+      <p class="titulo grande" data-roca>Una ficha que se lee como una consulta.</p>
+      <p class="porque" data-roca>Costó convencer al cliente de una ficha tan larga. Lo defendimos con referencias: cuanto más explicas un producto, mejor lo defiendes y más convences.</p>
       <ol class="linea" data-roca aria-label="Orden de la ficha de producto">
         <li>El problema</li><li>Los beneficios</li><li>La ciencia</li><li>El modo de uso</li><li>Las pruebas clínicas</li>
       </ol>
@@ -855,7 +868,7 @@ html:not([lang=en]) .solo-en,html[lang=en] .solo-es{display:none!important}
     <p class="cuerpo titulo enorme" data-roca>Un mes. Tres equipos.<br>Una tienda en producción.</p>
     <p class="plazo medio" data-roca>Del 7 de abril al 7 de mayo de 2026 cambió la plataforma, la marca y la forma de vender. El sistema de diseño queda listo para crecer con el catálogo.</p>
     <p class="visita"><a class="boton" data-roca href="https://shaboutique.com/" target="_blank" rel="noopener">Visitar la tienda<span class="sr"> (se abre en otra pestaña)</span></a></p>
-    <p class="fuente" data-roca>Trabajo del equipo de Elastic Heads, con Esmartia en el desarrollo.</p>
+    <p class="fuente" data-roca>Las dos propuestas del pivotaje son maquetas de Figma, con imágenes y datos de ejemplo. Trabajo del equipo de Elastic Heads, con Esmartia en el desarrollo.</p>
     <p class="sigue"><a class="boton" data-roca data-cierra href="#boutique">Volver a los casos</a></p>
   </section>
   <a class="siguiente" href="#lega-volley" data-abre data-color="alga">
@@ -2123,7 +2136,17 @@ var idioma='es', EN={
   "Lo que en consulta pautaba un médico, en la web era un producto más en la estantería.":"What a doctor prescribed in consultation was just another product on the shelf online.",
   "La tienda, antes del rediseño":"The store before the redesign",
   "productos concentraban hasta el 60 % de las ventas online. El resto del catálogo sumaba ruido.":"products made up as much as 60% of online sales. The rest of the catalogue added noise.",
-  "Reducir el catálogo y ordenarlo para tres formas de comprar.":"Reduce the catalogue and organise it around three ways of buying.",
+  "El cliente llegó con sus datos de ventas y un brief muy definido: menos catálogo y una compra organizada por objetivos de salud. Lo contrastamos en conversaciones con SHA y con siete marcas de salud y lujo, y lo convertimos en un recorrido para tres formas de comprar.":"The client came with sales data and a very clear brief: a smaller catalogue and shopping organised by health goals. We checked it in conversations with SHA and against seven health and luxury brands, and turned it into a journey for three ways of buying.",
+  "Pivotaje":"Pivot",
+  "«Parece un documento de Word.»":"“It looks like a Word document.”",
+  "Quien escribió el brief dejó SHA con el diseño en marcha, y así vio nuestra primera propuesta el equipo que llegó. Querían más lujo, tonos beige, tierra y oliva, y más fotos de personas. Lo primero que les pregunté fue qué referencias tenían y cuál era su objetivo.":"The person who wrote the brief left SHA midway through the design, and that is how the incoming team saw our first proposal. They wanted more luxury, beige, earth and olive tones, and more photos of people. The first thing I asked was what references they had and what their goal was.",
+  "Dirección de arte nos pasó una tipografía y una paleta. Las refinamos y dedicamos un sprint entero a una nueva home, con módulos y varias opciones para elegir. Cambió casi todo lo que se ve. La estructura aguantó: objetivos de salud, beneficios, equipo médico y ciencia.":"Art direction gave us a typeface and a palette. We refined them and spent a whole sprint on a new home page, with modules and several options to choose from. Almost everything you see changed. The structure held: health goals, benefits, medical team and science.",
+  "La primera propuesta de home: fondo blanco, un bote negro en primer plano y cifras de la clínica.":"The first home page proposal: white background, a black bottle in close-up and clinic figures.",
+  "La segunda propuesta: una pareja entre plantas, fondo crema y titulares con una letra fina y elegante.":"The second proposal: a couple among plants, cream background and headlines in a fine, elegant typeface.",
+  "La primera propuesta, según el brief":"The first proposal, following the brief",
+  "La nueva dirección, un sprint después":"The new direction, one sprint later",
+  "Una ficha que se lee como una consulta.":"A product page that reads like a consultation.",
+  "Costó convencer al cliente de una ficha tan larga. Lo defendimos con referencias: cuanto más explicas un producto, mejor lo defiendes y más convences.":"It was hard to convince the client to accept such a long product page. We made the case with references: the more you explain a product, the better you defend it and the more you convince.",
   "El paciente fiel":"The loyal patient",
   "Ya confía en la clínica. Solo quiere reponer rápido.":"Already trusts the clinic. Just wants to restock quickly.",
   "La ejecutiva recomendada":"The referred executive",
@@ -2148,7 +2171,7 @@ var idioma='es', EN={
   "Del 7 de abril al 7 de mayo de 2026 cambió la plataforma, la marca y la forma de vender. El sistema de diseño queda listo para crecer con el catálogo.":"Between 7 April and 7 May 2026, the platform, the brand and the way of selling all changed. The design system is ready to grow with the catalogue.",
   "Visitar la tienda":"Visit the store",
   "(se abre en otra pestaña)":"(opens in a new tab)",
-  "Trabajo del equipo de Elastic Heads, con Esmartia en el desarrollo.":"Work by the Elastic Heads team, with development by Esmartia.",
+  "Las dos propuestas del pivotaje son maquetas de Figma, con imágenes y datos de ejemplo. Trabajo del equipo de Elastic Heads, con Esmartia en el desarrollo.":"Both pivot proposals are Figma mockups, with sample images and data. Work by the Elastic Heads team, with development by Esmartia.",
   "También en Instagram:":"Also on Instagram:",
   "Anterior":"Previous",
   "Siguiente":"Next",
