@@ -48,7 +48,7 @@ Y todo ello sin perder de vista a tres perfiles de cliente con necesidades muy d
 
 Esa frase del briefing se convirtió en el criterio de todo el proyecto. Si la tienda no transmitía la misma autoridad médica que la clínica, migrar de plataforma no resolvía nada: solo cambiaba el problema de sitio.
 
-El reto se sumaba a un plazo exigente: un mes, del 7 de abril al 7 de mayo de 2026, con tres equipos en paralelo. Además del diseño, asumimos la coordinación del proyecto y alineamos a Esmartia, el equipo de desarrollo, con las validaciones del equipo de negocio de la clínica en cada sprint.
+El reto se sumaba a un plazo exigente: un mes, del 7 de abril al 7 de mayo de 2026, con tres equipos en paralelo. Además del diseño, asumimos la coordinación del proyecto y trabajamos con Esmartia, el equipo que desarrolló la versión de HubSpot, y con las validaciones del equipo de negocio de la clínica en cada sprint.
 
 ![antes despues.gif](SHA%20Boutique%20de%20tienda%20de%20suplementos%20a%20consulta%20m/antes_despues.gif)
 
@@ -99,7 +99,7 @@ Creamos el sistema de diseño a la vez que las pantallas, no al final. Diseño y
 
 Planteamos la tienda como la **extensión digital de casi veinte años de trayectoria clínica**. Cada decisión de diseño tenía que sostener esa autoridad y, a la vez, acercar al usuario a la compra.
 
-La tienda se diseñó para HubSpot. Con nuestro trabajo ya cerrado, se rehízo en WooCommerce, y la que está hoy en producción es muy fiel al diseño original. El sistema de diseño está preparado para crecer junto al catálogo. Lo que antes era una tienda de suplementos al uso, hoy lleva el método de la clínica al canal online.
+Al empezar recomendamos por escrito Shopify o WooCommerce, plataformas pensadas para vender. Se eligió HubSpot. **Con nuestro trabajo ya cerrado, la tienda se rehízo en WooCommerce**, y la que está hoy en producción es muy fiel al diseño original. El sistema de diseño está preparado para crecer junto al catálogo. Lo que antes era una tienda de suplementos al uso, hoy lleva el método de la clínica al canal online.
 
 ## Resultados en SHA Wellness
 
