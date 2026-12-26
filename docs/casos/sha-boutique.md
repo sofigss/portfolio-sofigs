@@ -99,7 +99,7 @@ Creamos el sistema de diseño a la vez que las pantallas, no al final. Diseño y
 
 Planteamos la tienda como la **extensión digital de casi veinte años de trayectoria clínica**. Cada decisión de diseño tenía que sostener esa autoridad y, a la vez, acercar al usuario a la compra.
 
-La nueva tienda ya está en producción, con un sistema de diseño preparado para crecer junto al catálogo. Lo que antes era una tienda de suplementos al uso, hoy lleva el método de la clínica al canal online.
+La tienda se diseñó para HubSpot. Con nuestro trabajo ya cerrado, se rehízo en WooCommerce, y la que está hoy en producción es muy fiel al diseño original. El sistema de diseño está preparado para crecer junto al catálogo. Lo que antes era una tienda de suplementos al uso, hoy lleva el método de la clínica al canal online.
 
 ## Resultados en SHA Wellness
 
