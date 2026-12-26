@@ -28,6 +28,7 @@
    Los colores del fondo vivo están en CAPAS, al principio del script. */
 .cielo    {--tinta:#143a2c;--barra:#b6c3b2;--reserva:linear-gradient(#b4c4bf,#b9c5a6)}
 .liquen   {--tinta:#f1f5de;--barra:#30493a;--reserva:linear-gradient(#5d7558,#2c4839)}
+.ribera   {--tinta:#eef6e2;--barra:#294a3b;--reserva:linear-gradient(#2c4839,#274a3d)}
 .agua     {--tinta:#e8f5e8;--barra:#21483d;--reserva:linear-gradient(#2c4839,#22493e)}
 .musgo    {--tinta:#f3f5dc;--barra:#334b31;--reserva:linear-gradient(#22493e,#364d33)}
 .sedimento{--tinta:#f4f4da;--barra:#3a4c31;--reserva:linear-gradient(#364d33,#3c4f33)}
@@ -262,8 +263,8 @@ html:not([lang=en]) .solo-en,html[lang=en] .solo-es{display:none!important}
 .visor .enlace{padding-block:10px;background-position:0 calc(100% - 9px)}
 
 /* ---------- 9. PÁGINA DE CASO ---------- */
-.js :is(#sha-home,#sha-boutique,#itx-mynow,#itx-chat,#design-system,#galeria){display:none}
-.js[data-vista=caso] #sha-home,.js[data-vista=boutique] #sha-boutique,.js[data-vista=mynow] #itx-mynow,.js[data-vista=chat] #itx-chat,.js[data-vista=ds] #design-system,.js[data-vista=galeria] #galeria{display:block}
+.js :is(#sha-home,#sha-boutique,#lega-volley,#itx-mynow,#itx-chat,#design-system,#galeria){display:none}
+.js[data-vista=caso] #sha-home,.js[data-vista=boutique] #sha-boutique,.js[data-vista=volley] #lega-volley,.js[data-vista=mynow] #itx-mynow,.js[data-vista=chat] #itx-chat,.js[data-vista=ds] #design-system,.js[data-vista=galeria] #galeria{display:block}
 .js:not([data-vista=inicio]) #inicio{display:none}
 .pagina{transition:opacity .4s}
 .viajando .pagina{opacity:0;pointer-events:none}
@@ -526,6 +527,59 @@ html:not([lang=en]) .solo-en,html[lang=en] .solo-es{display:none!important}
   .contacto .correo{grid-row:3;margin-top:22svh}
 }
 
+/* ---------- 14. GRÁFICOS DE LOS CASOS: líneas rectas y puntos que se trazan con el scroll ---------- */
+.grafico{grid-column:1/13;position:relative;margin-top:11svh;height:44svh}
+.grafico svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;display:block;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linejoin:round}
+.grafico .guia{stroke-width:1;opacity:.22}
+.grafico circle.n{fill:currentColor;stroke:none;transform-box:fill-box;transform-origin:center;transform:scale(0);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.grafico circle.n.ya{transform:none}
+.perfiles3+.perfiles,.niveles+.reparto{margin-top:4svh}
+.equipos4+.perfiles{margin-top:9svh}
+.niveles{height:32svh}
+.ruta{height:52svh}
+.ruta+.horas{grid-row:auto;margin-top:-52svh;min-height:62svh}
+.ruta+.horas li{padding-top:calc(var(--y)*52svh + 22px)}
+.sol{grid-column:1/8;height:62svh;margin-top:13svh;font-size:var(--t-pequeno)}
+.sol p{position:absolute;z-index:1}.sol b{display:block;font-weight:400;font-size:var(--t-grande);line-height:1.15;letter-spacing:-.02em}
+.sol .uno{left:0;bottom:calc(50% + 14px);max-width:11em}.sol .dos{right:0;top:calc(50% + 14px);max-width:9em}
+.linea li{position:relative;border:0!important;padding:0 0 1.7em 2em!important}
+.linea li::before{content:'';position:absolute;left:0;top:.45em;width:9px;height:9px;border-radius:50%;background:currentColor;transform:scale(0);transition:transform .45s}
+.linea li:not(:last-child)::after{content:'';position:absolute;left:3.75px;top:calc(.45em + 4px);width:1.5px;bottom:calc(-.45em - 5px);background:currentColor;transform:scaleY(0);transform-origin:top;transition:transform .6s .1s}
+.linea li.ya::before,.linea li.ya::after{transform:none!important}
+@media(max-width:760px){
+  .grafico{height:34svh;margin-top:8svh}.niveles{height:22svh}
+  .sol{grid-column:1/13;height:46svh}.sol b{font-size:var(--t-medio)}.sol .uno{max-width:8.5em}.sol .dos{right:auto;left:0;max-width:8.5em}
+  .ruta{display:none}
+  .ruta+.horas{margin-top:9svh;min-height:0;row-gap:0}
+  .ruta+.horas li{padding-top:0}
+}
+
+/* ---------- 15. SIGUIENTE CASO: un paisaje por capas con los colores del caso que viene ----------
+   Las lomas las pinta el script en #lomas (un solo lienzo, que pasa de un caso a otro). Sin WebGL queda este degradado. */
+.siguiente{--claro:#f3f6e4;position:relative;display:block;height:135vh;height:135svh;margin-top:-22svh;color:var(--claro);text-decoration:none;overflow:clip;
+  background:linear-gradient(transparent 12%,#2f4a3c 55%,#16281f)}
+.con-lomas .siguiente{background:none}
+#lomas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.sig-texto{position:absolute;inset:auto 0 0;height:64svh;padding:0 var(--margen) 28px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--hueco);
+  grid-template-rows:auto auto 1fr auto;align-items:baseline}
+.sig-aviso{grid-column:1/5}
+.sig-nombre{grid-column:5/13;font-size:clamp(2.6rem,6.4vw,6.6rem);line-height:1;letter-spacing:-.03em}
+.sig-indice{grid-column:1/13;display:grid;grid-template-columns:subgrid;margin-top:9svh}
+.sig-indice>span{grid-column:span 3;font-size:var(--t-pequeno)}
+.sig-resumen{grid-column:5/10;grid-row:4;align-self:end}
+.sig-boton{grid-column:1/5;grid-row:4;align-self:end}
+@media (hover:hover){.siguiente:hover .boton::before{inset:3px;opacity:.1}.siguiente:hover .boton::after{inset:-5px}}
+.siguiente:focus-visible{outline-offset:-8px}
+@media (max-width:760px){
+  .siguiente{height:128svh}
+  .sig-texto{grid-template-rows:auto auto auto 1fr auto;height:72svh}
+  .sig-aviso,.sig-nombre,.sig-resumen{grid-column:1/13}
+  .sig-nombre{font-size:12.4vw;margin-top:.25em}
+  .sig-indice{margin-top:5svh;row-gap:10px}.sig-indice>span{grid-column:span 6}
+  .sig-resumen{grid-row:4;align-self:end;margin-bottom:3svh}
+  .sig-boton{grid-column:1/13;grid-row:5}
+}
+
 </style>
 </head>
 <body>
@@ -564,6 +618,17 @@ html:not([lang=en]) .solo-en,html[lang=en] .solo-es{display:none!important}
         <ul class="etiquetas" aria-label="Tipo de proyecto"><li>E-commerce</li><li>Design system</li><li>Salud</li></ul>
       </div>
       <p class="estado" data-roca><a class="boton" href="#sha-boutique" data-abre>Ver el caso SHA Boutique</a></p>
+    </article>
+
+    <article class="capa ribera caso" id="volley">
+      <h3 class="grande" data-roca><a href="#lega-volley" data-abre tabindex="-1">Lega Volley Femminile</a></h3>
+      <p class="quien" data-roca><span>Lega Volley Femminile</span> <span>2026</span></p>
+      <figure class="carta abre-izq"><a class="marco" href="#lega-volley" data-abre tabindex="-1" aria-hidden="true"><img src="imagenes/lvf/portada.jpg" alt=""></a></figure>
+      <div class="que" data-roca>
+        <p>La web de la liga italiana de voleibol femenino, con los partidos por delante.</p>
+        <ul class="etiquetas" aria-label="Tipo de proyecto"><li>Rediseño web</li><li>Visualización de datos</li><li>Deporte</li></ul>
+      </div>
+      <p class="estado" data-roca><a class="boton" href="#lega-volley" data-abre>Ver el caso Lega Volley Femminile</a></p>
     </article>
 
     <article class="capa agua caso" id="sha">
@@ -697,6 +762,7 @@ html:not([lang=en]) .solo-en,html[lang=en] .solo-es{display:none!important}
   <section class="capa savia proceso">
     <h2 class="medio" data-roca>Proceso</h2>
     <p class="cuerpo titulo grande" data-roca>Tres perfiles con motivaciones opuestas.</p>
+    <div class="grafico perfiles3" data-g="perfiles3" aria-hidden="true"></div>
     <ul class="perfiles sub">
       <li data-roca><h3 class="medio">El ejecutivo en crisis</h3><p>Busca alivio inmediato.</p></li>
       <li data-roca><h3 class="medio">El principiante</h3><p>Necesita que alguien le guíe.</p></li>
@@ -720,6 +786,15 @@ html:not([lang=en]) .solo-en,html[lang=en] .solo-es{display:none!important}
     <p class="fuente" data-roca>Sesiones y conversión: último trimestre de 2025 frente a la media del año. Velocidad: gracias al sistema de diseño. Trabajo del equipo de Elastic Heads.</p>
     <a class="salida boton" data-roca data-cierra href="#sha">Volver a los casos</a>
   </section>
+  <a class="siguiente" href="#design-system" data-abre data-color="prado">
+    <span class="sig-texto">
+      <span class="sig-aviso medio">Siguiente caso</span>
+      <span class="sig-nombre titulo">SHA Design System</span>
+      <span class="sig-indice" aria-hidden="true"><span>Reto</span><span>Cimientos</span><span>Con IA</span><span>La prueba</span></span>
+      <span class="sig-resumen medio">De librería de Figma a sistema que la IA sabe usar.</span>
+      <span class="sig-boton"><span class="boton">Seguir leyendo</span></span>
+    </span>
+  </a>
 </article>
 
 <!-- SHA Boutique. Las cifras de resultado de la tienda están pendientes: no usar aquí las de la web principal de SHA. -->
@@ -746,6 +821,7 @@ html:not([lang=en]) .solo-en,html[lang=en] .solo-es{display:none!important}
     <h2 class="medio" data-roca>Problema</h2>
     <p class="cuerpo titulo grande" data-roca>Lo que en consulta pautaba un médico, en la web era un producto más en la estantería.</p>
     <figure class="foto"><img src="imagenes/boutique/ficha-antes.jpg" loading="lazy" width="1500" height="1422" alt="La tienda anterior: páginas blancas con fotos de producto, fichas largas y un carrito."><figcaption data-roca>La tienda, antes del rediseño</figcaption></figure>
+    <div class="grafico sol" data-g="sol" aria-hidden="true"><p class="uno" data-roca><b>Hasta el 60 %</b>de las ventas, en 9 productos</p><p class="dos" data-roca><b>Ruido</b>el resto del catálogo</p></div>
     <p class="nueve" data-roca><strong>9</strong> productos concentraban hasta el 60 % de las ventas online. El resto del catálogo sumaba ruido.</p>
   </section>
   <section class="capa miel objetivos">
@@ -762,7 +838,7 @@ html:not([lang=en]) .solo-en,html[lang=en] .solo-es{display:none!important}
     <div class="lado">
       <h2 class="medio" data-roca>Decisión clave</h2>
       <p class="titulo grande" data-roca>Ya no buscas un producto. Eliges qué quieres mejorar.</p>
-      <ol data-roca aria-label="Orden de la ficha de producto">
+      <ol class="linea" data-roca aria-label="Orden de la ficha de producto">
         <li>El problema</li><li>Los beneficios</li><li>La ciencia</li><li>El modo de uso</li><li>Las pruebas clínicas</li>
       </ol>
     </div>
@@ -780,8 +856,90 @@ html:not([lang=en]) .solo-en,html[lang=en] .solo-es{display:none!important}
     <p class="plazo medio" data-roca>Del 7 de abril al 7 de mayo de 2026 cambió la plataforma, la marca y la forma de vender. El sistema de diseño queda listo para crecer con el catálogo.</p>
     <p class="visita"><a class="boton" data-roca href="https://shaboutique.com/" target="_blank" rel="noopener">Visitar la tienda<span class="sr"> (se abre en otra pestaña)</span></a></p>
     <p class="fuente" data-roca>Trabajo del equipo de Elastic Heads, con Esmartia en el desarrollo.</p>
-    <p class="sigue"><a class="boton" data-roca data-cierra href="#boutique">Volver a los casos</a><a class="boton" data-roca data-abre href="#sha-home">Siguiente caso: SHA Home</a></p>
+    <p class="sigue"><a class="boton" data-roca data-cierra href="#boutique">Volver a los casos</a></p>
   </section>
+  <a class="siguiente" href="#lega-volley" data-abre data-color="alga">
+    <span class="sig-texto">
+      <span class="sig-aviso medio">Siguiente caso</span>
+      <span class="sig-nombre titulo">Lega Volley Femminile</span>
+      <span class="sig-indice" aria-hidden="true"><span>Proceso</span><span>Dirección visual</span><span>Decisión clave</span><span>Equipo</span></span>
+      <span class="sig-resumen medio">La web de la liga italiana de voleibol femenino, con los partidos por delante.</span>
+      <span class="sig-boton"><span class="boton">Seguir leyendo</span></span>
+    </span>
+  </a>
+</article>
+
+<!-- Lega Volley Femminile. Resume docs/casos/lega-volley.md. Si cambia un dato allí, cámbialo también aquí.
+     Usa los últimos fondos de SHA Design System, de alga a rocío. -->
+<article id="lega-volley" class="pagina lectura" aria-labelledby="t-lvf">
+  <section class="capa alga apertura">
+    <h1 class="enorme" id="t-lvf" tabindex="-1" data-roca>Lega Volley Femminile</h1>
+    <p class="resumen" data-roca>De una web que abría con noticias a una que gira en torno al partido.</p>
+    <figure class="carta"><div class="marco"><img src="imagenes/lvf/portada.jpg" alt="La home de Lega Volley Femminile: los próximos partidos arriba, una foto de las jugadoras celebrando y la tarjeta del partido destacado."></div></figure>
+    <dl class="datos">
+      <div data-roca><dt>Cliente</dt><dd>Lega Volley Femminile</dd></div>
+      <div data-roca><dt>Fechas</dt><dd>Junio – octubre de 2026</dd></div>
+      <div data-roca><dt>Mi papel</dt><dd>Senior product designer, lead de diseño</dd></div>
+    </dl>
+    <h2 class="medio" data-roca>Problema</h2>
+    <p class="cuerpo medio" data-roca>La liga italiana de voleibol femenino tenía muchísima información y costaba encontrarla. La home abría con noticias y no enseñaba ni el próximo partido ni el último resultado.</p>
+  </section>
+  <section class="capa jade proceso">
+    <h2 class="medio" data-roca>Proceso</h2>
+    <p class="cuerpo titulo grande" data-roca>Aprender cómo funciona una liga antes de ordenarla.</p>
+    <p class="explica" data-roca>Miré cómo lo resuelven la NBA, la WNBA, la UEFA, Fox Sports o Volleyball World. Casi todas van de lo general a lo específico: primero un resumen y, si quieres más, la sección completa. Con eso propuse una estructura con menos secciones y los partidos por delante.</p>
+    <div class="par sub">
+      <figure class="foto"><img src="imagenes/lvf/antes.jpg" loading="lazy" width="1000" height="1040" alt="El calendario anterior en móvil: cada partido empieza por un número de referencia, la fecha y la hora."><figcaption data-roca>Antes: primero, el número de referencia</figcaption></figure>
+      <figure class="foto"><img src="imagenes/lvf/despues.jpg" loading="lazy" width="1000" height="1040" alt="El calendario propuesto en móvil: los dos equipos, el pabellón y los botones de detalle y entradas."><figcaption data-roca>La propuesta de julio: primero, los equipos</figcaption></figure>
+    </div>
+  </section>
+  <section class="capa selva direcciones">
+    <h2 class="medio" data-roca>Dirección visual</h2>
+    <p class="cuerpo titulo grande" data-roca>Tres caminos para la misma pantalla.</p>
+    <p class="explica" data-roca>Las tres propuestas llevaban el mismo contenido. Así la conversación con el cliente iba de personalidad y no de funciones. Ganó American Sports. La liga conservó su logotipo y su rosa, que ahora señala lo importante.</p>
+    <div class="tres sub">
+      <figure class="foto"><img src="imagenes/lvf/dir-1.jpg" loading="lazy" width="1000" height="1500" alt="Calendario con cabecera morada y titulares condensados en cursiva."><figcaption data-roca>American Sports, la elegida</figcaption></figure>
+      <figure class="foto"><img src="imagenes/lvf/dir-2.jpg" loading="lazy" width="1000" height="1500" alt="Calendario con cabecera negra y titulares condensados rectos."><figcaption data-roca>Editorial Mono</figcaption></figure>
+      <figure class="foto"><img src="imagenes/lvf/dir-3.jpg" loading="lazy" width="1000" height="1500" alt="Calendario con cabecera blanca y botones rosas."><figcaption data-roca>Matchday</figcaption></figure>
+    </div>
+  </section>
+  <section class="capa umbria marcador">
+    <h2 class="medio" data-roca>Decisión clave</h2>
+    <p class="cuerpo titulo grande" data-roca>En la home, 3 columnas. En su página, 19.</p>
+    <p class="explica" data-roca>Una liga genera muchísimos números, y todos le importan a alguien. En cada pantalla había que decidir cuáles se ven primero. Quien solo quiere saber cómo va su equipo no pasa por la tabla grande.</p>
+    <figure class="foto trozo larga"><div class="pase"><img src="imagenes/lvf/columnas.jpg" loading="lazy" width="2000" height="960" alt="La clasificación en la home, con posición, equipo y puntos, junto a la tabla completa con victorias, sets y últimos resultados."></div><figcaption data-roca>La misma clasificación, en la home y en su página</figcaption></figure>
+    <p class="explica" data-roca>El partido sigue la misma idea: el marcador se queda siempre arriba y unas pestañas separan el resumen, la plantilla, las estadísticas, el punto a punto y las fotos.</p>
+    <figure class="foto trozo larga"><div class="pase"><img src="imagenes/lvf/capas.jpg" loading="lazy" width="2000" height="1180" alt="Cuatro pestañas de la ficha de partido en móvil, con el mismo marcador arriba: resumen, plantilla, punto a punto y fotos."></div><figcaption data-roca>Un partido, cuatro lecturas</figcaption></figure>
+  </section>
+  <section class="capa fronda equipo">
+    <h2 class="medio" data-roca>Equipo</h2>
+    <p class="cuerpo titulo grande" data-roca>Dos personas al frente del diseño.</p>
+    <p class="explica" data-roca>Lideré el diseño y lo ejecuté con una compañera junior, con la ayuda puntual de otros diseñadores del equipo. Partimos de Untitled UI y lo adaptamos a la liga, para dedicar el tiempo a lo que ningún kit trae hecho: tarjetas de partido, marcadores por sets y tablas de voleibol.</p>
+    <figure class="foto trozo larga"><div class="pase"><img src="imagenes/lvf/proceso.jpg" loading="lazy" width="2000" height="1010" alt="La ficha de partido en tres momentos: wireframe en gris, diseño en Figma y web publicada en escritorio."></div><figcaption data-roca>La ficha de partido: wireframe, Figma y web publicada</figcaption></figure>
+    <ul class="perfiles sub">
+      <li data-roca><h3 class="medio">Investigación y arquitectura</h3><p>Benchmark de ligas, patrones y una estructura nueva, que presenté al cliente.</p></li>
+      <li data-roca><h3 class="medio">Diseño completo</h3><p>Dirección visual, wireframes y pantallas en móvil y escritorio.</p></li>
+      <li data-roca><h3 class="medio">Cierre</h3><p>Componentes unificados, revisión antes del lanzamiento y ajustes pedidos por la liga.</p></li>
+    </ul>
+  </section>
+  <section class="capa rocio fin">
+    <h2 class="medio" data-roca>Resultado</h2>
+    <p class="cuerpo titulo enorme" data-roca>En producción, con la temporada en marcha.</p>
+    <p class="plazo medio" data-roca>Se publicó el 1 de diciembre de 2026 y los comentarios que nos llegan de la liga son buenos. Todavía no tengo métricas de uso.</p>
+    <p class="plazo medio" data-roca>Entré sin saber cómo se organiza una liga y salí leyendo clasificaciones.</p>
+    <p class="visita"><a class="boton" data-roca href="https://lvf.sport/" target="_blank" rel="noopener">Visitar lvf.sport<span class="sr"> (se abre en otra pestaña)</span></a></p>
+    <p class="fuente" data-roca>Pantallas del diseño en Figma, con partidos y datos de ejemplo. La clasificación y la última pantalla de la ficha son de la web publicada, el 26 de diciembre de 2026. Diseño y desarrollo: equipo de Elastic Heads.</p>
+    <p class="sigue"><a class="boton" data-roca data-cierra href="#volley">Volver a los casos</a></p>
+  </section>
+  <a class="siguiente" href="#sha-home" data-abre data-color="niebla">
+    <span class="sig-texto">
+      <span class="sig-aviso medio">Siguiente caso</span>
+      <span class="sig-nombre titulo">SHA Home</span>
+      <span class="sig-indice" aria-hidden="true"><span>Problema</span><span>Proceso</span><span>Decisión clave</span><span>Resultado</span></span>
+      <span class="sig-resumen medio">El rediseño de la web de una clínica de longevidad.</span>
+      <span class="sig-boton"><span class="boton">Seguir leyendo</span></span>
+    </span>
+  </a>
 </article>
 
 <!-- ITX MyNow. Resume docs/casos/itx-mynow.md, con lo que contó Sofigs. Si cambia un dato allí, cámbialo también aquí.
@@ -817,6 +975,7 @@ html:not([lang=en]) .solo-en,html[lang=en] .solo-es{display:none!important}
     <h2 class="medio" data-roca>Decisión clave</h2>
     <p class="cuerpo titulo grande" data-roca>Decidir qué merece interrumpirte.</p>
     <p class="explica" data-roca>Hice una matriz que cruza el tipo de notificación con su prioridad. Lo más útil fue ver que la prioridad cambia con el tiempo: un mismo problema sube de nivel a medida que se acerca.</p>
+    <div class="grafico niveles" data-g="niveles" aria-hidden="true"></div>
     <ul class="reparto sub" data-roca>
       <li class="titulos" aria-hidden="true"><span>Baja</span><span>Media</span><span>Alta</span></li>
       <li><span><i class="sr">Baja: </i>No interrumpe. Está ahí si preguntas o si llegas a ese contexto.</span><span><i class="sr">Media: </i>Solo aparece si estás en el lugar al que afecta, y se oculta a los pocos segundos.</span><span><i class="sr">Alta: </i>Aparece en cuanto entra y se queda. Si no la atiendes, te lo recuerda.</span></li>
@@ -857,8 +1016,17 @@ html:not([lang=en]) .solo-en,html[lang=en] .solo-es{display:none!important}
     <p class="plazo medio" data-roca>Me fui del proyecto sin saber del todo qué conceptualización ganaba. La primera versión siguió adelante, pero no tengo datos de uso.</p>
     <p class="plazo medio" data-roca>Me llevo haber aprendido a conceptualizar: ponerme en la piel de usuarios con necesidades muy distintas y revisar muchas referencias. Hoy me dejaría fluir mucho más en la experimentación visual.</p>
     <p class="fuente" data-roca>Pantallas del diseño en Figma, con datos de maqueta. Conceptualización: Sofi. Exploración visual: Sofi, con una propuesta de un diseñador senior del equipo. Proyecto realizado desde Redbility.</p>
-    <p class="sigue"><a class="boton" data-roca data-cierra href="#mynow">Volver a los casos</a><a class="boton" data-roca data-abre href="#itx-chat">Siguiente caso: ITX Chat</a></p>
+    <p class="sigue"><a class="boton" data-roca data-cierra href="#mynow">Volver a los casos</a></p>
   </section>
+  <a class="siguiente" href="#itx-chat" data-abre data-color="lago">
+    <span class="sig-texto">
+      <span class="sig-aviso medio">Siguiente caso</span>
+      <span class="sig-nombre titulo">ITX Chat</span>
+      <span class="sig-indice" aria-hidden="true"><span>Problema</span><span>Solución</span><span>Decisión clave</span><span>Equipo</span></span>
+      <span class="sig-resumen medio">La app de mensajería para empleados y colaboradores de Inditex.</span>
+      <span class="sig-boton"><span class="boton">Seguir leyendo</span></span>
+    </span>
+  </a>
 </article>
 
 <!-- ITX Chat. Resume docs/casos/itx-chat.md, con lo que contó Sofigs. Si cambia un dato allí, cámbialo también aquí. -->
@@ -903,6 +1071,7 @@ html:not([lang=en]) .solo-en,html[lang=en] .solo-es{display:none!important}
     <h2 class="medio" data-roca>Equipo</h2>
     <p class="cuerpo titulo grande" data-roca>Cuatro equipos técnicos y una persona de diseño.</p>
     <p class="explica" data-roca>Continué un proyecto recién empezado y diseñé para web, iOS y Android. También resolvía dudas de desarrollo y negociaba con el cliente y los equipos qué cabía en el alcance y en la capacidad que teníamos.</p>
+    <div class="grafico equipos4" data-g="equipos4" aria-hidden="true"></div>
     <ul class="perfiles sub">
       <li data-roca><h3 class="medio">Lo que salió mal</h3><p>Muchas disonancias pequeñas entre sistemas, sobre todo en la navegación y los menús. Un cambio en uno obligaba a revisar los demás.</p></li>
       <li data-roca><h3 class="medio">Lo que costó</h3><p>Los tiempos: unos equipos dependían de otros para la parte técnica.</p></li>
@@ -924,8 +1093,17 @@ html:not([lang=en]) .solo-en,html[lang=en] .solo-es{display:none!important}
     <p class="plazo medio" data-roca>Está en Google Play y en App Store, y se sigue actualizando. Al terminar, Inditex me felicitó por el trabajo.</p>
     <p class="visita"><a class="boton" data-roca href="https://play.google.com/store/apps/details?id=com.inditex.mobicmcand" target="_blank" rel="noopener">Google Play<span class="sr"> (se abre en otra pestaña)</span></a><a class="boton" data-roca href="https://apps.apple.com/es/app/itx-chat/id6475080412" target="_blank" rel="noopener">App Store<span class="sr"> (se abre en otra pestaña)</span></a></p>
     <p class="fuente" data-roca>Las tres primeras pantallas son de Android, de la ficha pública de la app. Las demás son del diseño en Figma, con nombres y mensajes de maqueta. Proyecto realizado desde Redbility.</p>
-    <p class="sigue"><a class="boton" data-roca data-cierra href="#chat">Volver a los casos</a><a class="boton" data-roca data-abre href="#sha-boutique">Siguiente caso: SHA Boutique</a></p>
+    <p class="sigue"><a class="boton" data-roca data-cierra href="#chat">Volver a los casos</a></p>
   </section>
+  <a class="siguiente" href="#sha-boutique" data-abre data-color="hoja">
+    <span class="sig-texto">
+      <span class="sig-aviso medio">Siguiente caso</span>
+      <span class="sig-nombre titulo">SHA Boutique</span>
+      <span class="sig-indice" aria-hidden="true"><span>Problema</span><span>Proceso</span><span>Decisión clave</span><span>Sistema de diseño</span></span>
+      <span class="sig-resumen medio">La tienda online de una clínica de longevidad, pensada como una consulta.</span>
+      <span class="sig-boton"><span class="boton">Seguir leyendo</span></span>
+    </span>
+  </a>
 </article>
 
 <!-- Galería. Para añadir una ilustración: guarda el archivo en imagenes/galeria/ y copia un <li>. -->
@@ -992,6 +1170,7 @@ html:not([lang=en]) .solo-en,html[lang=en] .solo-es{display:none!important}
     <h2 class="medio" data-roca>La prueba</h2>
     <p class="cuerpo titulo grande" data-roca>Del brief a Figma en 1 h 35 min.</p>
     <p class="explica" data-roca>El 23 de octubre de 2026 puse el sistema a prueba con Sleep Reset, una landing ficticia para un retiro en SHA México.</p>
+    <div class="grafico ruta" data-g="ruta" aria-hidden="true"></div>
     <ol class="horas sub">
       <li data-roca><b>08:26</b>Brief cerrado</li>
       <li data-roca><b>08:33</b>Wireframe y versión con el sistema</li>
@@ -1026,8 +1205,17 @@ html:not([lang=en]) .solo-en,html[lang=en] .solo-es{display:none!important}
     <figure class="foto trozo"><img src="imagenes/ds/landings.jpg" loading="lazy" width="2000" height="1750" alt="Cinco páginas de SHA en gris, con las piezas que comparten destacadas a color: cabecera, preguntas frecuentes, equipo médico y pie."><figcaption data-roca>Cinco páginas, las mismas piezas</figcaption></figure>
     <p class="visita"><a class="boton" data-roca href="https://shawellness.com/en/styleguide/" target="_blank" rel="noopener">Ver la guía online<span class="sr"> (se abre en otra pestaña)</span></a></p>
     <p class="fuente" data-roca>Diseño y gobierno del sistema: Sofi. Desarrollo: Raúl Fernández. Proyecto realizado en Elastic Heads.</p>
-    <p class="sigue"><a class="boton" data-roca data-cierra href="#sha-ds">Volver a los casos</a><a class="boton" data-roca data-abre href="#itx-mynow">Siguiente caso: ITX MyNow</a></p>
+    <p class="sigue"><a class="boton" data-roca data-cierra href="#sha-ds">Volver a los casos</a></p>
   </section>
+  <a class="siguiente" href="#itx-mynow" data-abre data-color="lago">
+    <span class="sig-texto">
+      <span class="sig-aviso medio">Siguiente caso</span>
+      <span class="sig-nombre titulo">ITX MyNow</span>
+      <span class="sig-indice" aria-hidden="true"><span>Problema</span><span>Conceptualización</span><span>Decisión clave</span><span>Revisión</span></span>
+      <span class="sig-resumen medio">De un dashboard a un asistente que sabe cuándo interrumpirte.</span>
+      <span class="sig-boton"><span class="boton">Seguir leyendo</span></span>
+    </span>
+  </a>
 </article>
 
 <article id="galeria" class="pagina" aria-labelledby="t-galeria">
@@ -1086,7 +1274,7 @@ void main(){
 <!-- Paso B. El paisaje: decide qué capa toca en cada punto y la pinta con su materia. -->
 <script type="x-shader/x-fragment" id="f-paisaje">#version 300 es
 precision highp float; precision highp sampler2D;
-const int N=34;
+const int N=35;
 uniform sampler2D uErosion;
 uniform vec2 uRes,uTam,uCentro,uPunta;
 uniform int uBaseB,uNB; uniform float uTinteV; uniform int uTinteK;
@@ -1268,6 +1456,51 @@ void main(){
 }
 </script>
 
+<!-- LOMAS: el paisaje del final de cada caso. Cinco lomas, de la más lejana a la más cercana, y hierba delante -->
+<script type="x-shader/x-fragment" id="f-lomas">#version 300 es
+precision highp float; out vec4 o;
+uniform vec2 uTam; uniform float uT,uP,uSemilla,uTexto; uniform vec3 uSombra,uCuerpo,uAcento,uLuz;
+float azar(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+float ruido(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(azar(i),azar(i+vec2(1,0)),f.x),mix(azar(i+vec2(0,1)),azar(i+vec2(1,1)),f.x),f.y);}
+float nube(vec2 p){float s=0.,a=.5;for(int i=0;i<4;i++){s+=a*ruido(p);p=mat2(1.6,1.2,-1.2,1.6)*p+7.3;a*=.5;}return s;}
+void main(){
+  float asp=uTam.x/uTam.y; vec2 q=gl_FragCoord.xy/uTam; float x=(q.x-.5)*max(asp,.62)+uSemilla*9., cx=(q.x-.5);
+  vec3 niebla=mix(uAcento,uLuz,.35), c=vec3(0.); float cubre=0.;
+  for(int i=0;i<5;i++){
+    float z=float(i)/4., k=float(i);
+    // PARALLAX: las lomas cercanas empiezan más abajo y suben más deprisa
+    float sube=(1.-uP)*mix(.03,.42,z*z), alto=mix(.70,.27,pow(z,.85))-sube;
+    float valle=(i%2==0?1.:-1.)*cx*mix(.10,.26,z)+(sqrt(cx*cx+.02)-.14)*mix(.24,.12,z);
+    float cresta=alto+valle+(nube(vec2(x*mix(2.6,1.1,z)+k*17.3,k*3.1))-.47)*mix(.17,.30,z);
+    float d=cresta-q.y, borde=mix(.006,.012,z), dentro=smoothstep(-borde,borde,d);
+    if(dentro<=0.) continue;
+    // pliegues: ruido estirado siguiendo la ladera, con luz de un lado
+    vec2 l=vec2(x*mix(3.4,1.7,z)+d*1.4+k*5.,d*mix(7.,4.2,z)-x*.9);
+    float a=nube(l), b=nube(l+vec2(.10,.07)), luz=clamp((a-b)*3.6+.42+(a-.5)*.7,0.,1.);
+    vec3 m=mix(uSombra*.62,uCuerpo,luz*.95); m=mix(m,uAcento,pow(luz,3.)*.34*exp(-d*3.2));
+    m=mix(m,niebla,.80*pow(1.-z,1.5));                                    // aire entre tú y lo lejano
+    float bruma=smoothstep(.02,.30,d)*(1.-z)*(.35+.85*nube(vec2(x*2.1-uT*.035-k,q.y*5.+k*2.)));
+    m=mix(m,niebla,clamp(bruma,0.,.82));
+    c=cubre>0.?mix(c,m,dentro):m; cubre=mix(cubre,1.,dentro*mix(.86,1.,z));
+  }
+  // hierba en primer plano, movida por el viento
+  float viento=sin(uT*.5+x*2.2)*.5+sin(uT*.83+x*4.7)*.25;
+  float filo=.17-(1.-uP)*.40+cx*.16+(nube(vec2(x*2.6,3.))-.5)*.16;
+  float hx=q.x*max(asp,.62), hy=q.y+(1.-uP)*.40, tumba=hy*(1.5+.16*viento)+hy*hy*5.;   // cada hebra se vence hacia la derecha
+  vec2 g=vec2((hx-tumba)*72.,hy*2.6+hx*1.3);
+  float hebra=ruido(g)*.5+ruido(g*vec2(.42,1.)+4.)*.3+ruido(g*vec2(2.1,1.5)+9.)*.2, mata=nube(vec2(hx*2.4-uT*.05,hy*4.));
+  float d=filo+(hebra-.5)*.13-q.y, hay=smoothstep(-.09,.09,d);
+  vec3 hierba=mix(uSombra*.8,mix(uCuerpo,uAcento,.55),smoothstep(.22,.80,hebra*.62+mata*.38));
+  hierba=mix(hierba,uAcento,.22*smoothstep(.45,.75,mata)*smoothstep(.0,.16,hy));
+  c=mix(c,hierba,hay*.88); cubre=max(cubre,hay);
+  // penumbra detrás de los textos
+  float texto=smoothstep(uTexto+.12,uTexto-.03,q.y); c=mix(c,uSombra*.62,.55*texto);
+  c+=(azar(gl_FragCoord.xy+fract(uT)*61.)-.5)*.055;
+  cubre*=smoothstep(1.,.74,q.y);                                          // arriba se funde con el fondo del caso
+  o=vec4(clamp(c,0.,1.)*cubre,cubre);
+}
+</script>
+
 <script>
 (function(){
 'use strict';
@@ -1284,6 +1517,7 @@ var AJUSTES={
 var CAPAS={
   cielo:    [0,.13,-.42,'#8fabad','#b6c5b6','#d3c7a2','#ece4c0'],
   liquen:   [1,.15, .10,'#203a2c','#48664a','#74896a','#b9c598'],
+  ribera:   [0,.15, .10,'#1c372d','#3f644b','#6c8a6b','#b7ca9d'],
   agua:     [2,.13, .10,'#17382f','#35614f','#638a6c','#b5cba2'],
   musgo:    [1,.15, .10,'#1f3426','#48623f','#768a5e','#bfc894'],
   sedimento:[3,.15, .10,'#223426','#4e6340','#7d8a5b','#c6c894'],
@@ -1328,8 +1562,8 @@ var bordes=ORDEN.map(function(){return 0}), rocas=[], raton={x:0,y:0,px:0,py:0,h
 var prefiere=matchMedia('(prefers-reduced-motion:reduce)'), calma=prefiere.matches;
 var barra=$('#barra'), inicio=$('#inicio'), caso=$('#sha-home');
 // Las tres páginas y las capas del fondo que usa cada una
-var VISTAS={inicio:{el:inicio},caso:{el:caso,titulo:'#t-caso',vuelve:'#sha',nombre:'SHA Home, caso de Sofigs'},boutique:{el:$('#sha-boutique'),titulo:'#t-boutique',vuelve:'#boutique',nombre:'SHA Boutique, caso de Sofigs'},mynow:{el:$('#itx-mynow'),titulo:'#t-mynow',vuelve:'#mynow',nombre:'ITX MyNow, caso de Sofigs'},chat:{el:$('#itx-chat'),titulo:'#t-chat',vuelve:'#chat',nombre:'ITX Chat, caso de Sofigs'},ds:{el:$('#design-system'),titulo:'#t-ds',vuelve:'#sha-ds',nombre:'SHA Design System, caso de Sofigs'},galeria:{el:$('#galeria'),titulo:'#t-galeria',vuelve:'#ilustracion',nombre:'Ilustración, Sofigs'}};
-var HASH={'#sha-home':'caso','#sha-boutique':'boutique','#itx-mynow':'mynow','#itx-chat':'chat','#design-system':'ds','#galeria':'galeria'};
+var VISTAS={inicio:{el:inicio},caso:{el:caso,titulo:'#t-caso',vuelve:'#sha',nombre:'SHA Home, caso de Sofigs'},boutique:{el:$('#sha-boutique'),titulo:'#t-boutique',vuelve:'#boutique',nombre:'SHA Boutique, caso de Sofigs'},volley:{el:$('#lega-volley'),titulo:'#t-lvf',vuelve:'#volley',nombre:'Lega Volley Femminile, caso de Sofigs'},mynow:{el:$('#itx-mynow'),titulo:'#t-mynow',vuelve:'#mynow',nombre:'ITX MyNow, caso de Sofigs'},chat:{el:$('#itx-chat'),titulo:'#t-chat',vuelve:'#chat',nombre:'ITX Chat, caso de Sofigs'},ds:{el:$('#design-system'),titulo:'#t-ds',vuelve:'#sha-ds',nombre:'SHA Design System, caso de Sofigs'},galeria:{el:$('#galeria'),titulo:'#t-galeria',vuelve:'#ilustracion',nombre:'Ilustración, Sofigs'}};
+var HASH={'#sha-home':'caso','#sha-boutique':'boutique','#lega-volley':'volley','#itx-mynow':'mynow','#itx-chat':'chat','#design-system':'ds','#galeria':'galeria'};
 Object.keys(VISTAS).forEach(function(n){VISTAS[n].capas=$$('.capa',VISTAS[n].el);VISTAS[n].base=ORDEN.indexOf(claseCapa(VISTAS[n].capas[0]))});
 function limita(v,a,b){return Math.max(a,Math.min(b,v))}
 function claseCapa(el){return ORDEN.filter(function(n){return el.classList.contains(n)})[0]}
@@ -1388,7 +1622,7 @@ function midePagina(){
 }
 
 /* ================= CABECERA: se aparta al bajar y vuelve al subir ================= */
-var oculta=false, yBarra=0, vBarra=1, limAntes=0, FOTOS='.carta,.pieza,.foto,.compara,.clip,.enorme,.grande,.nueve';   // lo que estorba detrás del menú
+var oculta=false, yBarra=0, vBarra=1, limAntes=0, FOTOS='.carta,.pieza,.foto,.compara,.clip,.enorme,.grande,.nueve,.siguiente';   // lo que estorba detrás del menú
 function hayFoto(){return $$(FOTOS,VISTAS[vista].el).some(function(f){var r=f.getBoundingClientRect();return r.height&&r.top<barra.offsetHeight+24&&r.bottom>-24})}
 function cabecera(y){
   var base=VISTAS[vista].base, n=VISTAS[vista].capas.length, i=0;
@@ -1532,6 +1766,52 @@ history.scrollRestoration='manual';
    La página está escrita en español. Aquí va cada texto y su versión en inglés.
    Si cambias una frase en español, cámbiala también aquí, a la izquierda: si no coincide, se queda sin traducir. */
 var idioma='es', EN={
+  "De una web que abría con noticias a una que gira en torno al partido.":"From a website that opened with news to one built around the match.",
+  "La home de Lega Volley Femminile: los próximos partidos arriba, una foto de las jugadoras celebrando y la tarjeta del partido destacado.":"The Lega Volley Femminile home page: upcoming matches at the top, a photo of players celebrating and the featured match card.",
+  "Junio – octubre de 2026":"June – October 2026",
+  "Senior product designer, lead de diseño":"Senior product designer, design lead",
+  "La liga italiana de voleibol femenino tenía muchísima información y costaba encontrarla. La home abría con noticias y no enseñaba ni el próximo partido ni el último resultado.":"Italy’s women’s volleyball league had a huge amount of information, and it was hard to find. The home page opened with news and showed neither the next match nor the latest result.",
+  "Aprender cómo funciona una liga antes de ordenarla.":"Learning how a league works before putting it in order.",
+  "Miré cómo lo resuelven la NBA, la WNBA, la UEFA, Fox Sports o Volleyball World. Casi todas van de lo general a lo específico: primero un resumen y, si quieres más, la sección completa. Con eso propuse una estructura con menos secciones y los partidos por delante.":"I looked at how the NBA, the WNBA, UEFA, Fox Sports and Volleyball World handle it. Almost all of them go from the general to the specific: a summary first and, if you want more, the full section. From there I proposed a structure with fewer sections and matches up front.",
+  "El calendario anterior en móvil: cada partido empieza por un número de referencia, la fecha y la hora.":"The previous mobile schedule: each match starts with a reference number, the date and the time.",
+  "Antes: primero, el número de referencia":"Before: the reference number comes first",
+  "El calendario propuesto en móvil: los dos equipos, el pabellón y los botones de detalle y entradas.":"The proposed mobile schedule: both teams, the venue and buttons for match details and tickets.",
+  "La propuesta de julio: primero, los equipos":"The July proposal: the teams come first",
+  "Dirección visual":"Visual direction",
+  "Tres caminos para la misma pantalla.":"Three routes for the same screen.",
+  "Las tres propuestas llevaban el mismo contenido. Así la conversación con el cliente iba de personalidad y no de funciones. Ganó American Sports. La liga conservó su logotipo y su rosa, que ahora señala lo importante.":"All three proposals carried the same content, so the conversation with the client was about personality, not features. American Sports won. The league kept its logo and its pink, which now points to what matters.",
+  "Calendario con cabecera morada y titulares condensados en cursiva.":"Schedule with a purple header and condensed italic headlines.",
+  "American Sports, la elegida":"American Sports, the chosen one",
+  "Calendario con cabecera negra y titulares condensados rectos.":"Schedule with a black header and upright condensed headlines.",
+  "Calendario con cabecera blanca y botones rosas.":"Schedule with a white header and pink buttons.",
+  "En la home, 3 columnas. En su página, 19.":"3 columns on the home page. 19 on its own page.",
+  "Una liga genera muchísimos números, y todos le importan a alguien. En cada pantalla había que decidir cuáles se ven primero. Quien solo quiere saber cómo va su equipo no pasa por la tabla grande.":"A league produces a huge amount of numbers, and every one of them matters to someone. Each screen came down to deciding which ones you see first. If you only want to know how your team is doing, you never go through the big table.",
+  "La clasificación en la home, con posición, equipo y puntos, junto a la tabla completa con victorias, sets y últimos resultados.":"The standings on the home page, with position, team and points, next to the full table with wins, sets and latest results.",
+  "La misma clasificación, en la home y en su página":"The same standings, on the home page and on their own page",
+  "El partido sigue la misma idea: el marcador se queda siempre arriba y unas pestañas separan el resumen, la plantilla, las estadísticas, el punto a punto y las fotos.":"Matches follow the same idea: the score always stays at the top, and tabs separate the summary, the roster, the stats, the play-by-play and the photos.",
+  "Cuatro pestañas de la ficha de partido en móvil, con el mismo marcador arriba: resumen, plantilla, punto a punto y fotos.":"Four tabs of the mobile match page, with the same score at the top: summary, roster, play-by-play and photos.",
+  "Un partido, cuatro lecturas":"One match, four ways to read it",
+  "Dos personas al frente del diseño.":"Two people leading the way on design.",
+  "Lideré el diseño y lo ejecuté con una compañera junior, con la ayuda puntual de otros diseñadores del equipo. Partimos de Untitled UI y lo adaptamos a la liga, para dedicar el tiempo a lo que ningún kit trae hecho: tarjetas de partido, marcadores por sets y tablas de voleibol.":"I led the design and carried it out with a junior teammate, with occasional help from other designers on the team. We started from Untitled UI and adapted it to the league, so our time could go into what no kit gives you: match cards, set-by-set scores and volleyball tables.",
+  "La ficha de partido en tres momentos: wireframe en gris, diseño en Figma y web publicada en escritorio.":"The match page at three points: grey wireframe, Figma design and the published desktop website.",
+  "La ficha de partido: wireframe, Figma y web publicada":"The match page: wireframe, Figma and published website",
+  "Investigación y arquitectura":"Research and architecture",
+  "Benchmark de ligas, patrones y una estructura nueva, que presenté al cliente.":"A benchmark of leagues, patterns and a new structure, which I presented to the client.",
+  "Diseño completo":"End-to-end design",
+  "Dirección visual, wireframes y pantallas en móvil y escritorio.":"Visual direction, wireframes and screens for mobile and desktop.",
+  "Cierre":"Final stretch",
+  "Componentes unificados, revisión antes del lanzamiento y ajustes pedidos por la liga.":"Consistent components, a review before launch and adjustments requested by the league.",
+  "En producción, con la temporada en marcha.":"Live, with the season under way.",
+  "Se publicó el 1 de diciembre de 2026 y los comentarios que nos llegan de la liga son buenos. Todavía no tengo métricas de uso.":"It launched on 1 December 2026, and the feedback we get from the league is good. I don’t have usage metrics yet.",
+  "Entré sin saber cómo se organiza una liga y salí leyendo clasificaciones.":"I went in without knowing how a league is organised and came out reading standings tables.",
+  "Visitar lvf.sport":"Visit lvf.sport",
+  "Pantallas del diseño en Figma, con partidos y datos de ejemplo. La clasificación y la última pantalla de la ficha son de la web publicada, el 26 de diciembre de 2026. Diseño y desarrollo: equipo de Elastic Heads.":"Screens from the Figma design, with sample matches and data. The standings and the last match page screen come from the live website, on 26 December 2026. Design and development: Elastic Heads team.",
+  "La web de la liga italiana de voleibol femenino, con los partidos por delante.":"The website of Italy’s women’s volleyball league, with matches up front.",
+  "Deporte":"Sport",
+  "Visualización de datos":"Data visualisation",
+  "Ver el caso Lega Volley Femminile":"View Lega Volley Femminile",
+  "Lega Volley Femminile, caso de Sofigs":"Lega Volley Femminile, a project by Sofigs",
+  "Los datos":"The data",
   "Saltar al contenido":"Skip to content",
   "Volver al inicio":"Back to home",
   "Casos":"Work",
@@ -1653,7 +1933,6 @@ var idioma='es', EN={
   "Pantallas del diseño en Figma, con datos de maqueta. Conceptualización: Sofi. Exploración visual: Sofi, con una propuesta de un diseñador senior del equipo. Proyecto realizado desde Redbility.":"Screens from the Figma design, with mock data. Concept: Sofi. Visual exploration: Sofi, with one proposal by a senior designer on the team. Project carried out at Redbility.",
   "Conceptualización":"Concepts",
   "Ver el caso ITX MyNow":"View ITX MyNow",
-  "Siguiente caso: ITX MyNow":"Next: ITX MyNow",
   "ITX MyNow, caso de Sofigs":"ITX MyNow, a project by Sofigs",
   "ITX Chat, caso de Sofigs":"ITX Chat, a project by Sofigs",
   "La app de mensajería para empleados y colaboradores de Inditex.":"The messaging app for Inditex employees and partners.",
@@ -1666,7 +1945,6 @@ var idioma='es', EN={
   "Conversación de grupo llamada Camisa lino algodón, sobre las especificaciones de la prenda.":"A group conversation named after a linen and cotton shirt, about the garment’s specifications.",
   "En grupo, sobre una prenda":"In a group, about a garment",
   "Publicada en enero de 2024. Y sigue viva.":"Released in January 2024. And still going.",
-  "Siguiente caso: SHA Boutique":"Next: SHA Boutique",
   "Dos móviles con ITX Chat: la lista de conversaciones y una conversación abierta.":"Two phones showing ITX Chat: the list of conversations and an open conversation.",
   "Herramientas":"Tools",
   "SHA Design System, caso de Sofigs":"SHA Design System, a project by Sofigs",
@@ -1682,7 +1960,6 @@ var idioma='es', EN={
   "Landings nuevas, x3 más rápido.":"New landing pages, 3x faster.",
   "Ver la guía online":"View the online guide",
   "Trabajo del equipo de Elastic Heads.":"Work by the Elastic Heads team.",
-  "Siguiente caso: ITX Chat":"Next: ITX Chat",
   "Desde marzo de 2024":"Since March 2024",
   "Un sistema que ha aguantado cada giro de la marca y que ahora la IA sabe usar.":"A system that has held up through every brand shift, and that AI now knows how to use.",
   "IA":"AI",
@@ -1797,6 +2074,7 @@ var idioma='es', EN={
   "«Sofi tiene una capacidad especial para generar buen rollo en el equipo, colaborando de forma natural, sumando y facilitando el trabajo conjunto incluso en momentos de presión.»":"“Sofi has a special ability to create good vibes in the team, collaborating naturally, contributing and making it easier to work together even under pressure.”",
   "Directora Financiera":"Chief Financial Officer",
   "Ver toda la galería":"View the full gallery",
+  "de las ventas, en 9 productos":"of sales, from 9 products","Hasta el 60 %":"Up to 60%","Ruido":"Noise","el resto del catálogo":"the rest of the catalogue",
   "¿Hablamos?":"Shall we talk?",
   "¿Hablamos de":"Shall we talk",
   "personas?":"people?",
@@ -1808,6 +2086,8 @@ var idioma='es', EN={
   "Has tocado fondo. En el buen sentido.":"You’ve hit rock bottom. In a good way.",
   "Volver arriba":"Back to top",
   "El rediseño de la web de una clínica de longevidad.":"The website redesign for a longevity clinic.",
+  "Siguiente caso":"Next project",
+  "Seguir leyendo":"Keep reading",
   "Problema":"Problem",
   "SHA lleva años reposicionándose, de wellness holístico a optimización de la salud y la longevidad. Cada giro deja a la web contando algo que la marca ya no es.":"SHA has spent years repositioning itself, from holistic wellness to health optimisation and longevity. Each shift leaves the website describing something the brand no longer is.",
   "Proceso":"Process",
@@ -1869,7 +2149,6 @@ var idioma='es', EN={
   "Visitar la tienda":"Visit the store",
   "(se abre en otra pestaña)":"(opens in a new tab)",
   "Trabajo del equipo de Elastic Heads, con Esmartia en el desarrollo.":"Work by the Elastic Heads team, with development by Esmartia.",
-  "Siguiente caso: SHA Home":"Next: SHA Home",
   "También en Instagram:":"Also on Instagram:",
   "Anterior":"Previous",
   "Siguiente":"Next",
@@ -2188,6 +2467,110 @@ addEventListener('pointermove',function(e){
 RAIZ.addEventListener('pointerleave',function(){luz.classList.remove('si')});
 // el visor se abre por encima de todo: la luz entra y sale con él
 new MutationObserver(function(){(visor.open?visor:document.body).appendChild(luz)}).observe(visor,{attributes:true,attributeFilter:['open']});
+
+/* ================= GRÁFICOS DE LOS CASOS: el scroll decide cuánto se ha dibujado ================= */
+(function(){
+  var NS='http://www.w3.org/2000/svg', quieto=matchMedia('(prefers-reduced-motion:reduce)'), movil=matchMedia('(max-width:760px)');
+  // Cada recorrido: puntos [columna 0-12, altura 0-1]; "de" y "a" dicen en qué tramo del scroll se dibuja
+  var D={
+    perfiles3:{guias:[0,4,8],l:[
+      {p:[[2.4,0],[5.6,.3],[1.4,.62],[0,1]]},
+      {p:[[9.4,0],[6.6,.36],[7.2,.66],[4,1]]},
+      {p:[[5.2,.06],[8.6,.24],[10.8,.6],[8,1]]}]},
+    equipos4:{l:[
+      {p:[[0,0],[2.6,.2],[5,.08],[8,.5]],a:.72},{p:[[0,.34],[2.2,.56],[4.6,.32],[8,.5]],a:.72},
+      {p:[[0,.67],[2.8,.42],[5.2,.7],[8,.5]],a:.72},{p:[[0,1],[2.4,.8],[5.6,.94],[8,.5]],a:.72},
+      {p:[[8,.5],[11.85,.5]],de:.72}]},
+    niveles:{guias:[0,4,8],l:[{p:[[0,.92],[4,.58],[8,.06]]}]},
+    ruta:{guias:[0,3,6,9],l:[{p:[[0,.86],[3,.62],[6,.4],[9,.04]]}]}
+  };
+  D.ruta.l[0].p.forEach(function(p,i){document.querySelectorAll('.horas li')[i].style.setProperty('--y',p[1])});
+  function crea(n,a,d){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);d.appendChild(e);return e}
+  var T=[].map.call(document.querySelectorAll('.grafico'),function(e){return {e:e,d:D[e.dataset.g],v:0,W:0,H:0}});
+  function dibuja(t){
+    var W=t.W=t.e.clientWidth, H=t.H=t.e.clientHeight, viejo=t.e.querySelector('svg'); if(viejo) viejo.remove(); if(!W) return;
+    var s=crea('svg',{},t.e);
+    if(!t.d){   // el círculo: el 60 % de su área queda por encima del horizonte
+      var r=t.r=Math.min(W*.27,H*.36), y=H/2, d=crea('defs',{},s);
+      crea('rect',{x:-W,y:-H,width:W*3,height:H+y},crea('clipPath',{id:'sol-arriba'},d)); crea('rect',{x:-W,y:y,width:W*3,height:H*2},crea('clipPath',{id:'sol-abajo'},d));
+      crea('feGaussianBlur',{stdDeviation:r*.13},crea('filter',{id:'sol-niebla',x:'-60%',y:'-60%',width:'220%',height:'220%'},d));
+      t.c=['abajo','arriba'].map(function(n){var g=crea('g',{'clip-path':'url(#sol-'+n+')'},s);
+        return crea('circle',{cx:movil.matches?W-r*1.05:W/2,r:r,stroke:'none',fill:'currentColor',opacity:n=='abajo'?.42:.95,filter:n=='abajo'?'url(#sol-niebla)':'none'},g)});
+      t.hor=crea('path',{d:'M0 '+y+'H'+W},s); return}
+    var hueco=parseFloat(getComputedStyle(t.e.parentNode).columnGap)||0, col=(W+hueco)/12;
+    (t.d.guias||[]).forEach(function(c){var x=c*col+4.5;crea('path',{'class':'guia',d:'M'+x+' 0V'+(H+(t.e.dataset.g=='ruta'?0:14))},s)});
+    t.l=t.d.l.map(function(l){
+      var P=l.p.map(function(p){return [p[0]*col+4.5,p[1]*H]}), L=0, N=P.map(function(p,i){if(i)L+=Math.hypot(p[0]-P[i-1][0],p[1]-P[i-1][1]);return L});
+      return {L:L,de:l.de||0,a:l.a||1,path:crea('path',{d:'M'+P.map(function(p){return p.join(' ')}).join('L')},s),
+        n:P.map(function(p,i){return {en:N[i],c:crea('circle',{'class':'n',cx:p[0],cy:p[1],r:i==P.length-1||P.length==2?5:4},s)}})};
+    });
+  }
+  var pasos=[].slice.call(document.querySelectorAll('.linea li')), horas=document.querySelector('.horas');
+  function ajusta(){horas.classList.toggle('linea',movil.matches);pasos=[].slice.call(document.querySelectorAll('.linea li'))} ajusta(); movil.addEventListener('change',ajusta);
+  (function vuelta(){
+    requestAnimationFrame(vuelta);
+    if(vista==='inicio') return;
+    var V=innerHeight, fijo=quieto.matches||document.documentElement.classList.contains('en-calma');
+    pasos.forEach(function(e){var r=e.getBoundingClientRect();if(r.width)e.classList.toggle('ya',fijo||r.top<V*.72)});
+    T.forEach(function(t){
+      var r=t.e.getBoundingClientRect(); if(!r.width||r.bottom<-V||r.top>V*2) return;
+      if(t.W!=t.e.clientWidth||t.H!=t.e.clientHeight) dibuja(t);
+      var ini=V*.9, fin=V*.58-r.height*.5, m=Math.max(0,Math.min(1,(ini-r.top)/(ini-fin)));
+      t.v=fijo||Math.abs(m-t.v)<.0005?(fijo?1:m):t.v+(m-t.v)*.09;
+      if(t.c){var y=t.H/2-t.r*(.158+1.35)*t.v+t.r*1.35;t.c.forEach(function(c){c.setAttribute('cy',y)});return}
+      t.l.forEach(function(l){
+        var a=l.L*Math.max(0,Math.min(1,(t.v-l.de)/(l.a-l.de)));
+        l.path.style.strokeDasharray=a+' '+(l.L+9); l.path.style.opacity=a>.5?1:0;
+        l.n.forEach(function(n){n.c.classList.toggle('ya',a>.5&&a>=n.en-1)});
+      });
+    });
+  })();
+})();
+
+/* ================= SIGUIENTE CASO: el paisaje se pinta solo mientras se ve ================= */
+(function(){
+  var finales=$$('.siguiente'), lienzoL=document.createElement('canvas'), g, u={}, cual=null, reloj2=0, ultimo=0, antesP=-1, pedidoL=0;
+  lienzoL.id='lomas';lienzoL.setAttribute('aria-hidden','true');
+  try{
+    g=lienzoL.getContext('webgl2',{alpha:true,premultipliedAlpha:true,antialias:false});if(!g)return;
+    var p=g.createProgram();
+    [['v-todo',g.VERTEX_SHADER],['f-lomas',g.FRAGMENT_SHADER]].forEach(function(d){
+      var s=g.createShader(d[1]);g.shaderSource(s,document.getElementById(d[0]).textContent.trim());g.compileShader(s);
+      if(!g.getShaderParameter(s,g.COMPILE_STATUS))throw new Error(g.getShaderInfoLog(s));g.attachShader(p,s)});
+    g.bindAttribLocation(p,0,'a');g.linkProgram(p);if(!g.getProgramParameter(p,g.LINK_STATUS))throw new Error(g.getProgramInfoLog(p));
+    g.useProgram(p);g.bindBuffer(g.ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),g.STATIC_DRAW);
+    g.enableVertexAttribArray(0);g.vertexAttribPointer(0,2,g.FLOAT,false,0,0);
+    ['uTam','uT','uP','uSemilla','uTexto','uSombra','uCuerpo','uAcento','uLuz'].forEach(function(n){u[n]=g.getUniformLocation(p,n)});
+  }catch(err){console.warn('Lomas no disponibles:',err.message);return}
+  RAIZ.classList.add('con-lomas');
+  lienzoL.addEventListener('webglcontextlost',function(){cual=null;lienzoL.remove();RAIZ.classList.remove('con-lomas')});
+  function color(h){return [1,3,5].map(function(i){return parseInt(h.substr(i,2),16)/255})}
+  function pon(e){
+    cual=e;antesP=-1;e.prepend(lienzoL);var c=CAPAS[e.dataset.color];
+    g.uniform3fv(u.uSombra,color(c[3]));g.uniform3fv(u.uCuerpo,color(c[4]));g.uniform3fv(u.uAcento,color(c[5]));g.uniform3fv(u.uLuz,color(c[6]));
+    g.uniform1f(u.uSemilla,finales.indexOf(e)+1);
+  }
+  function pintaLomas(ahora){
+    pedidoL=0;if(!cual)return;
+    var r=cual.getBoundingClientRect();if(!r.height||r.top>innerHeight||r.bottom<0)return;
+    var esc=Math.min(.7,900/r.width), w=Math.round(r.width*esc), h=Math.round(r.height*esc);   // es un paisaje borroso: no necesita más píxeles
+    var sube=calma?1:limita((innerHeight-r.top)/r.height,0,1);
+    pedidoL=requestAnimationFrame(pintaLomas);
+    if(sube===antesP&&ahora-ultimo<32&&lienzoL.width===w)return;   // sin scroll basta con 30 veces por segundo
+    antesP=sube;
+    if(!calma)reloj2+=Math.min(.05,(ahora-ultimo)/1000);ultimo=ahora;
+    if(lienzoL.width!==w||lienzoL.height!==h){lienzoL.width=w;lienzoL.height=h}
+    g.viewport(0,0,w,h);g.uniform2f(u.uTam,w,h);g.uniform1f(u.uT,reloj2);g.uniform1f(u.uTexto,$('.sig-texto',cual).offsetHeight/r.height);
+    g.uniform1f(u.uP,sube);
+    g.drawArrays(g.TRIANGLES,0,3);
+  }
+  var ojoL=new IntersectionObserver(function(l){l.forEach(function(e){
+    if(!e.isIntersecting)return;
+    if(cual!==e.target)pon(e.target);
+    if(!pedidoL)pedidoL=requestAnimationFrame(pintaLomas);
+  })},{rootMargin:'0px'});
+  finales.forEach(function(f){ojoL.observe(f)});
+})();
 
 /* ================= ARRANQUE ================= */
 /* Idioma: manda la dirección (?lang=en), luego lo último que elegiste y, si no, español */
