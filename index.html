@@ -244,8 +244,6 @@ html:not([lang=en]) .solo-en,html[lang=en] .solo-es{display:none!important}
 .contacto footer p{grid-column:1/5}
 .contacto footer .enlace{grid-column:9/13;justify-self:start}
 .contacto footer a.enlace{grid-column:5/9}
-.calma{visibility:hidden}
-.js.con-gl .calma{visibility:visible}
 
 /* ---------- 8. PIEZAS DE ILUSTRACIÓN ---------- */
 .pieza{display:block;width:100%;text-align:left;transition:opacity .4s}
@@ -434,7 +432,6 @@ html:not([lang=en]) .solo-en,html[lang=en] .solo-es{display:none!important}
   .contacto .correo{margin-top:1.6em;font-size:min(var(--t-medio),4.4vw)}
   .contacto footer p{margin-bottom:8px}
   .contacto footer a.enlace{grid-column:1/7!important}
-  .contacto footer button.enlace{grid-column:7/13!important}
   #galeria .capa{row-gap:6svh}
   .visor[open]{grid-template-rows:auto 1fr auto}
   .visor img{grid-column:1/13;grid-row:2;height:100%;min-height:0}
@@ -505,6 +502,28 @@ html:not([lang=en]) .solo-en,html[lang=en] .solo-es{display:none!important}
   .pila .caso{padding-block:3svh}
   .pila #boutique{padding-top:7.5svh}
   .pila .caso .carta{aspect-ratio:4/3!important;max-height:42svh}
+}
+
+/* ---------- 13. RUEDA: «¿Hablamos de… personas?» ----------
+   Todas las palabras giran alrededor de un mismo punto, que queda a su izquierda.
+   --d es la distancia al centro: 0 se lee nítida y recta; 1, 2, 3… se inclinan y se pierden en la niebla. */
+.contacto{align-content:stretch;grid-template-rows:1fr auto;padding-block:12svh 28px;row-gap:0;overflow:clip}
+.contacto>div.sub{align-self:center;align-items:baseline;padding-top:5svh}
+.contacto h2{grid-column:5/9}
+.contacto .correo{grid-column:5/9}
+.rueda{grid-column:9/13;position:relative;white-space:nowrap;pointer-events:none}   /* los clics la atraviesan: no tapa los botones de abajo */
+.rueda::before{content:"x";visibility:hidden}   /* apoya la rueda en la misma línea que «¿Hablamos de» */
+.rueda span{position:absolute;left:0;top:0;transform-origin:-7.2em 50%;transform:rotate(calc(var(--d,0)*11deg));opacity:var(--o,0);filter:blur(calc(var(--b,0)*1em));
+  transition:transform 1.5s cubic-bezier(.6,0,.15,1),opacity 1.5s,filter 1.5s}
+.rueda span:nth-child(2){opacity:var(--o,1)}   /* sin JavaScript se lee «personas» */
+.rueda .salta{transition:none}
+@media (max-width:1000px){.contacto .correo{margin-top:22svh}}   /* el correo baja para no tocar la rueda */
+@media (max-width:760px){
+  .contacto>div.sub{padding-top:0;row-gap:0}
+  .contacto h2,.rueda{grid-row:2;font-size:min(6.9vw,3rem)}
+  .contacto h2{grid-column:1/8!important;margin-top:24svh}
+  .rueda{grid-column:8/13!important;margin-left:-.4em}
+  .contacto .correo{grid-row:3;margin-top:22svh}
 }
 
 </style>
@@ -646,12 +665,17 @@ html:not([lang=en]) .solo-en,html[lang=en] .solo-es{display:none!important}
   <section class="capa roca contacto" id="contacto" aria-labelledby="t-contacto">
     <div class="sub">
       <p class="seccion" data-roca aria-hidden="true">Contacto</p>
-      <h2 class="enorme" id="t-contacto" data-roca>¿Hablamos?</h2>
+      <h2 class="enorme" id="t-contacto" data-roca><span aria-hidden="true">¿Hablamos de</span><span class="sr">¿Hablamos?</span></h2>
+      <!-- Rueda de palabras. Para cambiarlas, edita las dos vueltas (son iguales) y su traducción en la lista EN. -->
+      <div class="rueda enorme" data-roca aria-hidden="true">
+        <span>ideas?</span><span>personas?</span><span>producto?</span><span>sistemas?</span><span>equipos?</span><span>procesos?</span><span>ilustración?</span>
+        <span>ideas?</span><span>personas?</span><span>producto?</span><span>sistemas?</span><span>equipos?</span><span>procesos?</span><span>ilustración?</span>
+      </div>
       <p class="correo medio" data-roca><a class="boton" href="mailto:deusdeceptordesign@gmail.com">deusdeceptordesign@gmail.com</a></p>
     </div>
     <footer class="sub">
       <p data-roca>Has tocado fondo. En el buen sentido.</p>
-      <a class="enlace" data-roca href="#arriba">Volver arriba</a><button class="calma enlace" data-roca id="calma" type="button" aria-pressed="false">Parar el fondo</button>
+      <a class="enlace" data-roca href="#arriba">Volver arriba</a>
     </footer>
   </section>
 </div>
@@ -1774,10 +1798,15 @@ var idioma='es', EN={
   "Directora Financiera":"Chief Financial Officer",
   "Ver toda la galería":"View the full gallery",
   "¿Hablamos?":"Shall we talk?",
+  "¿Hablamos de":"Shall we talk",
+  "personas?":"people?",
+  "producto?":"product?",
+  "sistemas?":"systems?",
+  "equipos?":"teams?",
+  "procesos?":"process?",
+  "ilustración?":"illustration?",
   "Has tocado fondo. En el buen sentido.":"You’ve hit rock bottom. In a good way.",
   "Volver arriba":"Back to top",
-  "Parar el fondo":"Pause background",
-  "Mover el fondo":"Play background",
   "El rediseño de la web de una clínica de longevidad.":"The website redesign for a longevity clinic.",
   "Problema":"Problem",
   "SHA lleva años reposicionándose, de wellness holístico a optimización de la salud y la longevidad. Cada giro deja a la web contando algo que la marca ya no es.":"SHA has spent years repositioning itself, from holistic wellness to health optimisation and longevity. Each shift leaves the website describing something the brand no longer is.",
@@ -1900,7 +1929,7 @@ function signos(texto){return texto.replace(/[^\s]/g,function(){return SIGNOS[Ma
 function textosALaVista(){
   var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n,r=document.createRange(),lista=[];
   while(n=w.nextNode()){
-    if(!n.data.trim()||n.parentNode.closest('script,style,.sr,.idioma')||!n.parentNode.getClientRects().length||getComputedStyle(n.parentNode).visibility==='hidden')continue;
+    if(!n.data.trim()||n.parentNode.closest('script,style,.sr,.idioma,.rueda')||!n.parentNode.getClientRects().length||getComputedStyle(n.parentNode).visibility==='hidden')continue;
     r.selectNodeContents(n);var c=r.getBoundingClientRect();
     if(c.width&&c.bottom>0&&c.top<innerHeight)lista.push({n:n,texto:n.data,alto:c.top/innerHeight});
   }
@@ -1957,13 +1986,9 @@ $$('[data-pasa]',visor).forEach(function(b){b.addEventListener('click',function(
 visor.addEventListener('keydown',function(e){if(e.key==='ArrowRight')muestra(cual+1);if(e.key==='ArrowLeft')muestra(cual-1)});
 visor.addEventListener('close',function(){if(grupo[cual])grupo[cual].focus({preventScroll:true})});
 
-/* ================= MODO CALMA ================= */
-var boton=$('#calma');
-function ponCalma(v){calma=v;boton.setAttribute('aria-pressed',v);despierta();
-  RAIZ.classList.toggle('en-calma',v);boton.textContent=t(v?'Mover el fondo':'Parar el fondo');if(v){fantasma=null;vel=0}}
-boton.addEventListener('click',function(){ponCalma(!calma)});
+/* ================= MODO CALMA: el fondo y la rueda se paran si el equipo tiene activado «reducir movimiento» ================= */
+function ponCalma(v){calma=v;despierta();RAIZ.classList.toggle('en-calma',v);if(v){fantasma=null;vel=0}}
 prefiere.addEventListener('change',function(e){ponCalma(e.matches)});
-document.addEventListener('idioma',function(){boton.textContent=t(calma?'Mover el fondo':'Parar el fondo')});
 
 /* ================= BUCLE: un solo requestAnimationFrame ================= */
 var antes=0, reloj=20, lentos=0, nace=performance.now(), pedido=0;
@@ -2104,6 +2129,22 @@ $$('.clip').forEach(function(f){
   if(window.IntersectionObserver)new IntersectionObserver(function(e){caja.classList.toggle('a-la-vista',e[e.length-1].isIntersecting)},{threshold:.4}).observe(caja);
 })();
 
+/* ================= RUEDA DE PALABRAS: avanza una cada 3,2 segundos. Se para con movimiento reducido ================= */
+(function(){
+  var rueda=$('.rueda'), palabras=$$('span',rueda), n=palabras.length, centro=1, antes=[], visible=false;
+  function pon(){palabras.forEach(function(e,k){
+    var d=((k-centro)%n+n)%n; if(d>n/2) d-=n;
+    var lejos=Math.abs(d);
+    e.classList.toggle('salta',antes[k]!=null&&Math.abs(d-antes[k])>2); antes[k]=d;   // la que da la vuelta por detrás no se ve
+    e.style.setProperty('--d',limita(d,-4.5,4.5));
+    e.style.setProperty('--b',lejos?.03+.05*lejos:0);
+    e.style.setProperty('--o',[1,.6,.42,.28,.16][lejos]||0);
+  })}
+  pon();
+  if(window.IntersectionObserver)new IntersectionObserver(function(e){visible=e[e.length-1].isIntersecting}).observe(rueda);
+  setInterval(function(){if(visible&&!calma&&!document.hidden){centro++;pon()}},3200);
+})();
+
 /* ================= ENTRADA: cada cosa se enfoca una vez, al llegar con el scroll. Los casos apilados van aparte (apila) ================= */
 if(window.IntersectionObserver&&!calma)(function(){
   ponPila();
@@ -2165,7 +2206,6 @@ addEventListener('load',function(){recoloca();
   var d=location.hash&&vista==='inicio'&&$(location.hash);if(d)salta(lugar(d));scrollAntes=window.scrollY});
 document.addEventListener('visibilitychange',function(){
   cancelAnimationFrame(pedido);if(!document.hidden){antes=performance.now();despierta();pedido=requestAnimationFrame(cuadro)}});
-boton.setAttribute('aria-pressed',calma);
 antes=performance.now();pedido=requestAnimationFrame(cuadro);
 })();
 </script>
