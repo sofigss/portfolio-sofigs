@@ -321,7 +321,7 @@ html:not([lang=en]) .solo-en,html[lang=en] .solo-es{display:none!important}
 .nueve strong{display:block;font-weight:400;font-size:clamp(5rem,13vw,12.5rem);line-height:.8;letter-spacing:-.06em;margin-bottom:.22em}
 .ancha{grid-column:1/13;margin-top:13svh}
 #sha-boutique .perfiles{margin-top:13svh}
-#sha-boutique .giro{margin-top:22svh}
+:is(#sha-boutique,#lega-volley) .giro{margin-top:22svh}
 .consulta .porque{margin-top:4svh}
 /* La ficha, paso a paso, junto al vídeo que se queda fijo mientras lees */
 #sha-boutique .consulta{align-items:start;padding-bottom:42svh}   /* el texto acaba antes de que el fondo aclare */
@@ -457,7 +457,7 @@ html:not([lang=en]) .solo-en,html[lang=en] .solo-es{display:none!important}
   .compara .caja{border-radius:0}
   .compara figcaption{padding-inline:var(--margen)}
   #sha-boutique .tienda .foto,.nueve,.ancha{margin-top:9svh}
-  #sha-boutique .cuerpo.giro{margin-top:0}
+  :is(#sha-boutique,#lega-volley) .cuerpo.giro{margin-top:0}
   .consulta .clip{position:static;margin-top:9svh}
   .marca .clip{margin-top:9svh}
   .marca .reglas{margin-top:7svh}
@@ -893,7 +893,7 @@ html:not([lang=en]) .solo-en,html[lang=en] .solo-es{display:none!important}
     <dl class="datos">
       <div data-roca><dt>Cliente</dt><dd>Lega Volley Femminile</dd></div>
       <div data-roca><dt>Fechas</dt><dd>Junio – octubre de 2026</dd></div>
-      <div data-roca><dt>Mi papel</dt><dd>Senior product designer, lead de diseño</dd></div>
+      <div data-roca><dt>Mi papel</dt><dd>Senior product designer en Elastic Heads</dd></div>
     </dl>
     <h2 class="medio" data-roca>Problema</h2>
     <p class="cuerpo medio" data-roca>La liga italiana de voleibol femenino tenía muchísima información y costaba encontrarla. La home abría con noticias y no enseñaba ni el próximo partido ni el último resultado.</p>
@@ -901,7 +901,7 @@ html:not([lang=en]) .solo-en,html[lang=en] .solo-es{display:none!important}
   <section class="capa jade proceso">
     <h2 class="medio" data-roca>Proceso</h2>
     <p class="cuerpo titulo grande" data-roca>Aprender cómo funciona una liga antes de ordenarla.</p>
-    <p class="explica" data-roca>Miré cómo lo resuelven la NBA, la WNBA, la UEFA, Fox Sports o Volleyball World. Casi todas van de lo general a lo específico: primero un resumen y, si quieres más, la sección completa. Con eso propuse una estructura con menos secciones y los partidos por delante.</p>
+    <p class="explica" data-roca>Miré cómo lo resuelven la NBA, la WNBA, la UEFA, Fox Sports o Volleyball World. Casi todas van de lo general a lo específico: primero un resumen y, si quieres más, la sección completa. Con eso propusimos una estructura con menos secciones y los partidos por delante.</p>
     <div class="par sub">
       <figure class="foto"><img src="imagenes/lvf/antes.jpg" loading="lazy" width="1000" height="1040" alt="El calendario anterior en móvil: cada partido empieza por un número de referencia, la fecha y la hora."><figcaption data-roca>Antes: primero, el número de referencia</figcaption></figure>
       <figure class="foto"><img src="imagenes/lvf/despues.jpg" loading="lazy" width="1000" height="1040" alt="El calendario propuesto en móvil: los dos equipos, el pabellón y los botones de detalle y entradas."><figcaption data-roca>La propuesta de julio: primero, los equipos</figcaption></figure>
@@ -924,24 +924,30 @@ html:not([lang=en]) .solo-en,html[lang=en] .solo-es{display:none!important}
     <figure class="foto trozo larga"><div class="pase"><img src="imagenes/lvf/columnas.jpg" loading="lazy" width="2000" height="960" alt="La clasificación en la home, con posición, equipo y puntos, junto a la tabla completa con victorias, sets y últimos resultados."></div><figcaption data-roca>La misma clasificación, en la home y en su página</figcaption></figure>
     <p class="explica" data-roca>El partido sigue la misma idea: el marcador se queda siempre arriba y unas pestañas separan el resumen, la plantilla, las estadísticas, el punto a punto y las fotos.</p>
     <figure class="foto trozo larga"><div class="pase"><img src="imagenes/lvf/capas.jpg" loading="lazy" width="2000" height="1180" alt="Cuatro pestañas de la ficha de partido en móvil, con el mismo marcador arriba: resumen, plantilla, punto a punto y fotos."></div><figcaption data-roca>Un partido, cuatro lecturas</figcaption></figure>
+    <p class="explica" data-roca>Con las estadísticas, la liga quería enseñar muchísimos datos a la vez. Junto con el interlocutor técnico propusimos una visión general para todo el mundo y el detalle solo para quien lo pida. Hoy la página abre con los totales, y las tablas enseñan cinco filas hasta que pides más.</p>
   </section>
   <section class="capa fronda equipo">
     <h2 class="medio" data-roca>Equipo</h2>
-    <p class="cuerpo titulo grande" data-roca>Dos personas al frente del diseño.</p>
-    <p class="explica" data-roca>Lideré el diseño y lo ejecuté con una compañera junior, con la ayuda puntual de otros diseñadores del equipo. Partimos de Untitled UI y lo adaptamos a la liga, para dedicar el tiempo a lo que ningún kit trae hecho: tarjetas de partido, marcadores por sets y tablas de voleibol.</p>
+    <p class="cuerpo titulo grande" data-roca>Dos personas diseñando codo con codo.</p>
+    <p class="explica" data-roca>La lead llevaba la coordinación con el cliente. Yo guiaba la parte técnica en Figma, marcaba prioridades y producía las pantallas con una compañera junior. Ella llevaba a menudo la construcción, aunque también diseñábamos juntas, y su opinión contaba igual que la mía. Otros diseñadores ayudaron en momentos puntuales.</p>
+    <p class="explica" data-roca>Partimos de Untitled UI y lo adaptamos a la liga, para dedicar el tiempo a lo que ningún kit trae hecho: tarjetas de partido, marcadores por sets y tablas de voleibol.</p>
     <figure class="foto trozo larga"><div class="pase"><img src="imagenes/lvf/proceso.jpg" loading="lazy" width="2000" height="1010" alt="La ficha de partido en tres momentos: wireframe en gris, diseño en Figma y web publicada en escritorio."></div><figcaption data-roca>La ficha de partido: wireframe, Figma y web publicada</figcaption></figure>
     <ul class="perfiles sub">
-      <li data-roca><h3 class="medio">Investigación y arquitectura</h3><p>Benchmark de ligas, patrones y una estructura nueva, que presenté al cliente.</p></li>
+      <li data-roca><h3 class="medio">Investigación y arquitectura</h3><p>Benchmark de ligas, patrones y una estructura nueva, que presentamos al cliente.</p></li>
       <li data-roca><h3 class="medio">Diseño completo</h3><p>Dirección visual, wireframes y pantallas en móvil y escritorio.</p></li>
       <li data-roca><h3 class="medio">Cierre</h3><p>Componentes unificados, revisión antes del lanzamiento y ajustes pedidos por la liga.</p></li>
     </ul>
+    <h2 class="medio giro" data-roca>Lo que se complicó</h2>
+    <p class="cuerpo titulo grande giro" data-roca>Diseñar sin todos los datos.</p>
+    <p class="explica" data-roca>El plan contaba con que diseño y desarrollo trabajaran casi en paralelo. A desarrollo le faltaban permisos de las API y contenidos que dependían de otros proveedores, y quedó muy poco margen para revisar la web ya construida. Ajustamos pantallas, como las fichas de jugadora y de club, a los datos que de verdad llegaban.</p>
   </section>
   <section class="capa rocio fin">
     <h2 class="medio" data-roca>Resultado</h2>
     <p class="cuerpo titulo enorme" data-roca>En producción, con la temporada en marcha.</p>
     <p class="plazo medio" data-roca>Se publicó el 1 de diciembre de 2026 y los comentarios que nos llegan de la liga son buenos. Todavía no tengo métricas de uso.</p>
+    <p class="plazo medio" data-roca>La web nueva arrancó en paralelo a la anterior, y la liga recoge opiniones de la afición para las siguientes entregas.</p>
     <p class="plazo medio" data-roca>Entré sin saber cómo se organiza una liga y salí leyendo clasificaciones.</p>
-    <p class="visita"><a class="boton" data-roca href="https://lvf.sport/" target="_blank" rel="noopener">Visitar lvf.sport<span class="sr"> (se abre en otra pestaña)</span></a></p>
+    <p class="visita"><a class="boton" data-roca href="https://lvf.sport/" target="_blank" rel="noopener">Visitar lvf.sport<span class="sr"> (se abre en otra pestaña)</span></a> <a class="boton" data-roca href="https://lvf.sport/online-il-nuovo-sito-di-lega-volley-femminile-nasce-lvf-sport/" target="_blank" rel="noopener">Leer el anuncio de la liga<span class="sr"> (se abre en otra pestaña)</span></a></p>
     <p class="fuente" data-roca>Pantallas del diseño en Figma, con partidos y datos de ejemplo. La clasificación y la última pantalla de la ficha son de la web publicada, el 26 de diciembre de 2026. Diseño y desarrollo: equipo de Elastic Heads.</p>
     <p class="sigue"><a class="boton" data-roca data-cierra href="#volley">Volver a los casos</a></p>
   </section>
@@ -1783,10 +1789,10 @@ var idioma='es', EN={
   "De una web que abría con noticias a una que gira en torno al partido.":"From a website that opened with news to one built around the match.",
   "La home de escritorio, con las jugadoras celebrando y el próximo partido, junto a la ficha de un partido en móvil.":"The desktop home page, with players celebrating and the next match, beside a match page on mobile.",
   "Junio – octubre de 2026":"June – October 2026",
-  "Senior product designer, lead de diseño":"Senior product designer, design lead",
+  "Senior product designer en Elastic Heads":"Senior product designer at Elastic Heads",
   "La liga italiana de voleibol femenino tenía muchísima información y costaba encontrarla. La home abría con noticias y no enseñaba ni el próximo partido ni el último resultado.":"Italy’s women’s volleyball league had a huge amount of information, and it was hard to find. The home page opened with news and showed neither the next match nor the latest result.",
   "Aprender cómo funciona una liga antes de ordenarla.":"Learning how a league works before putting it in order.",
-  "Miré cómo lo resuelven la NBA, la WNBA, la UEFA, Fox Sports o Volleyball World. Casi todas van de lo general a lo específico: primero un resumen y, si quieres más, la sección completa. Con eso propuse una estructura con menos secciones y los partidos por delante.":"I looked at how the NBA, the WNBA, UEFA, Fox Sports and Volleyball World handle it. Almost all of them go from the general to the specific: a summary first and, if you want more, the full section. From there I proposed a structure with fewer sections and matches up front.",
+  "Miré cómo lo resuelven la NBA, la WNBA, la UEFA, Fox Sports o Volleyball World. Casi todas van de lo general a lo específico: primero un resumen y, si quieres más, la sección completa. Con eso propusimos una estructura con menos secciones y los partidos por delante.":"I looked at how the NBA, the WNBA, UEFA, Fox Sports and Volleyball World handle it. Almost all of them go from the general to the specific: a summary first and, if you want more, the full section. From there we proposed a structure with fewer sections and matches up front.",
   "El calendario anterior en móvil: cada partido empieza por un número de referencia, la fecha y la hora.":"The previous mobile schedule: each match starts with a reference number, the date and the time.",
   "Antes: primero, el número de referencia":"Before: the reference number comes first",
   "El calendario propuesto en móvil: los dos equipos, el pabellón y los botones de detalle y entradas.":"The proposed mobile schedule: both teams, the venue and buttons for match details and tickets.",
@@ -1805,12 +1811,19 @@ var idioma='es', EN={
   "El partido sigue la misma idea: el marcador se queda siempre arriba y unas pestañas separan el resumen, la plantilla, las estadísticas, el punto a punto y las fotos.":"Matches follow the same idea: the score always stays at the top, and tabs separate the summary, the roster, the stats, the play-by-play and the photos.",
   "Cuatro pestañas de la ficha de partido en móvil, con el mismo marcador arriba: resumen, plantilla, punto a punto y fotos.":"Four tabs of the mobile match page, with the same score at the top: summary, roster, play-by-play and photos.",
   "Un partido, cuatro lecturas":"One match, four ways to read it",
-  "Dos personas al frente del diseño.":"Two people leading the way on design.",
-  "Lideré el diseño y lo ejecuté con una compañera junior, con la ayuda puntual de otros diseñadores del equipo. Partimos de Untitled UI y lo adaptamos a la liga, para dedicar el tiempo a lo que ningún kit trae hecho: tarjetas de partido, marcadores por sets y tablas de voleibol.":"I led the design and carried it out with a junior teammate, with occasional help from other designers on the team. We started from Untitled UI and adapted it to the league, so our time could go into what no kit gives you: match cards, set-by-set scores and volleyball tables.",
+  "Dos personas diseñando codo con codo.":"Two people designing side by side.",
+  "La lead llevaba la coordinación con el cliente. Yo guiaba la parte técnica en Figma, marcaba prioridades y producía las pantallas con una compañera junior. Ella llevaba a menudo la construcción, aunque también diseñábamos juntas, y su opinión contaba igual que la mía. Otros diseñadores ayudaron en momentos puntuales.":"The lead handled coordination with the client. I guided the technical side in Figma, set priorities and produced the screens with a junior teammate. She often took on the build, though we also designed together, and her opinion counted as much as mine. Other designers helped at specific moments.",
+  "Con las estadísticas, la liga quería enseñar muchísimos datos a la vez. Junto con el interlocutor técnico propusimos una visión general para todo el mundo y el detalle solo para quien lo pida. Hoy la página abre con los totales, y las tablas enseñan cinco filas hasta que pides más.":"With the stats, the league wanted to show a huge amount of data at once. Together with the technical contact, we proposed an overview for everyone and the detail only for those who ask for it. Today the page opens with the totals, and the tables show five rows until you ask for more.",
+  "Lo que se complicó":"What got complicated",
+  "Diseñar sin todos los datos.":"Designing without all the data.",
+  "El plan contaba con que diseño y desarrollo trabajaran casi en paralelo. A desarrollo le faltaban permisos de las API y contenidos que dependían de otros proveedores, y quedó muy poco margen para revisar la web ya construida. Ajustamos pantallas, como las fichas de jugadora y de club, a los datos que de verdad llegaban.":"The plan relied on design and development working almost in parallel. Development was missing API permissions and content that depended on other providers, which left very little room to review the website once built. We adjusted screens, such as the player and club pages, to the data that actually arrived.",
+  "La web nueva arrancó en paralelo a la anterior, y la liga recoge opiniones de la afición para las siguientes entregas.":"The new website started out alongside the old one, and the league is gathering fans’ opinions for the next releases.",
+  "Leer el anuncio de la liga":"Read the league’s announcement",
+  "Partimos de Untitled UI y lo adaptamos a la liga, para dedicar el tiempo a lo que ningún kit trae hecho: tarjetas de partido, marcadores por sets y tablas de voleibol.":"We started from Untitled UI and adapted it to the league, so our time could go into what no kit gives you: match cards, set-by-set scores and volleyball tables.",
   "La ficha de partido en tres momentos: wireframe en gris, diseño en Figma y web publicada en escritorio.":"The match page at three points: grey wireframe, Figma design and the published desktop website.",
   "La ficha de partido: wireframe, Figma y web publicada":"The match page: wireframe, Figma and published website",
   "Investigación y arquitectura":"Research and architecture",
-  "Benchmark de ligas, patrones y una estructura nueva, que presenté al cliente.":"A benchmark of leagues, patterns and a new structure, which I presented to the client.",
+  "Benchmark de ligas, patrones y una estructura nueva, que presentamos al cliente.":"A benchmark of leagues, patterns and a new structure, which we presented to the client.",
   "Diseño completo":"End-to-end design",
   "Dirección visual, wireframes y pantallas en móvil y escritorio.":"Visual direction, wireframes and screens for mobile and desktop.",
   "Cierre":"Final stretch",

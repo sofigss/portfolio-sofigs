@@ -3,12 +3,12 @@
 Cliente: Lega Volley Femminile
 Fecha: Junio – octubre de 2026 (en producción desde el 1 de diciembre de 2026)
 Categoría: Deporte
-Mi rol: Senior Product Designer en Elastic Heads, lead de diseño
+Mi rol: Senior Product Designer en Elastic Heads
 Entregables: Benchmark, arquitectura de información, wireframes, dirección visual, adaptación del sistema de diseño, pantallas para móvil y escritorio
 
 <aside>
 
-**La liga italiana de voleibol femenino necesitaba una web a la altura de su competición. Lideré el diseño y lo ejecuté junto a una compañera junior, desde el primer benchmark hasta la revisión previa al lanzamiento.**
+**La liga italiana de voleibol femenino necesitaba una web a la altura de su competición. Guié el trabajo en Figma y diseñé la web junto a una compañera junior, desde el primer benchmark hasta la revisión previa al lanzamiento.**
 
 </aside>
 
@@ -38,7 +38,7 @@ Empezamos por mirar cómo lo resuelven otros: la NBA y la WNBA, la UEFA, Fox Spo
 
 Casi todas ponen un marcador arriba, enseñan el calendario por semanas y van **de lo general a lo específico**: primero un resumen y, si quieres más, la sección completa. No hacía falta inventar un patrón nuevo para algo que la gente ya sabe usar.
 
-El 9 de julio presenté al cliente la propuesta de arquitectura, con menos secciones y los partidos por delante. También planteé qué debía pasar cuando no hay competición. En pretemporada, un marcador vacío estorba, así que ese espacio podía volverse más editorial.
+El 9 de julio presentamos al cliente la propuesta de arquitectura, con menos secciones y los partidos por delante. También planteamos qué debía pasar cuando no hay competición. En pretemporada, un marcador vacío estorba, así que ese espacio podía volverse más editorial.
 
 ### Tres caminos para la misma pantalla
 
@@ -70,6 +70,12 @@ El partido sigue la misma idea. El marcador, los sets y el lugar se quedan siemp
 
 En el punto a punto, cada acción se coloca en el lado del equipo que la gana y lleva una etiqueta corta: ACE, ATK, BLK. Se puede seguir un set entero en vertical, con el pulgar.
 
+### Las estadísticas: primero lo general
+
+La liga quería enseñar muchísimos datos a la vez. Junto con el interlocutor técnico del proyecto, propusimos otra cosa: **una visión general para todo el mundo y el detalle solo para quien lo pida**.
+
+Hoy la página abre con los totales de la competición. Las tablas de equipos y jugadoras enseñan cinco filas, y un botón carga las demás.
+
 ### Del wireframe a producción
 
 Diseñamos primero para móvil. Los wireframes fijaron el orden de la información antes de hablar de color, y ese orden se mantiene en la web publicada.
@@ -80,9 +86,17 @@ Diseñamos primero para móvil. Los wireframes fijaron el orden de la informaci�
 
 Para el sistema de diseño partimos de Untitled UI y lo adaptamos a la liga, en vez de dibujar cada botón desde cero. El tiempo se fue a lo que ningún kit trae hecho: tarjetas de partido, marcadores por sets y tablas de voleibol.
 
+## Lo que se complicó: diseñar sin todos los datos
+
+El plan contaba con que diseño y desarrollo trabajaran casi en paralelo. El diseño avanzó a su ritmo, pero a desarrollo le faltaban permisos de las API y contenidos que dependían de otros proveedores. Eso dejó muy poco margen para que el cliente y nosotros revisáramos la web ya construida.
+
+Ajustamos pantallas, como las fichas de jugadora y de club, a los datos que de verdad llegaban.
+
 ## Mi rol
 
-Fui la lead de diseño en la parte de ejecución. Lo hicimos entre una compañera junior y yo, con la ayuda puntual de otros diseñadores del equipo en algunas pantallas, como la home.
+Fui la senior product designer del proyecto. La lead llevaba la coordinación con el cliente, y yo guiaba la parte técnica en Figma y producía las pantallas mano a mano con una compañera junior. Otros diseñadores ayudaron en momentos puntuales, por ejemplo en la home.
+
+Yo marcaba prioridades y daba feedback. Ella llevaba a menudo la construcción, aunque también diseñábamos juntas, y su opinión contaba igual que la mía.
 
 1. **Investigación y arquitectura.** Benchmark de ligas, patrones y propuesta de estructura, presentada al cliente.
 2. **Dirección visual.** De la exploración de los tres caminos a la dirección que llegó a producción.
@@ -92,6 +106,8 @@ Fui la lead de diseño en la parte de ejecución. Lo hicimos entre una compañer
 ## Resultados
 
 **La web está en producción desde el 1 de diciembre de 2026, con la temporada en marcha.** Los comentarios que nos llegan de la liga son buenos.
+
+La web nueva arrancó en paralelo a la anterior, y la liga recoge opiniones de la afición para las siguientes entregas. Lo cuenta en [su anuncio del lanzamiento](https://lvf.sport/online-il-nuovo-sito-di-lega-volley-femminile-nasce-lvf-sport/).
 
 Todavía no tengo métricas de uso. Lleva menos de un mes publicada, y prefiero esperar a tener datos antes que adornar el caso.
 
