@@ -240,9 +240,6 @@ html:not([lang=en]) .solo-en,html[lang=en] .solo-es{display:none!important}
 .contacto h2{grid-column:5/13}
 .contacto .correo{grid-column:5/13;margin-top:5svh}
 .suelto{text-decoration-thickness:1px;text-underline-offset:.25em}
-/* La frase que cierra la web: de lado a lado, lo más grande de la página */
-.cierre{grid-column:1/13;padding:0;font-size:clamp(2.2rem,5.6vw,6.6rem);line-height:1.1;letter-spacing:-.025em;text-wrap:balance}
-.cierre span{display:block}
 .contacto footer{font-size:var(--t-pequeno);align-items:center}
 .contacto footer p{grid-column:1/5}
 .contacto footer .enlace{grid-column:9/13;justify-self:start}
@@ -267,8 +264,8 @@ html:not([lang=en]) .solo-en,html[lang=en] .solo-es{display:none!important}
 .visor .enlace{padding-block:10px;background-position:0 calc(100% - 9px)}
 
 /* ---------- 9. PÁGINA DE CASO ---------- */
-.js :is(#sha-home,#sha-boutique,#itx-chat,#design-system,#galeria){display:none}
-.js[data-vista=caso] #sha-home,.js[data-vista=boutique] #sha-boutique,.js[data-vista=chat] #itx-chat,.js[data-vista=ds] #design-system,.js[data-vista=galeria] #galeria{display:block}
+.js :is(#sha-home,#sha-boutique,#itx-mynow,#itx-chat,#design-system,#galeria){display:none}
+.js[data-vista=caso] #sha-home,.js[data-vista=boutique] #sha-boutique,.js[data-vista=mynow] #itx-mynow,.js[data-vista=chat] #itx-chat,.js[data-vista=ds] #design-system,.js[data-vista=galeria] #galeria{display:block}
 .js:not([data-vista=inicio]) #inicio{display:none}
 .pagina{transition:opacity .4s}
 .viajando .pagina{opacity:0;pointer-events:none}
@@ -344,6 +341,11 @@ html:not([lang=en]) .solo-en,html[lang=en] .solo-es{display:none!important}
 .sigue{grid-column:1/13;display:grid;grid-template-columns:subgrid;margin-top:20svh}
 .sigue .boton:first-child{grid-column:1/5;justify-self:start}
 .sigue .boton:last-child{grid-column:5/13;justify-self:start}
+
+/* ---------- ITX MYNOW ---------- */
+#itx-mynow .carta{aspect-ratio:16/9!important;max-height:none!important}   /* la pantalla, entera */
+#mynow .marco{background:#fff}   /* el mismo blanco de la pantalla: así cabe entera en la tarjeta */
+#mynow .carta img{object-fit:contain}
 
 /* ---------- ITX CHAT ---------- */
 .tres{margin-top:13svh}
@@ -430,8 +432,6 @@ html:not([lang=en]) .solo-en,html[lang=en] .solo-es{display:none!important}
   .dibujos .piezas li{grid-column:span 6!important}
   .contacto h2{margin-top:6svh}
   .contacto .correo{margin-top:1.6em;font-size:min(var(--t-medio),4.4vw)}
-  .cierre{font-size:9.8vw}
-  .cierre span+span{margin-top:.35em}
   .contacto footer p{margin-bottom:8px}
   .contacto footer a.enlace{grid-column:1/7!important}
   .contacto footer button.enlace{grid-column:7/13!important}
@@ -570,14 +570,14 @@ html:not([lang=en]) .solo-en,html[lang=en] .solo-es{display:none!important}
     </article>
 
     <article class="capa sedimento caso" id="mynow">
-      <h3 class="grande" data-roca>ITX MyNow</h3>
+      <h3 class="grande" data-roca><a href="#itx-mynow" data-abre tabindex="-1">ITX MyNow</a></h3>
       <p class="quien" data-roca><span>Inditex</span> <span>2023 – 2024</span></p>
-      <figure class="carta abre-der"><div class="marco"><img src="imagenes/mynow.jpg" alt=""></div><figcaption>Imagen provisional</figcaption></figure>
+      <figure class="carta abre-der"><a class="marco" href="#itx-mynow" data-abre tabindex="-1" aria-hidden="true"><img src="imagenes/mynow/portada.jpg" alt=""></a></figure>
       <div class="que" data-roca>
         <p>Un asistente que reúne tareas e incidencias dentro del software interno de Inditex.</p>
         <ul class="etiquetas" aria-label="Tipo de proyecto"><li>Herramienta interna</li><li>Gestión de tareas</li></ul>
       </div>
-      <p class="estado" data-roca>Disponible más adelante</p>
+      <p class="estado" data-roca><a class="boton" href="#itx-mynow" data-abre>Ver el caso ITX MyNow</a></p>
     </article>
 
     <article class="capa oxido caso" id="chat">
@@ -646,10 +646,9 @@ html:not([lang=en]) .solo-en,html[lang=en] .solo-es{display:none!important}
   <section class="capa roca contacto" id="contacto" aria-labelledby="t-contacto">
     <div class="sub">
       <p class="seccion" data-roca aria-hidden="true">Contacto</p>
-      <h2 class="grande" id="t-contacto" data-roca>¿Hablamos?</h2>
+      <h2 class="enorme" id="t-contacto" data-roca>¿Hablamos?</h2>
       <p class="correo medio" data-roca><a class="boton" href="mailto:deusdeceptordesign@gmail.com">deusdeceptordesign@gmail.com</a></p>
     </div>
-    <p class="cierre enorme"><span data-roca>Buenos productos para las personas.</span> <span data-roca>Buena huella en los equipos.</span></p>
     <footer class="sub">
       <p data-roca>Has tocado fondo. En el buen sentido.</p>
       <a class="enlace" data-roca href="#arriba">Volver arriba</a><button class="calma enlace" data-roca id="calma" type="button" aria-pressed="false">Parar el fondo</button>
@@ -758,6 +757,83 @@ html:not([lang=en]) .solo-en,html[lang=en] .solo-es{display:none!important}
     <p class="visita"><a class="boton" data-roca href="https://shaboutique.com/" target="_blank" rel="noopener">Visitar la tienda<span class="sr"> (se abre en otra pestaña)</span></a></p>
     <p class="fuente" data-roca>Trabajo del equipo de Elastic Heads, con Esmartia en el desarrollo.</p>
     <p class="sigue"><a class="boton" data-roca data-cierra href="#boutique">Volver a los casos</a><a class="boton" data-roca data-abre href="#sha-home">Siguiente caso: SHA Home</a></p>
+  </section>
+</article>
+
+<!-- ITX MyNow. Resume docs/casos/itx-mynow.md, con lo que contó Sofigs. Si cambia un dato allí, cámbialo también aquí.
+     Usa los mismos fondos que ITX Chat: los dos casos de Inditex comparten paisaje. -->
+<article id="itx-mynow" class="pagina lectura" aria-labelledby="t-mynow">
+  <section class="capa lago apertura">
+    <h1 class="enorme" id="t-mynow" tabindex="-1" data-roca>ITX MyNow</h1>
+    <p class="resumen" data-roca>De un dashboard a un asistente que sabe cuándo interrumpirte.</p>
+    <figure class="carta"><div class="marco"><img src="imagenes/mynow/portada.jpg" alt="Pantalla de bienvenida de MyNow: una cinta azul, la frase Hola, ¿en qué puedo ayudarte? y un resumen de alertas, tareas y recomendaciones."></div></figure>
+    <dl class="datos">
+      <div data-roca><dt>Cliente</dt><dd>Inditex</dd></div>
+      <div data-roca><dt>Fechas</dt><dd>Septiembre de 2023 – febrero de 2024</dd></div>
+      <div data-roca><dt>Mi papel</dt><dd>Product designer, a cargo de la conceptualización</dd></div>
+    </dl>
+    <h2 class="medio" data-roca>Problema</h2>
+    <p class="cuerpo medio" data-roca>En cada herramienta interna de Inditex pasan cosas de las que alguien tiene que enterarse. MyNow iba a reunirlas en un dashboard. Pero al analizar las notificaciones de cada equipo, todo era prioritario. Y si todo es urgente, nada lo es.</p>
+  </section>
+  <section class="capa marea conceptos">
+    <h2 class="medio" data-roca>Conceptualización</h2>
+    <p class="cuerpo titulo grande" data-roca>Cuatro formas de entender MyNow.</p>
+    <p class="explica" data-roca>Antes de diseñar pantallas definitivas planteé cuatro conceptos, del más sencillo al más ambicioso, y apunté qué ganaba y qué perdía con cada uno. Mi jefe me ayudó a empezar a plantearlos.</p>
+    <div class="par sub">
+      <figure class="foto"><img src="imagenes/mynow/concepto-1.jpg" loading="lazy" width="1200" height="675" alt="Un dashboard con cifras del día, un buscador y prendas con incidencias."><figcaption data-roca>1. Dashboard con buscador. Todo en un sitio, pero hay que ir a buscarlo</figcaption></figure>
+      <figure class="foto"><img src="imagenes/mynow/concepto-2.jpg" loading="lazy" width="1200" height="675" alt="Una pantalla casi vacía con una pregunta larga escrita en el buscador."><figcaption data-roca>2. Notificaciones y buscador, por separado. Muy simple, sin ayuda en contexto</figcaption></figure>
+    </div>
+    <div class="par sub">
+      <figure class="foto"><img src="imagenes/mynow/concepto-3.jpg" loading="lazy" width="1200" height="675" alt="Una ventana sobre la herramienta, con un buscador arriba y una lista de notificaciones debajo."><figcaption data-roca>3. Ventana con alertas y buscador. Lo centraliza todo, y cuesta más construirla</figcaption></figure>
+      <figure class="foto"><img src="imagenes/mynow/concepto-4.jpg" loading="lazy" width="1200" height="675" alt="La herramienta de trabajo con un aviso negro del asistente en la esquina superior derecha."><figcaption data-roca>4. Asistente que te avisa mientras trabajas. Necesita aprender del uso</figcaption></figure>
+    </div>
+    <p class="explica" data-roca>En el primero tenías que entrar en MyNow. En el cuarto, MyNow te encontraba a ti. Más útil y también más peligroso: un asistente que interrumpe mal molesta más que un dashboard que nadie abre.</p>
+  </section>
+  <section class="capa estero interrumpir">
+    <h2 class="medio" data-roca>Decisión clave</h2>
+    <p class="cuerpo titulo grande" data-roca>Decidir qué merece interrumpirte.</p>
+    <p class="explica" data-roca>Hice una matriz que cruza el tipo de notificación con su prioridad. Lo más útil fue ver que la prioridad cambia con el tiempo: un mismo problema sube de nivel a medida que se acerca.</p>
+    <ul class="reparto sub" data-roca>
+      <li class="titulos" aria-hidden="true"><span>Baja</span><span>Media</span><span>Alta</span></li>
+      <li><span><i class="sr">Baja: </i>No interrumpe. Está ahí si preguntas o si llegas a ese contexto.</span><span><i class="sr">Media: </i>Solo aparece si estás en el lugar al que afecta, y se oculta a los pocos segundos.</span><span><i class="sr">Alta: </i>Aparece en cuanto entra y se queda. Si no la atiendes, te lo recuerda.</span></li>
+      <li><span><i class="sr">Baja: </i>El proveedor lleva dos días de retraso en confirmar una fecha.</span><span><i class="sr">Media: </i>Sigue sin confirmar: la planificación está en riesgo.</span><span><i class="sr">Alta: </i>La planificación se ha retrasado un día.</span></li>
+      <li><span><i class="sr">Baja: </i>El presupuesto se desvía un 2 %.</span><span><i class="sr">Media: </i>Un ajuste puede afectarle de forma sustancial.</span><span><i class="sr">Alta: </i>El presupuesto se desvía un 24 %.</span></li>
+    </ul>
+  </section>
+  <section class="capa junco version">
+    <h2 class="medio" data-roca>Primera versión</h2>
+    <p class="cuerpo titulo grande" data-roca>Sencilla a propósito.</p>
+    <p class="explica" data-roca>La decidimos en equipo, con la ayuda de la product owner: algo fácil de implementar y de probar. El asistente vive en la cabecera de la herramienta y, al abrirlo, reúne la búsqueda y las tareas. Los niveles de aviso quedaron para después.</p>
+    <figure class="foto trozo larga"><div class="pase"><img src="imagenes/mynow/primera-version.jpg" loading="lazy" width="2000" height="1125" alt="La primera versión de MyNow: arriba, un campo para preguntar; debajo, tres columnas con tareas."></div><figcaption data-roca>Ver una tarea, ir a donde se resuelve y marcarla como hecha</figcaption></figure>
+    <p class="explica" data-roca>El buscador tenía que entender una frase sin exigirla. En diseño sí hacían búsquedas compuestas, pero en producto terminado bastaba con un término y un dato: una camisa, un pedido, un proveedor.</p>
+    <figure class="foto trozo larga"><div class="pase"><img src="imagenes/mynow/busqueda.jpg" loading="lazy" width="2000" height="1125" alt="Resultados de la búsqueda «dame los pantalones que están en proceso»: seis pantalones y varios enlaces."></div><figcaption data-roca>«Dame los pantalones que están en proceso»: primero las prendas, después los enlaces</figcaption></figure>
+  </section>
+  <section class="capa laguna revision">
+    <h2 class="medio" data-roca>Revisión</h2>
+    <p class="cuerpo titulo grande" data-roca>Le faltaba efecto wow.</p>
+    <p class="explica" data-roca>Un alto cargo de Inditex revisó la propuesta. De ahí salió una pregunta mejor: qué necesita la persona en cada momento.</p>
+    <ul class="perfiles sub">
+      <li data-roca><h3 class="medio">No parecía un buscador</h3><p>El texto de ayuda no daba a entender que ahí se podía escribir.</p></li>
+      <li data-roca><h3 class="medio">Faltaba el día tranquilo</h3><p>Sin tareas ni avisos, la pantalla se quedaba casi vacía.</p></li>
+      <li data-roca><h3 class="medio">No tenía fuerza</h3><p>Letra pequeña, mucho blanco y elementos que parecían colgando.</p></li>
+    </ul>
+    <div class="par sub">
+      <figure class="foto"><img src="imagenes/mynow/avisos-1.jpg" loading="lazy" width="1200" height="675" alt="Exploración con las notificaciones en vertical: un jersey azul y el aviso de que no está disponible."><figcaption data-roca>Las notificaciones, en vertical</figcaption></figure>
+      <figure class="foto"><img src="imagenes/mynow/avisos-2.jpg" loading="lazy" width="1200" height="675" alt="Exploración con las notificaciones en una fila de tarjetas con fotos de prendas."><figcaption data-roca>Las mismas, en tarjetas</figcaption></figure>
+    </div>
+    <div class="tres sub">
+      <figure class="foto"><img src="imagenes/mynow/avatar-1.jpg" loading="lazy" width="1000" height="563" alt="Una luz azul difuminada junto al buscador."><figcaption data-roca>Una luz acompaña mientras escribes</figcaption></figure>
+      <figure class="foto"><img src="imagenes/mynow/avatar-2.jpg" loading="lazy" width="1000" height="563" alt="La luz se ha convertido en una cinta azul durante la búsqueda."><figcaption data-roca>Se convierte en cinta al buscar</figcaption></figure>
+      <figure class="foto"><img src="imagenes/mynow/avatar-3.jpg" loading="lazy" width="1000" height="563" alt="Los resultados: una fila de prendas y varios enlaces."><figcaption data-roca>Y se aparta para dejar sitio a la respuesta</figcaption></figure>
+    </div>
+  </section>
+  <section class="capa bruma fin">
+    <h2 class="medio" data-roca>Dónde quedó</h2>
+    <p class="cuerpo titulo enorme" data-roca>Querían el color azul y un «avatar» de IA.</p>
+    <p class="plazo medio" data-roca>Me fui del proyecto sin saber del todo qué conceptualización ganaba. La primera versión siguió adelante, pero no tengo datos de uso.</p>
+    <p class="plazo medio" data-roca>Me llevo haber aprendido a conceptualizar: ponerme en la piel de usuarios con necesidades muy distintas y revisar muchas referencias. Hoy me dejaría fluir mucho más en la experimentación visual.</p>
+    <p class="fuente" data-roca>Pantallas del diseño en Figma, con datos de maqueta. Conceptualización: Sofi. Exploración visual: Sofi, con una propuesta de un diseñador senior del equipo. Proyecto realizado desde Redbility.</p>
+    <p class="sigue"><a class="boton" data-roca data-cierra href="#mynow">Volver a los casos</a><a class="boton" data-roca data-abre href="#itx-chat">Siguiente caso: ITX Chat</a></p>
   </section>
 </article>
 
@@ -926,7 +1002,7 @@ html:not([lang=en]) .solo-en,html[lang=en] .solo-es{display:none!important}
     <figure class="foto trozo"><img src="imagenes/ds/landings.jpg" loading="lazy" width="2000" height="1750" alt="Cinco páginas de SHA en gris, con las piezas que comparten destacadas a color: cabecera, preguntas frecuentes, equipo médico y pie."><figcaption data-roca>Cinco páginas, las mismas piezas</figcaption></figure>
     <p class="visita"><a class="boton" data-roca href="https://shawellness.com/en/styleguide/" target="_blank" rel="noopener">Ver la guía online<span class="sr"> (se abre en otra pestaña)</span></a></p>
     <p class="fuente" data-roca>Diseño y gobierno del sistema: Sofi. Desarrollo: Raúl Fernández. Proyecto realizado en Elastic Heads.</p>
-    <p class="sigue"><a class="boton" data-roca data-cierra href="#sha-ds">Volver a los casos</a><a class="boton" data-roca data-abre href="#itx-chat">Siguiente caso: ITX Chat</a></p>
+    <p class="sigue"><a class="boton" data-roca data-cierra href="#sha-ds">Volver a los casos</a><a class="boton" data-roca data-abre href="#itx-mynow">Siguiente caso: ITX MyNow</a></p>
   </section>
 </article>
 
@@ -1228,8 +1304,8 @@ var bordes=ORDEN.map(function(){return 0}), rocas=[], raton={x:0,y:0,px:0,py:0,h
 var prefiere=matchMedia('(prefers-reduced-motion:reduce)'), calma=prefiere.matches;
 var barra=$('#barra'), inicio=$('#inicio'), caso=$('#sha-home');
 // Las tres páginas y las capas del fondo que usa cada una
-var VISTAS={inicio:{el:inicio},caso:{el:caso,titulo:'#t-caso',vuelve:'#sha',nombre:'SHA Home, caso de Sofigs'},boutique:{el:$('#sha-boutique'),titulo:'#t-boutique',vuelve:'#boutique',nombre:'SHA Boutique, caso de Sofigs'},chat:{el:$('#itx-chat'),titulo:'#t-chat',vuelve:'#chat',nombre:'ITX Chat, caso de Sofigs'},ds:{el:$('#design-system'),titulo:'#t-ds',vuelve:'#sha-ds',nombre:'SHA Design System, caso de Sofigs'},galeria:{el:$('#galeria'),titulo:'#t-galeria',vuelve:'#ilustracion',nombre:'Ilustración, Sofigs'}};
-var HASH={'#sha-home':'caso','#sha-boutique':'boutique','#itx-chat':'chat','#design-system':'ds','#galeria':'galeria'};
+var VISTAS={inicio:{el:inicio},caso:{el:caso,titulo:'#t-caso',vuelve:'#sha',nombre:'SHA Home, caso de Sofigs'},boutique:{el:$('#sha-boutique'),titulo:'#t-boutique',vuelve:'#boutique',nombre:'SHA Boutique, caso de Sofigs'},mynow:{el:$('#itx-mynow'),titulo:'#t-mynow',vuelve:'#mynow',nombre:'ITX MyNow, caso de Sofigs'},chat:{el:$('#itx-chat'),titulo:'#t-chat',vuelve:'#chat',nombre:'ITX Chat, caso de Sofigs'},ds:{el:$('#design-system'),titulo:'#t-ds',vuelve:'#sha-ds',nombre:'SHA Design System, caso de Sofigs'},galeria:{el:$('#galeria'),titulo:'#t-galeria',vuelve:'#ilustracion',nombre:'Ilustración, Sofigs'}};
+var HASH={'#sha-home':'caso','#sha-boutique':'boutique','#itx-mynow':'mynow','#itx-chat':'chat','#design-system':'ds','#galeria':'galeria'};
 Object.keys(VISTAS).forEach(function(n){VISTAS[n].capas=$$('.capa',VISTAS[n].el);VISTAS[n].base=ORDEN.indexOf(claseCapa(VISTAS[n].capas[0]))});
 function limita(v,a,b){return Math.max(a,Math.min(b,v))}
 function claseCapa(el){return ORDEN.filter(function(n){return el.classList.contains(n)})[0]}
@@ -1438,8 +1514,6 @@ var idioma='es', EN={
   "Sobre mí":"About",
   "Ilustración":"Illustration",
   "Contacto":"Contact",
-  "Buenos productos para las personas.":"Good products for people.",
-  "Buena huella en los equipos.":"A good mark on teams.",
   "Te acompaño para que tus ideas despeguen, y aprendo contigo por el camino.":"I’m by your side to help your ideas take off, and I learn with you along the way.",
   "Uno a las personas, pongo orden entre las ideas y explico el porqué de cada decisión. Parto de buenas prácticas y referencias, y pregunto antes de dar nada por hecho.":"I bring people together, put ideas in order and explain the why behind every decision. I start from good practice and references, and ask before taking anything for granted.",
   "Mira lo que ya ha despegado":"See what has already taken off",
@@ -1454,7 +1528,6 @@ var idioma='es', EN={
   "Reservas online":"Online booking",
   "Ver el caso SHA Home":"View SHA Home",
   "Fecha pendiente":"Date to be confirmed",
-  "Imagen provisional":"Placeholder image",
   "Ver el caso ITX Chat":"View ITX Chat",
   "Octubre de 2023 – febrero de 2024":"October 2023 – February 2024",
   "Product designer, la única del equipo":"Product designer, the only one on the team",
@@ -1489,6 +1562,75 @@ var idioma='es', EN={
   "La conversación, tal como llega":"The conversation as it arrives",
   "La misma conversación en español. Debajo, un campo traduce la respuesta al alemán.":"The same conversation in Spanish. Below it, a field translates the reply into German.",
   "Con la traducción activada. Es una propuesta en Figma, no una función entregada":"With translation turned on. This is a proposal in Figma, not a shipped feature",
+  "Baja":"Low",
+  "Baja:":"Low:",
+  "Media":"Medium",
+  "Media:":"Medium:",
+  "Alta":"High",
+  "Alta:":"High:",
+  "Pantalla de bienvenida de MyNow: una cinta azul, la frase Hola, ¿en qué puedo ayudarte? y un resumen de alertas, tareas y recomendaciones.":"MyNow’s welcome screen: a blue ribbon, the greeting Hola, ¿en qué puedo ayudarte? (Hi, how can I help you?) and a summary of alerts, tasks and recommendations.",
+  "De un dashboard a un asistente que sabe cuándo interrumpirte.":"From a dashboard to an assistant that knows when to interrupt you.",
+  "Septiembre de 2023 – febrero de 2024":"September 2023 – February 2024",
+  "Product designer, a cargo de la conceptualización":"Product designer, in charge of the concept work",
+  "En cada herramienta interna de Inditex pasan cosas de las que alguien tiene que enterarse. MyNow iba a reunirlas en un dashboard. Pero al analizar las notificaciones de cada equipo, todo era prioritario. Y si todo es urgente, nada lo es.":"Things happen in every Inditex internal tool that someone needs to know about. MyNow was going to gather them in a dashboard. But when I analysed each team’s notifications, everything was a priority. And if everything is urgent, nothing is.",
+  "Cuatro formas de entender MyNow.":"Four ways to understand MyNow.",
+  "Antes de diseñar pantallas definitivas planteé cuatro conceptos, del más sencillo al más ambicioso, y apunté qué ganaba y qué perdía con cada uno. Mi jefe me ayudó a empezar a plantearlos.":"Before designing final screens I proposed four concepts, from the simplest to the most ambitious, and noted what each one gained and lost. My manager helped me get them started.",
+  "Un dashboard con cifras del día, un buscador y prendas con incidencias.":"A dashboard with the day’s figures, a search box and garments with issues.",
+  "1. Dashboard con buscador. Todo en un sitio, pero hay que ir a buscarlo":"1. Dashboard with search. Everything in one place, but you have to go and look for it",
+  "Una pantalla casi vacía con una pregunta larga escrita en el buscador.":"An almost empty screen with a long question typed into the search box.",
+  "2. Notificaciones y buscador, por separado. Muy simple, sin ayuda en contexto":"2. Notifications and search, kept apart. Very simple, with no help in context",
+  "Una ventana sobre la herramienta, con un buscador arriba y una lista de notificaciones debajo.":"A window on top of the tool, with a search box above and a list of notifications below.",
+  "3. Ventana con alertas y buscador. Lo centraliza todo, y cuesta más construirla":"3. Window with alerts and search. It centralises everything, and takes more to build",
+  "La herramienta de trabajo con un aviso negro del asistente en la esquina superior derecha.":"The work tool with a black notice from the assistant in the top right corner.",
+  "4. Asistente que te avisa mientras trabajas. Necesita aprender del uso":"4. Assistant that alerts you while you work. It needs to learn from use",
+  "En el primero tenías que entrar en MyNow. En el cuarto, MyNow te encontraba a ti. Más útil y también más peligroso: un asistente que interrumpe mal molesta más que un dashboard que nadie abre.":"In the first one you had to go into MyNow. In the fourth, MyNow found you. More useful, and more dangerous too: an assistant that interrupts badly is more annoying than a dashboard nobody opens.",
+  "Decidir qué merece interrumpirte.":"Deciding what is worth interrupting you for.",
+  "Hice una matriz que cruza el tipo de notificación con su prioridad. Lo más útil fue ver que la prioridad cambia con el tiempo: un mismo problema sube de nivel a medida que se acerca.":"I made a matrix that crosses the type of notification with its priority. The most useful part was seeing that priority changes over time: the same problem moves up a level as it gets closer.",
+  "No interrumpe. Está ahí si preguntas o si llegas a ese contexto.":"It doesn’t interrupt. It is there if you ask or reach that context.",
+  "Solo aparece si estás en el lugar al que afecta, y se oculta a los pocos segundos.":"It only appears if you are in the place it affects, and hides after a few seconds.",
+  "Aparece en cuanto entra y se queda. Si no la atiendes, te lo recuerda.":"It appears as soon as it comes in, and stays. If you don’t deal with it, it reminds you.",
+  "El proveedor lleva dos días de retraso en confirmar una fecha.":"The supplier is two days late in confirming a date.",
+  "Sigue sin confirmar: la planificación está en riesgo.":"Still not confirmed: the schedule is at risk.",
+  "La planificación se ha retrasado un día.":"The schedule has slipped by a day.",
+  "El presupuesto se desvía un 2 %.":"The budget is off by 2%.",
+  "Un ajuste puede afectarle de forma sustancial.":"An adjustment could affect it substantially.",
+  "El presupuesto se desvía un 24 %.":"The budget is off by 24%.",
+  "Primera versión":"First version",
+  "Sencilla a propósito.":"Simple on purpose.",
+  "La decidimos en equipo, con la ayuda de la product owner: algo fácil de implementar y de probar. El asistente vive en la cabecera de la herramienta y, al abrirlo, reúne la búsqueda y las tareas. Los niveles de aviso quedaron para después.":"We decided on it as a team, with the product owner’s help: something easy to build and to test. The assistant lives in the tool’s header and, when you open it, brings search and tasks together. The alert levels were left for later.",
+  "La primera versión de MyNow: arriba, un campo para preguntar; debajo, tres columnas con tareas.":"The first version of MyNow: a field to ask questions at the top; below it, three columns of tasks.",
+  "Ver una tarea, ir a donde se resuelve y marcarla como hecha":"See a task, go to where it gets solved and mark it as done",
+  "El buscador tenía que entender una frase sin exigirla. En diseño sí hacían búsquedas compuestas, pero en producto terminado bastaba con un término y un dato: una camisa, un pedido, un proveedor.":"Search had to understand a full sentence without requiring one. Design teams did run compound searches, but for finished product a term and one detail were enough: a shirt, an order, a supplier.",
+  "Resultados de la búsqueda «dame los pantalones que están en proceso»: seis pantalones y varios enlaces.":"Results for the search “show me the trousers in progress”: six pairs of trousers and several links.",
+  "«Dame los pantalones que están en proceso»: primero las prendas, después los enlaces":"“Show me the trousers in progress”: garments first, then links",
+  "Revisión":"Review",
+  "Le faltaba efecto wow.":"It lacked a wow effect.",
+  "Un alto cargo de Inditex revisó la propuesta. De ahí salió una pregunta mejor: qué necesita la persona en cada momento.":"A senior Inditex executive reviewed the proposal. A better question came out of it: what does the person need at each moment?",
+  "No parecía un buscador":"It didn’t look like search",
+  "El texto de ayuda no daba a entender que ahí se podía escribir.":"The help text didn’t suggest that you could type there.",
+  "Faltaba el día tranquilo":"The quiet day was missing",
+  "Sin tareas ni avisos, la pantalla se quedaba casi vacía.":"With no tasks or alerts, the screen was almost empty.",
+  "No tenía fuerza":"It had no impact",
+  "Letra pequeña, mucho blanco y elementos que parecían colgando.":"Small type, a lot of white and elements that seemed to be left hanging.",
+  "Exploración con las notificaciones en vertical: un jersey azul y el aviso de que no está disponible.":"Exploration with notifications stacked vertically: a blue jumper and a notice that it is unavailable.",
+  "Las notificaciones, en vertical":"Notifications, stacked",
+  "Exploración con las notificaciones en una fila de tarjetas con fotos de prendas.":"Exploration with notifications in a row of cards with photos of garments.",
+  "Las mismas, en tarjetas":"The same ones, as cards",
+  "Una luz azul difuminada junto al buscador.":"A soft blue light beside the search box.",
+  "Una luz acompaña mientras escribes":"A light stays with you as you type",
+  "La luz se ha convertido en una cinta azul durante la búsqueda.":"The light has turned into a blue ribbon during the search.",
+  "Se convierte en cinta al buscar":"It turns into a ribbon while searching",
+  "Los resultados: una fila de prendas y varios enlaces.":"The results: a row of garments and several links.",
+  "Y se aparta para dejar sitio a la respuesta":"And moves aside to make room for the answer",
+  "Dónde quedó":"Where it ended up",
+  "Querían el color azul y un «avatar» de IA.":"They wanted the colour blue and an AI “avatar”.",
+  "Me fui del proyecto sin saber del todo qué conceptualización ganaba. La primera versión siguió adelante, pero no tengo datos de uso.":"I left the project without fully knowing which concept was winning. The first version went ahead, but I have no usage data.",
+  "Me llevo haber aprendido a conceptualizar: ponerme en la piel de usuarios con necesidades muy distintas y revisar muchas referencias. Hoy me dejaría fluir mucho más en la experimentación visual.":"I learned how to develop a concept: putting myself in the shoes of users with very different needs and looking at a lot of references. Today I would let myself flow much more in the visual experimentation.",
+  "Pantallas del diseño en Figma, con datos de maqueta. Conceptualización: Sofi. Exploración visual: Sofi, con una propuesta de un diseñador senior del equipo. Proyecto realizado desde Redbility.":"Screens from the Figma design, with mock data. Concept: Sofi. Visual exploration: Sofi, with one proposal by a senior designer on the team. Project carried out at Redbility.",
+  "Conceptualización":"Concepts",
+  "Ver el caso ITX MyNow":"View ITX MyNow",
+  "Siguiente caso: ITX MyNow":"Next: ITX MyNow",
+  "ITX MyNow, caso de Sofigs":"ITX MyNow, a project by Sofigs",
   "ITX Chat, caso de Sofigs":"ITX Chat, a project by Sofigs",
   "La app de mensajería para empleados y colaboradores de Inditex.":"The messaging app for Inditex employees and partners.",
   "Solución":"Solution",
@@ -1610,7 +1752,6 @@ var idioma='es', EN={
   "Cinco páginas de SHA en gris, con las piezas que comparten destacadas a color: cabecera, preguntas frecuentes, equipo médico y pie.":"Five SHA pages in grey, with the components they share highlighted in colour: header, FAQs, medical team and footer.",
   "Cinco páginas, las mismas piezas":"Five pages, the same components",
   "Diseño y gobierno del sistema: Sofi. Desarrollo: Raúl Fernández. Proyecto realizado en Elastic Heads.":"System design and governance: Sofi. Development: Raúl Fernández. Project carried out at Elastic Heads.",
-  "Disponible más adelante":"Coming later",
   "Un asistente que reúne tareas e incidencias dentro del software interno de Inditex.":"An assistant that brings tasks and issues together inside Inditex’s internal software.",
   "Herramienta interna":"Internal tool",
   "Gestión de tareas":"Task management",
